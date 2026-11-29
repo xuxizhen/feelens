@@ -78,7 +78,10 @@ export default async function Page({
           </a>
           <h2>{t(lang, "risks")}</h2>
           <p>{t(lang, "eligibility")}</p>
-          <Link href={`/${lang}/compare`}>{t(lang, "compare")} ↗</Link>
+          <span className="guide-links">
+            <Link href={`/${lang}/fees`}>{t(lang, "feesPage")} ↗</Link>
+            <Link href={`/${lang}/compare`}>{t(lang, "compare")} ↗</Link>
+          </span>
         </article>
         <Offer lang={lang} id={exchange} placement="exchange_page" />
       </div>

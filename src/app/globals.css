@@ -1703,6 +1703,28 @@ html[lang="zh-Hans"] .article-header h1 {
 .policy-page {
   max-width: 950px;
 }
+.guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 8px 0 28px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.guide-links a {
+  color: var(--blue);
+}
+.faq-list article {
+  border-bottom: 1px solid var(--line);
+  padding-block: 22px 6px;
+}
+.faq-list h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+.faq-list p {
+  max-width: 760px;
+}
 .update-item small {
   display: block;
   margin-block: 12px;

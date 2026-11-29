@@ -13,7 +13,7 @@ Node.js 20.9+; tested with Node 22. Install with `npm ci`.
 - `npm start -- --port 3101` — preview production build
 - `npm test` — calculations, news feed filters and eight-language content validation
 - `npm run lint` — ESLint
-- `node tests/routes.cjs` — HTTP/SEO checks of all 168 indexable routes against localhost:3101; override TEST_BASE_URL when needed
+- `node tests/routes.cjs` — HTTP/SEO checks of all 184 indexable routes against localhost:3101; override TEST_BASE_URL when needed
 
 Use the Codex in-app browser to verify responsive layouts, native language selection, calculator interactions and analytics preferences. Persian requires both a right-to-left document and correct visual order; URLs, exchange codes and numeric inputs retain LTR isolation.
 
@@ -40,7 +40,7 @@ Binance: invite code BNBBABA. The registration button uses `/go/binance`. The pa
 
 ## Publishing and SEO
 
-Canonical domain is explicitly https://www.feelens.net. `src/lib/redirects.ts` resolves the final URL, and `src/proxy.ts` returns one 301 to that URL. Old hosts (`backpackref.com`, `www.backpackref.com`, `backpack-referral.vercel.app`, and apex `feelens.net`) and retired paths (`/review`, `/fees`, `/referral`, `/zh-tw`, `/it`, `/de`, and the other legacy slugs) land on the page that returns 200, with the query string preserved. Canonical paths such as `/en` and `/zh-cn/exchanges/backpack` stay in place. Canonical/hreflang, sitemap, robots, social previews and article structured data follow the eight-language route map.
+Canonical domain is explicitly https://www.feelens.net. `src/lib/redirects.ts` resolves the final URL, and `src/proxy.ts` returns one 301 to that URL. Old hosts (`backpackref.com`, `www.backpackref.com`, `backpack-referral.vercel.app`, and apex `feelens.net`) and retired paths (`/review`, `/referral`, `/zh-tw`, `/it`, `/de`, and the other legacy slugs) land on the page that returns 200, with the query string preserved. `/faq` and `/fees` are real pages in every live locale. Unprefixed copies of those pages and of the other current English sections redirect to `/en/...`. Canonical paths such as `/en`, `/en/faq`, and `/zh-cn/exchanges/backpack` stay in place. Canonical/hreflang, sitemap, robots, social previews and article structured data follow the eight-language route map.
 
 The Vercel project can answer for a hostname before Next.js. If `https://backpackref.com` returns 307 to `www.backpackref.com` instead of reaching this proxy, that hop is the Domains setting. Point the apex at this project, or 301 it straight to `https://www.feelens.net` with the path intact.
 

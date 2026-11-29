@@ -39,6 +39,8 @@ const slugs = [
   "",
   "exchanges",
   "compare",
+  "fees",
+  "faq",
   "referrals",
   "updates",
   "about",
@@ -120,6 +122,18 @@ const slugs = [
           assert.ok(html.includes(`href="/go/${id}"`), `${path} /go/${id}`);
         }
         assert.ok(html.includes('data-placement="compare_page"'), path);
+        assert.ok(html.includes(`href="/${lang}/fees"`), path);
+        assert.ok(html.includes(`href="/${lang}/faq"`), path);
+      }
+      if (slug === "fees" || slug === "faq") {
+        assert.ok(!/noindex/i.test(html), path);
+        assert.ok(html.includes(`href="/${lang}/compare"`), path);
+        assert.ok(html.includes(`href="/${lang}/risk-disclosure"`), path);
+      }
+      if (slug === "faq") assert.ok(html.includes("FAQPage"), path);
+      if (slug === "") {
+        assert.ok(html.includes(`href="/${lang}/fees"`), `${path} fees link`);
+        assert.ok(html.includes(`href="/${lang}/faq"`), `${path} faq link`);
       }
       if (slug.startsWith("compare/")) {
         assert.ok(html.includes('data-placement="compare_detail"'), path);
@@ -161,10 +175,8 @@ const slugs = [
     for (const [old, dest] of [
       ["review", "exchanges/backpack"],
       ["referral", "referrals/backpack"],
-      ["fees", "compare"],
       ["tutorial", "exchanges/backpack"],
       ["safety", "risk-disclosure"],
-      ["faq", "compare"],
       ["vs-binance", "compare/backpack-vs-binance"],
     ]) {
       const r = await fetch(`${base}/${lang}/${old}`, { redirect: "manual" });
@@ -241,7 +253,16 @@ const slugs = [
   const oneHop = [
     ["www.backpackref.com", "/de/review", "/en/exchanges/backpack"],
     ["www.backpackref.com", "/ja/referral", "/ja/referrals/backpack"],
-    ["www.backpackref.com", "/zh-tw/fees", "/zh-cn/compare"],
+    ["www.backpackref.com", "/zh-tw/fees", "/zh-cn/fees"],
+    ["www.backpackref.com", "/fees", "/en/fees"],
+    ["www.backpackref.com", "/faq?utm_source=gsc", "/en/faq?utm_source=gsc"],
+    ["www.backpackref.com", "/review", "/en/exchanges/backpack"],
+    ["www.backpackref.com", "/compare", "/en/compare"],
+    ["www.backpackref.com", "/updates", "/en/updates"],
+    ["www.backpackref.com", "/referral", "/en/referrals/backpack"],
+    ["www.backpackref.com", "/safety", "/en/risk-disclosure"],
+    ["www.backpackref.com", "/tutorial", "/en/exchanges/backpack"],
+    ["www.backpackref.com", "/vs-binance", "/en/compare/backpack-vs-binance"],
     ["www.backpackref.com", "/en", "/en"],
     ["www.backpackref.com", "/de", "/en"],
     ["www.backpackref.com", "/en/", "/en"],
@@ -258,7 +279,9 @@ const slugs = [
     ["backpack-referral.vercel.app", "/it/safety", "/en/risk-disclosure"],
     ["www.feelens.net", "/de/review", "/en/exchanges/backpack"],
     ["www.feelens.net", "/ja/referral?x=1", "/ja/referrals/backpack?x=1"],
-    ["www.feelens.net", "/zh-tw/fees", "/zh-cn/compare"],
+    ["www.feelens.net", "/zh-tw/fees", "/zh-cn/fees"],
+    ["www.feelens.net", "/faq", "/en/faq"],
+    ["www.feelens.net", "/fees/", "/en/fees"],
     ["www.feelens.net", "/en/review/", "/en/exchanges/backpack"],
     ["www.feelens.net", "/", "/en"],
     ["www.feelens.net", "/it/exchanges/okx", "/en/exchanges/okx"],
@@ -283,7 +306,21 @@ const slugs = [
     assert.equal(canonical.status, 200, canonicalPath);
     assert.equal(canonical.location, undefined, canonicalPath);
   }
-  for (const missing of ["/xx", "/fa/exchanges/unknown", "/en/compare/unknown"])
+  for (const missing of [
+    "/xx",
+    "/fa/exchanges/unknown",
+    "/en/compare/unknown",
+    "/ads.txt",
+    "/llms.txt",
+    "/en/traders",
+    "/en/blog",
+    "/en/vs-okx",
+    "/en/vs-bybit",
+    "/traders",
+    "/blog",
+    "/vs-okx",
+    "/vs-bybit",
+  ])
     assert.equal((await fetch(base + missing)).status, 404, missing);
   console.log(
     `Verified ${count} localized pages, canonical/hreflang, referral codes, legacy redirects, sitemap and 404s.`,

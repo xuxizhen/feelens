@@ -49,6 +49,10 @@ export default async function Home({
       </section>
       <div className="container catalog-section">
         <FeeTable lang={lang} />
+        <p className="guide-links">
+          <Link href={`/${lang}/fees`}>{t(lang, "feesPage")} ↗</Link>
+          <Link href={`/${lang}/faq`}>{t(lang, "faq")} ↗</Link>
+        </p>
       </div>
       <section className="container catalog-section">
         <div className="section-intro">
