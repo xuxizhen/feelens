@@ -78,7 +78,9 @@
     "categoryRegulatory": "Regulatory",
     "categoryOther": "Other",
     "source": "Source",
-    "noUpdates": "No updates for this exchange yet."
+    "noUpdates": "No updates for this exchange yet.",
+    "faq": "Common questions",
+    "feesPage": "Trading fees"
   },
   "zh-cn": {
     "homeTitle": "比较交易所手续费，用邀请码获取返佣。",
@@ -159,7 +161,9 @@
     "categoryRegulatory": "监管",
     "categoryOther": "其他",
     "source": "来源",
-    "noUpdates": "这家交易所暂时没有动态。"
+    "noUpdates": "这家交易所暂时没有动态。",
+    "faq": "常见问题",
+    "feesPage": "交易费用"
   },
   "fr": {
     "homeTitle": "Comparez les frais et obtenez une remise avec nos codes.",
@@ -240,7 +244,9 @@
     "categoryRegulatory": "Réglementation",
     "categoryOther": "Autre",
     "source": "Source",
-    "noUpdates": "Aucune actualité pour cette plateforme pour le moment."
+    "noUpdates": "Aucune actualité pour cette plateforme pour le moment.",
+    "faq": "Questions fréquentes",
+    "feesPage": "Frais de trading"
   },
   "pt": {
     "homeTitle": "Compare taxas e receba reembolsos com nossos códigos.",
@@ -321,7 +327,9 @@
     "categoryRegulatory": "Regulatório",
     "categoryOther": "Outro",
     "source": "Fonte",
-    "noUpdates": "Ainda não há novidades desta corretora."
+    "noUpdates": "Ainda não há novidades desta corretora.",
+    "faq": "Perguntas frequentes",
+    "feesPage": "Taxas de negociação"
   },
   "ko": {
     "homeTitle": "거래소 수수료를 비교하고 초대 코드로 리베이트를 받으세요.",
@@ -402,7 +410,9 @@
     "categoryRegulatory": "규제",
     "categoryOther": "기타",
     "source": "출처",
-    "noUpdates": "이 거래소의 소식이 아직 없습니다."
+    "noUpdates": "이 거래소의 소식이 아직 없습니다.",
+    "faq": "자주 묻는 질문",
+    "feesPage": "거래 수수료"
   },
   "ja": {
     "homeTitle": "取引所の手数料を比較し、招待コードで還元を受け取る。",
@@ -483,7 +493,9 @@
     "categoryRegulatory": "規制",
     "categoryOther": "その他",
     "source": "出典",
-    "noUpdates": "この取引所のニュースはまだありません。"
+    "noUpdates": "この取引所のニュースはまだありません。",
+    "faq": "よくある質問",
+    "feesPage": "取引手数料"
   },
   "ru": {
     "homeTitle": "Сравните комиссии бирж и получите возврат по нашим кодам.",
@@ -564,7 +576,9 @@
     "categoryRegulatory": "Регулирование",
     "categoryOther": "Другое",
     "source": "Источник",
-    "noUpdates": "Новостей этой биржи пока нет."
+    "noUpdates": "Новостей этой биржи пока нет.",
+    "faq": "Частые вопросы",
+    "feesPage": "Торговые комиссии"
   },
   "fa": {
     "homeTitle": "کارمزد صرافی‌ها را مقایسه کنید و با کد دعوت بازگشت بگیرید.",
@@ -645,6 +659,8 @@
     "categoryRegulatory": "مقررات",
     "categoryOther": "سایر",
     "source": "منبع",
-    "noUpdates": "هنوز خبری برای این صرافی نیست."
+    "noUpdates": "هنوز خبری برای این صرافی نیست.",
+    "faq": "پرسش‌های متداول",
+    "feesPage": "کارمزد معامله"
   }
 }

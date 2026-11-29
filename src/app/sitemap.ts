@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "exchanges",
     "compare",
+    "fees",
+    "faq",
     "referrals",
     "updates",
     "about",

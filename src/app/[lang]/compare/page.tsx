@@ -29,6 +29,10 @@ export default async function Page({
         <span className="section-kicker">BACKPACK / OKX / BINANCE</span>
         <h1>{t(lang, "compare")}</h1>
         <p className="lede">{t(lang, "method")}</p>
+        <p className="guide-links">
+          <Link href={`/${lang}/fees`}>{t(lang, "feesPage")} ↗</Link>
+          <Link href={`/${lang}/faq`}>{t(lang, "faq")} ↗</Link>
+        </p>
       </header>
       <InviteCards lang={lang} placement="compare_page" />
       <div className="pair-links">

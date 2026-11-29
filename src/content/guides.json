@@ -1,0 +1,356 @@
+{
+  "fees": {
+    "title": {
+      "en": "Know what a trade really costs.",
+      "zh-cn": "一笔交易，到底要花多少钱？",
+      "fr": "Ce qu’une transaction coûte vraiment.",
+      "pt": "Quanto uma operação realmente custa.",
+      "ko": "거래 한 건의 실제 비용",
+      "ja": "1回の取引に実際いくらかかるか。",
+      "ru": "Сколько на самом деле стоит сделка.",
+      "fa": "یک معامله واقعاً چقدر هزینه دارد."
+    },
+    "description": {
+      "en": "How maker and taker fees work on Backpack, OKX, and Binance, which costs the public snapshots leave out, and how to estimate a fee with your own rate.",
+      "zh-cn": "说明 Backpack、OKX 和 Binance 的 Maker 与 Taker 费率如何计算、公开快照没有包含哪些成本，以及如何用你自己的费率估算。",
+      "fr": "Comment fonctionnent les frais maker et taker sur Backpack, OKX et Binance, quels coûts les instantanés publics omettent, et comment estimer un frais avec votre propre taux.",
+      "pt": "Como funcionam as taxas maker e taker na Backpack, OKX e Binance, quais custos ficam de fora dos registos públicos e como estimar uma taxa com o seu próprio valor.",
+      "ko": "Backpack, OKX, Binance의 메이커·테이커 수수료가 어떻게 계산되는지, 공개 스냅샷이 빼놓는 비용, 그리고 자신의 요율로 수수료를 견적하는 방법.",
+      "ja": "Backpack、OKX、Binanceのメイカーとテイカー手数料の仕組み、公開スナップショットに含まれないコスト、自分の料率での見積もり方。",
+      "ru": "Как устроены комиссии maker и taker на Backpack, OKX и Binance, какие расходы не входят в публичные снимки и как оценить комиссию по своей ставке.",
+      "fa": "کارمزد میکر و تیکر در Backpack، OKX و Binance چگونه کار می‌کند، تصویر عمومی کدام هزینه‌ها را ندارد، و چگونه با نرخ خودتان کارمزد را برآورد کنید."
+    },
+    "intro": {
+      "en": "Separate the trading fee from the spread, funding, and withdrawals. The snapshot below is a public base tier checked on 2026-10-22. It is not a ranking, and it is not your account’s rate.",
+      "zh-cn": "把交易手续费和价差、资金费、提现费用分开看。下面的快照是 2026-10-22 核对的公开基础档，不是排名，也不是你账户的费率。",
+      "fr": "Séparez les frais de trading du spread, du funding et des retraits. L’instantané ci-dessous est un palier public de base vérifié le 2026-10-22. Ce n’est ni un classement ni le taux de votre compte.",
+      "pt": "Separe a taxa de negociação do spread, do funding e dos levantamentos. O registo abaixo é o nível público de base verificado em 2026-10-22. Não é um ranking nem a taxa da sua conta.",
+      "ko": "거래 수수료를 스프레드, 펀딩비, 출금 비용과 구분하세요. 아래 스냅샷은 2026-10-22에 확인한 공개 기본 등급입니다. 순위가 아니며 계정 요율도 아닙니다.",
+      "ja": "取引手数料をスプレッド、ファンディング、出金コストと分けて見てください。下の表は 2026-10-22 に確認した公開の基本ランクです。順位ではなく、口座の料率でもありません。",
+      "ru": "Отделите торговую комиссию от спреда, финансирования и вывода. Снимок ниже — публичный базовый уровень, проверенный 2026-10-22. Это не рейтинг и не ставка вашего аккаунта.",
+      "fa": "کارمزد معامله را از اسپرد، فاندینگ و برداشت جدا کنید. جدول زیر سطح پایه عمومی است که در ۲۰۲۶-۱۰-۲۲ بررسی شده. رتبه‌بندی نیست و نرخ حساب شما هم نیست."
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "The calculation",
+          "zh-cn": "怎么计算",
+          "fr": "Le calcul",
+          "pt": "O cálculo",
+          "ko": "계산 방법",
+          "ja": "計算方法",
+          "ru": "Как считается",
+          "fa": "روش محاسبه"
+        },
+        "body": {
+          "en": "Trading fee equals the executed notional times the fee rate. A $10,000 trade at an illustrative 0.05% costs $5. That 0.05% is a worked example, not a current tier. On the Backpack affiliate offer, the operator states a 20% share of eligible trading fees, so the same example is $4 after that share only if the account and the product qualify. Equity Perps are excluded. OKX and Binance do not have a verified fixed share, so do not multiply their fees by 80%.",
+          "zh-cn": "交易手续费 = 成交额 × 费率。以 10,000 美元成交额、示例费率 0.05% 计算，费用是 5 美元。0.05% 只是演算例子，不是当前费率档。Backpack 的 Affiliate 权益中，运营者说明会分享符合条件交易手续费的 20%，因此同一例子在账户和产品都符合资格时，分享后是 4 美元。Equity Perps 不适用。OKX 和 Binance 没有核实过的固定分享比例，不要把它们的手续费乘以 80%。",
+          "fr": "Les frais de trading sont le notionnel exécuté multiplié par le taux. Une transaction de 10 000 $ à un taux illustratif de 0,05 % coûte 5 $. Ce 0,05 % est un exemple, pas un palier actuel. Pour l’offre d’affiliation Backpack, l’opérateur indique un partage de 20 % des frais éligibles : le même exemple tombe à 4 $ seulement si le compte et le produit sont éligibles. Les Equity Perps sont exclus. OKX et Binance n’ont pas de partage fixe vérifié : ne multipliez pas leurs frais par 80 %.",
+          "pt": "A taxa de negociação é o nocional executado vezes a taxa. Uma operação de US$ 10.000 a uma taxa ilustrativa de 0,05% custa US$ 5. Esses 0,05% são um exemplo, não um nível atual. Na oferta de afiliado da Backpack, o operador indica uma partilha de 20% das taxas elegíveis: o mesmo exemplo fica em US$ 4 só se a conta e o produto se qualificarem. Equity Perps ficam de fora. A OKX e a Binance não têm uma partilha fixa verificada, por isso não multiplique as taxas delas por 80%.",
+          "ko": "거래 수수료는 체결 명목금액에 요율을 곱한 값입니다. 예시 요율 0.05%로 10,000달러를 거래하면 수수료는 5달러입니다. 0.05%는 계산 예시일 뿐 현재 등급이 아닙니다. Backpack 제휴 혜택에서 운영자는 적격 거래 수수료의 20%를 공유한다고 밝혔으므로, 계정과 상품이 자격에 맞을 때만 같은 예시의 공유 후 비용은 4달러입니다. Equity Perps는 제외됩니다. OKX와 Binance에는 확인된 고정 공유 비율이 없으니 수수료에 80%를 곱하지 마세요.",
+          "ja": "取引手数料は約定名目額 × 料率です。例として 0.05% なら 10,000 ドルの取引で 5 ドルです。この 0.05% は計算例であり、現在のランクではありません。Backpack のアフィリエイトでは、運営者が対象取引手数料の 20% を共有すると述べているため、口座と商品が条件を満たす場合に限って同じ例は共有後 4 ドルです。Equity Perps は対象外です。OKX と Binance に確認済みの固定シェアはないので、手数料を 80% 倍しないでください。",
+          "ru": "Торговая комиссия равна исполненному номиналу, умноженному на ставку. Сделка на 10 000 $ при иллюстративных 0,05% стоит 5 $. Эти 0,05% — пример расчета, а не текущий уровень. По партнерскому предложению Backpack оператор указывает долю 20% подходящих торговых комиссий, поэтому тот же пример после доли равен 4 $ только если аккаунт и продукт подходят. Equity Perps исключены. У OKX и Binance нет подтвержденной фиксированной доли, поэтому не умножайте их комиссии на 80%.",
+          "fa": "کارمزد معامله برابر است با ارزش اجراشده ضرب در نرخ. معامله ۱۰٬۰۰۰ دلاری با نرخ نمونه ۰٫۰۵٪ برابر ۵ دلار است. این ۰٫۰۵٪ مثال محاسبه است، نه سطح فعلی. در پیشنهاد همکاری Backpack، اپراتور سهم ۲۰٪ از کارمزدهای واجد شرایط را اعلام کرده، پس همین مثال فقط اگر حساب و محصول واجد شرایط باشند پس از سهم ۴ دلار می‌شود. Equity Perps مستثناست. OKX و Binance سهم ثابت تأییدشده ندارند؛ کارمزد آن‌ها را در ۸۰٪ ضرب نکنید."
+        }
+      },
+      {
+        "title": {
+          "en": "Maker, taker, and volume",
+          "zh-cn": "Maker、Taker 和成交量",
+          "fr": "Maker, taker et volume",
+          "pt": "Maker, taker e volume",
+          "ko": "메이커, 테이커, 거래량",
+          "ja": "メイカー、テイカー、取引高",
+          "ru": "Maker, taker и объем",
+          "fa": "میکر، تیکر و حجم"
+        },
+        "body": {
+          "en": "An order that adds liquidity can take a maker rate. An order that matches immediately can take a taker rate. A limit order is not automatically a maker order. OKX says a limit order can still execute as taker. Use the rate shown for your product and tier, and count both legs of a round trip.",
+          "zh-cn": "增加流动性的订单可能按 Maker 费率成交，立即撮合的订单可能按 Taker 费率成交。限价单并不自动是 Maker。OKX 说明限价单仍可能按 Taker 成交。请使用你的产品和档位上显示的费率，往返交易要计入两笔成交。",
+          "fr": "Un ordre qui ajoute de la liquidité peut prendre un taux maker. Un ordre exécuté immédiatement peut prendre un taux taker. Un ordre limite n’est pas automatiquement maker. OKX indique qu’un ordre limite peut encore être exécuté en taker. Utilisez le taux affiché pour votre produit et votre palier, et comptez les deux jambes d’un aller-retour.",
+          "pt": "Uma ordem que acrescenta liquidez pode ter taxa maker. Uma ordem que casa de imediato pode ter taxa taker. Uma ordem limitada não é automaticamente maker. A OKX indica que uma ordem limitada ainda pode ser executada como taker. Use a taxa mostrada para o seu produto e nível, e conte as duas pernas de uma ida e volta.",
+          "ko": "유동성을 더하는 주문은 메이커 요율이 될 수 있고, 즉시 체결되는 주문은 테이커 요율이 될 수 있습니다. 지정가 주문이 자동으로 메이커는 아닙니다. OKX는 지정가도 테이커로 체결될 수 있다고 설명합니다. 상품과 등급에 표시된 요율을 쓰고, 왕복 거래는 양쪽 체결을 모두 더하세요.",
+          "ja": "流動性を足す注文はメイカー料率、すぐ約定する注文はテイカー料率になり得ます。指値は自動的にメイカーではありません。OKX は指値でもテイカー約定になり得ると説明しています。商品とランクに表示された料率を使い、往復では両方の約定を数えてください。",
+          "ru": "Ордер, добавляющий ликвидность, может получить ставку maker. Ордер, который исполняется сразу, может получить ставку taker. Лимитный ордер не является maker автоматически. OKX указывает, что лимитный ордер все равно может исполниться как taker. Берите ставку вашего продукта и уровня и учитывайте обе ноги круговой сделки.",
+          "fa": "سفارشی که نقدینگی اضافه می‌کند می‌تواند نرخ میکر بگیرد. سفارشی که فوراً جور می‌شود می‌تواند نرخ تیکر بگیرد. سفارش محدود خودبه‌خود میکر نیست. OKX می‌گوید سفارش محدود همچنان ممکن است به‌صورت تیکر اجرا شود. نرخ نمایش‌داده‌شده برای محصول و سطح خود را به کار ببرید و هر دو سوی یک رفت‌وبرگشت را حساب کنید."
+        }
+      },
+      {
+        "title": {
+          "en": "How to read the snapshot",
+          "zh-cn": "怎么读这张快照",
+          "fr": "Lire l’instantané",
+          "pt": "Como ler o registo",
+          "ko": "스냅샷을 읽는 법",
+          "ja": "スナップショットの読み方",
+          "ru": "Как читать снимок",
+          "fa": "چگونه این تصویر را بخوانید"
+        },
+        "body": {
+          "en": "The Backpack row is Tier 1: spot 0.08% maker / 0.10% taker, futures 0.02% maker / 0.05% taker. The Binance regular-user row is spot 0.100% / 0.100%, and USDⓈ-M USDT-margined futures are 0.0200% maker / 0.0500% taker. The OKX regular-user row is spot 0.0800% maker / 0.1000% taker and futures 0.0200% maker / 0.0500% taker. Spot is not futures. These cells leave out BNB discounts, token discounts, and promotions. Staking, balances, and volume can move you to another tier. Check the official schedule, then the logged-in fee for your pair, before you treat a cell as your rate.",
+          "zh-cn": "Backpack 一行是 Tier 1：现货 Maker 0.08% / Taker 0.10%，合约 Maker 0.02% / Taker 0.05%。Binance 普通用户现货是 0.100% / 0.100%，USDⓈ-M、USDT 本位合约是 Maker 0.0200% / Taker 0.0500%。OKX 普通用户现货是 Maker 0.0800% / Taker 0.1000%，合约是 Maker 0.0200% / Taker 0.0500%。现货不是合约。这些数字不含 BNB 折扣、代币折扣和活动费率。质押、余额和成交量都可能改变档位。先看官方费率表，再看登录后该交易对的费率，不要把表格里的数字当成你的费率。",
+          "fr": "La ligne Backpack est le niveau 1 : spot 0,08 % maker / 0,10 % taker, contrats 0,02 % maker / 0,05 % taker. La ligne utilisateur ordinaire de Binance est 0,100 % / 0,100 % au spot, et les contrats USDⓈ-M margés en USDT sont 0,0200 % maker / 0,0500 % taker. La ligne utilisateur ordinaire d’OKX est 0,0800 % maker / 0,1000 % taker au spot et 0,0200 % maker / 0,0500 % taker sur les contrats. Le spot n’est pas le contrat. Ces cases excluent les réductions BNB, les réductions en jeton et les promotions. Le staking, les soldes et le volume peuvent changer de palier. Consultez le barème officiel, puis les frais connectés de votre paire, avant de prendre une case pour votre taux.",
+          "pt": "A linha da Backpack é o Nível 1: spot 0,08% maker / 0,10% taker, futuros 0,02% maker / 0,05% taker. A linha de usuário comum da Binance é spot 0,100% / 0,100%, e os futuros USDⓈ-M com margem em USDT são 0,0200% maker / 0,0500% taker. A linha de usuário comum da OKX é spot 0,0800% maker / 0,1000% taker e futuros 0,0200% maker / 0,0500% taker. Spot não é futuros. Estas células excluem descontos em BNB, descontos em token e promoções. Staking, saldos e volume podem mudar o nível. Veja a tabela oficial e depois a taxa com sessão iniciada para o par, antes de tratar uma célula como a sua taxa.",
+          "ko": "Backpack 행은 Tier 1입니다. 현물 메이커 0.08% / 테이커 0.10%, 선물 메이커 0.02% / 테이커 0.05%입니다. Binance 일반 사용자 현물은 0.100% / 0.100%이고, USDⓈ-M USDT 마진 선물은 메이커 0.0200% / 테이커 0.0500%입니다. OKX 일반 사용자 현물은 메이커 0.0800% / 테이커 0.1000%, 선물은 메이커 0.0200% / 테이커 0.0500%입니다. 현물 수수료는 선물 수수료가 아닙니다. 이 칸에는 BNB 할인, 토큰 할인, 프로모션이 들어 있지 않습니다. 스테이킹, 잔액, 거래량이 등급을 바꿀 수 있습니다. 칸의 숫자를 자신의 요율로 보기 전에 공식 수수료표와 로그인 후 해당 거래쌍 요율을 확인하세요.",
+          "ja": "Backpack の行は Tier 1 です。現物メイカー 0.08% / テイカー 0.10%、先物メイカー 0.02% / テイカー 0.05%。Binance の一般ユーザー現物は 0.100% / 0.100%、USDⓈ-M の USDT 証拠金先物はメイカー 0.0200% / テイカー 0.0500%。OKX の一般ユーザー現物はメイカー 0.0800% / テイカー 0.1000%、先物はメイカー 0.0200% / テイカー 0.0500%。現物は先物ではありません。これらの数字に BNB 割引、トークン割引、キャンペーンは含まれません。ステーキング、残高、取引高でランクは変わり得ます。セルを自分の料率だと思う前に、公式表とログイン後の対象ペア手数料を確認してください。",
+          "ru": "Строка Backpack — уровень 1: спот 0,08% maker / 0,10% taker, фьючерсы 0,02% maker / 0,05% taker. Строка обычного пользователя Binance: спот 0,100% / 0,100%, фьючерсы USDⓈ-M с маржой в USDT — 0,0200% maker / 0,0500% taker. Строка обычного пользователя OKX: спот 0,0800% maker / 0,1000% taker, фьючерсы 0,0200% maker / 0,0500% taker. Спот — это не фьючерсы. В ячейках нет скидки BNB, скидок токенами и акций. Стейкинг, баланс и оборот могут сменить уровень. Сначала откройте официальный тариф и комиссию пары после входа, и только потом считайте ячейку своей ставкой.",
+          "fa": "ردیف Backpack سطح ۱ است: اسپات میکر ۰٫۰۸٪ / تیکر ۰٫۱۰٪، آتی میکر ۰٫۰۲٪ / تیکر ۰٫۰۵٪. ردیف کاربر عادی Binance برای اسپات ۰٫۱۰۰٪ / ۰٫۱۰۰٪ است و آتی USDⓈ-M با مارجین USDT میکر ۰٫۰۲۰۰٪ / تیکر ۰٫۰۵۰۰٪ است. ردیف کاربر عادی OKX اسپات میکر ۰٫۰۸۰۰٪ / تیکر ۰٫۱۰۰۰٪ و آتی میکر ۰٫۰۲۰۰٪ / تیکر ۰٫۰۵۰۰٪ است. اسپات همان آتی نیست. این خانه‌ها تخفیف BNB، تخفیف توکن و نرخ تبلیغاتی را ندارند. استیکینگ، موجودی و حجم می‌تواند سطح را عوض کند. پیش از آنکه خانه‌ای را نرخ خود بدانید، جدول رسمی و سپس کارمزد همان جفت پس از ورود را ببینید."
+        }
+      },
+      {
+        "title": {
+          "en": "Costs the snapshot leaves out",
+          "zh-cn": "快照没有包含的成本",
+          "fr": "Ce que l’instantané laisse de côté",
+          "pt": "Custos que o registo deixa de fora",
+          "ko": "스냅샷에 없는 비용",
+          "ja": "スナップショットに入っていないコスト",
+          "ru": "Что снимок не включает",
+          "fa": "هزینه‌هایی که در تصویر نیست"
+        },
+        "body": {
+          "en": "Spread and slippage change the price you actually receive. Perpetual positions may pay or receive funding. Deposits and withdrawals can add network or provider charges. A referral reward does not discount those costs. Binance’s BNB discount can lower spot fees when it is enabled and the BNB balance is enough. That discount is not referral cashback. Buy, sell, and convert quotes can include a spread of their own.",
+          "zh-cn": "价差和滑点会改变实际成交价格。永续仓位可能支付或收取资金费。充值和提现可能另有网络或服务商费用。推荐奖励不会折扣这些成本。Binance 的 BNB 折扣在开启且 BNB 余额足够时可以降低现货费率。该折扣不是推荐返现。买入、卖出和闪兑报价本身也可能包含价差。",
+          "fr": "Le spread et le slippage changent le prix réellement obtenu. Une position perpétuelle peut payer ou recevoir du funding. Dépôts et retraits peuvent ajouter des frais de réseau ou de prestataire. Une récompense de parrainage ne réduit pas ces coûts. La réduction BNB de Binance peut baisser les frais spot lorsqu’elle est activée et que le solde BNB suffit. Cette réduction n’est pas du cashback de parrainage. Les cotations d’achat, de vente et de conversion peuvent inclure leur propre spread.",
+          "pt": "O spread e o slippage mudam o preço que realmente recebe. Posições perpétuas podem pagar ou receber funding. Depósitos e levantamentos podem acrescentar taxas de rede ou do prestador. Uma recompensa de indicação não desconta esses custos. O desconto BNB da Binance pode baixar as taxas spot quando está ativo e o saldo de BNB chega. Esse desconto não é cashback de indicação. Cotações de compra, venda e conversão podem incluir o seu próprio spread.",
+          "ko": "스프레드와 슬리피지는 실제 체결 가격을 바꿉니다. 무기한 포지션은 펀딩비를 내거나 받을 수 있습니다. 입금과 출금에는 네트워크나 제공자 비용이 붙을 수 있습니다. 추천 보상은 이런 비용을 깎아 주지 않습니다. Binance의 BNB 할인은 설정이 켜져 있고 BNB 잔액이 충분할 때 현물 수수료를 낮출 수 있습니다. 그 할인은 추천 캐시백이 아닙니다. 매수, 매도, 전환 견적에는 별도의 스프레드가 포함될 수 있습니다.",
+          "ja": "スプレッドとスリッページは実際の約定価格を変えます。無期限ポジションはファンディングを支払うか受け取ることがあります。入金と出金にはネットワークや提供者の費用が加わることがあります。紹介報酬はこれらのコストを割り引きません。Binance の BNB 割引は、設定が有効で BNB 残高が十分なとき現物手数料を下げられます。その割引は紹介キャッシュバックではありません。売買や変換の見積もり自体にスプレッドが含まれることがあります。",
+          "ru": "Спред и проскальзывание меняют цену, которую вы фактически получаете. Бессрочная позиция может платить или получать финансирование. Депозит и вывод могут добавить сетевую или провайдерскую плату. Реферальная награда эти расходы не снижает. Скидка Binance за BNB может уменьшить спотовые комиссии, если она включена и баланса BNB достаточно. Эта скидка не является реферальным кэшбэком. Котировки покупки, продажи и конвертации могут включать собственный спред.",
+          "fa": "اسپرد و لغزش قیمتی را که واقعاً می‌گیرید عوض می‌کنند. موقعیت دائمی ممکن است فاندینگ بپردازد یا بگیرد. واریز و برداشت می‌تواند هزینه شبکه یا ارائه‌دهنده اضافه کند. پاداش معرفی این هزینه‌ها را تخفیف نمی‌دهد. تخفیف BNB در Binance وقتی روشن باشد و موجودی BNB کافی باشد می‌تواند کارمزد اسپات را کم کند. آن تخفیف بازگشت نقدی معرفی نیست. قیمت خرید، فروش و تبدیل می‌تواند اسپرد جداگانه داشته باشد."
+        }
+      },
+      {
+        "title": {
+          "en": "A reward is not the fee schedule",
+          "zh-cn": "奖励不是费率表",
+          "fr": "Une récompense n’est pas le barème",
+          "pt": "Uma recompensa não é a tabela de taxas",
+          "ko": "보상은 수수료표가 아닙니다",
+          "ja": "報酬は手数料表ではない",
+          "ru": "Награда — это не тариф",
+          "fa": "پاداش همان جدول کارمزد نیست"
+        },
+        "body": {
+          "en": "Fee sharing, token discounts, and campaigns are different benefits. Only the Backpack link has an operator-stated share, and it still has to match the rate Backpack displays. Confirm the hostname before you register. This site has not audited private affiliate dashboards. A lower fee does not offset trading losses. Read the risk disclosure for eligibility, leverage, and what this site does not do.",
+          "zh-cn": "手续费分享、代币折扣和活动是不同的权益。只有 Backpack 链接有运营者说明的分享比例，而且仍须与 Backpack 页面显示的比例一致。注册前请确认域名。本站没有审计私人 Affiliate 后台。更低的手续费不能抵消交易亏损。资格、杠杆以及本站不做的事情，请阅读风险披露。",
+          "fr": "Le partage de frais, les réductions en jeton et les campagnes sont des avantages distincts. Seul le lien Backpack a un partage déclaré par l’opérateur, et il doit encore correspondre au taux affiché par Backpack. Vérifiez le nom d’hôte avant de vous inscrire. Ce site n’a pas audité les tableaux de bord d’affiliation privés. Des frais plus bas ne compensent pas les pertes de trading. Lisez l’avertissement sur les risques pour l’éligibilité, l’effet de levier et ce que ce site ne fait pas.",
+          "pt": "A partilha de taxas, os descontos em token e as campanhas são benefícios diferentes. Só o link da Backpack tem uma partilha declarada pelo operador, e ainda tem de coincidir com a taxa que a Backpack mostra. Confirme o nome de anfitrião antes de se registar. Este site não auditou painéis privados de afiliados. Uma taxa mais baixa não compensa perdas de trading. Leia a divulgação de risco para elegibilidade, alavancagem e o que este site não faz.",
+          "ko": "수수료 공유, 토큰 할인, 캠페인은 서로 다른 혜택입니다. 운영자가 비율을 밝힌 링크는 Backpack뿐이며, 그 비율도 Backpack이 표시하는 값과 같아야 합니다. 가입 전에 호스트 이름을 확인하세요. 이 사이트는 비공개 제휴 대시보드를 감사하지 않았습니다. 수수료가 더 낮아도 거래 손실을 메우지 않습니다. 자격, 레버리지, 그리고 이 사이트가 하지 않는 일은 위험 고지를 읽으세요.",
+          "ja": "手数料の共有、トークン割引、キャンペーンは別々のメリットです。運営者が割合を述べているのは Backpack のリンクだけで、その割合も Backpack が表示する料率と一致する必要があります。登録前にホスト名を確認してください。このサイトは非公開のアフィリエイト管理画面を監査していません。手数料が低くても取引の損失は埋まりません。資格、レバレッジ、このサイトがしないことについてはリスク開示を読んでください。",
+          "ru": "Разделение комиссии, скидки токенами и акции — разные выгоды. Заявленная оператором доля есть только у ссылки Backpack, и она все равно должна совпасть со ставкой, которую показывает Backpack. Перед регистрацией проверьте имя хоста. Этот сайт не проверял закрытые партнерские кабинеты. Более низкая комиссия не компенсирует торговые убытки. Об ограничениях, плече и о том, чего этот сайт не делает, читайте раскрытие рисков.",
+          "fa": "سهم کارمزد، تخفیف توکن و کمپین‌ها مزایای جداگانه‌اند. فقط پیوند Backpack سهم اعلام‌شده توسط اپراتور دارد و آن هم باید با نرخی که Backpack نشان می‌دهد یکی باشد. پیش از ثبت‌نام نام میزبان را بررسی کنید. این سایت داشبوردهای خصوصی همکاری را حسابرسی نکرده است. کارمزد پایین‌تر زیان معامله را جبران نمی‌کند. برای شرایط، اهرم و کارهایی که این سایت انجام نمی‌دهد، افشای ریسک را بخوانید."
+        }
+      }
+    ]
+  },
+  "faq": {
+    "title": {
+      "en": "The questions worth asking first.",
+      "zh-cn": "注册前，值得先问的问题。",
+      "fr": "Les questions à poser d’abord.",
+      "pt": "As perguntas que vale a pena fazer primeiro.",
+      "ko": "먼저 물어볼 질문",
+      "ja": "先に確認しておきたい質問。",
+      "ru": "Вопросы, которые стоит задать сначала.",
+      "fa": "پرسش‌هایی که بهتر است اول مطرح شوند."
+    },
+    "description": {
+      "en": "Answers on trading fees, referral rewards, and what FeeLens does and does not verify for Backpack, OKX, and Binance.",
+      "zh-cn": "关于交易费用、推荐奖励，以及 FeeLens 对 Backpack、OKX 和 Binance 已核实与未核实内容的回答。",
+      "fr": "Réponses sur les frais de trading, les récompenses de parrainage, et ce que FeeLens vérifie ou non pour Backpack, OKX et Binance.",
+      "pt": "Respostas sobre taxas de negociação, recompensas de indicação e o que a FeeLens verifica ou não na Backpack, OKX e Binance.",
+      "ko": "거래 수수료, 추천 보상, 그리고 FeeLens가 Backpack, OKX, Binance에 대해 확인한 것과 확인하지 않은 것.",
+      "ja": "取引手数料、紹介報酬、そして FeeLens が Backpack、OKX、Binance について確認していることと確認していないこと。",
+      "ru": "Ответы о торговых комиссиях, реферальных наградах и о том, что FeeLens проверяет и не проверяет для Backpack, OKX и Binance.",
+      "fa": "پاسخ درباره کارمزد معامله، پاداش معرفی، و آنچه FeeLens برای Backpack، OKX و Binance تأیید کرده یا نکرده است."
+    },
+    "intro": {
+      "en": "Direct answers about fees, referral eligibility, and this website. FeeLens compares public information. It is not an exchange.",
+      "zh-cn": "关于费用、推荐资格和本站身份的直接回答。FeeLens 比较的是公开信息，不是交易所。",
+      "fr": "Des réponses directes sur les frais, l’éligibilité au parrainage et ce site. FeeLens compare des informations publiques. Ce n’est pas une plateforme d’échange.",
+      "pt": "Respostas diretas sobre taxas, elegibilidade de indicação e este site. A FeeLens compara informação pública. Não é uma corretora.",
+      "ko": "수수료, 추천 자격, 이 웹사이트에 대한 직접적인 답입니다. FeeLens는 공개 정보를 비교합니다. 거래소가 아닙니다.",
+      "ja": "手数料、紹介の資格、このサイトについての直接の答えです。FeeLens は公開情報を比較します。取引所ではありません。",
+      "ru": "Прямые ответы о комиссиях, условиях реферальной программы и об этом сайте. FeeLens сравнивает публичные сведения. Это не биржа.",
+      "fa": "پاسخ مستقیم درباره کارمزد، شرایط معرفی و این وب‌سایت. FeeLens اطلاعات عمومی را مقایسه می‌کند. صرافی نیست."
+    },
+    "items": [
+      {
+        "q": {
+          "en": "Is the Backpack 20% a deposit bonus?",
+          "zh-cn": "Backpack 的 20% 是入金奖励吗？",
+          "fr": "Les 20 % Backpack sont-ils un bonus de dépôt ?",
+          "pt": "Os 20% da Backpack são um bónus de depósito?",
+          "ko": "Backpack의 20%는 입금 보너스인가요?",
+          "ja": "Backpack の 20% は入金ボーナスですか？",
+          "ru": "20% Backpack — это бонус на депозит?",
+          "fa": "۲۰٪ بک‌پک پاداش واریز است؟"
+        },
+        "a": {
+          "en": "No. The operator offers a 20% share of eligible Backpack trading fees to people who register through this affiliate link and meet Backpack’s requirements. A $1,000 deposit does not become a $200 bonus. The share is not 20% of the trade value or of trading profit. Equity Perps are excluded. Confirm the rate Backpack displays on the account before you trade. This site has not audited the private affiliate dashboard.",
+          "zh-cn": "不是。运营者向通过此 Affiliate 链接注册并满足 Backpack 要求的用户，分享符合条件的 Backpack 交易手续费的 20%。入金 1,000 美元不会变成 200 美元奖励。这个比例不是成交额或交易利润的 20%。Equity Perps 不适用。交易前请核对 Backpack 在账户中显示的比例。本站没有审计私人 Affiliate 后台。",
+          "fr": "Non. L’opérateur propose un partage de 20 % des frais de trading Backpack éligibles aux personnes qui s’inscrivent via ce lien d’affiliation et remplissent les conditions de Backpack. Un dépôt de 1 000 $ ne devient pas un bonus de 200 $. Le partage n’est pas 20 % de la valeur de la transaction ni du profit. Les Equity Perps sont exclus. Confirmez le taux affiché par Backpack sur le compte avant de trader. Ce site n’a pas audité le tableau de bord d’affiliation privé.",
+          "pt": "Não. O operador oferece uma partilha de 20% das taxas de negociação elegíveis da Backpack a quem se regista por este link de afiliado e cumpre os requisitos da Backpack. Um depósito de US$ 1.000 não se torna um bónus de US$ 200. A partilha não é 20% do valor da operação nem do lucro. Equity Perps ficam de fora. Confirme a taxa que a Backpack mostra na conta antes de negociar. Este site não auditou o painel privado de afiliados.",
+          "ko": "아닙니다. 운영자는 이 제휴 링크로 가입하고 Backpack 요건을 충족한 사람에게 적격 Backpack 거래 수수료의 20%를 공유합니다. 1,000달러를 입금해도 200달러 보너스가 되지 않습니다. 이 비율은 거래 금액이나 거래 이익의 20%가 아닙니다. Equity Perps는 제외됩니다. 거래 전에 계정에 표시된 Backpack 비율을 확인하세요. 이 사이트는 비공개 제휴 대시보드를 감사하지 않았습니다.",
+          "ja": "いいえ。運営者は、このアフィリエイトリンクから登録し Backpack の条件を満たした人に、対象となる Backpack 取引手数料の 20% を共有します。1,000 ドルの入金が 200 ドルのボーナスになるわけではありません。取引額や利益の 20% でもありません。Equity Perps は対象外です。取引前に、口座で Backpack が表示する割合を確認してください。このサイトは非公開のアフィリエイト管理画面を監査していません。",
+          "ru": "Нет. Оператор предлагает долю 20% подходящих торговых комиссий Backpack тем, кто регистрируется по этой партнерской ссылке и выполняет требования Backpack. Депозит в 1 000 $ не превращается в бонус 200 $. Доля — это не 20% суммы сделки и не 20% прибыли. Equity Perps исключены. Перед торговлей подтвердите ставку, которую Backpack показывает в аккаунте. Этот сайт не проверял закрытый партнерский кабинет.",
+          "fa": "نه. اپراتور به کسانی که از این پیوند همکاری ثبت‌نام می‌کنند و شرایط Backpack را دارند، ۲۰٪ از کارمزد معاملات واجد شرایط Backpack را پیشنهاد می‌کند. واریز ۱٬۰۰۰ دلار به پاداش ۲۰۰ دلار تبدیل نمی‌شود. این سهم ۲۰٪ ارزش معامله یا سود معامله نیست. Equity Perps مستثناست. پیش از معامله نرخی را که Backpack در حساب نشان می‌دهد تأیید کنید. این سایت داشبورد خصوصی همکاری را حسابرسی نکرده است."
+        }
+      },
+      {
+        "q": {
+          "en": "Do OKX and Binance use that same 20% share?",
+          "zh-cn": "OKX 和 Binance 也是同样的 20% 吗？",
+          "fr": "OKX et Binance utilisent-ils le même partage de 20 % ?",
+          "pt": "A OKX e a Binance usam a mesma partilha de 20%?",
+          "ko": "OKX와 Binance도 같은 20%인가요?",
+          "ja": "OKX と Binance も同じ 20% ですか？",
+          "ru": "У OKX и Binance та же доля 20%?",
+          "fa": "OKX و Binance هم همین سهم ۲۰٪ را دارند؟"
+        },
+        "a": {
+          "en": "No. The 20% figure applies only to the operator’s statement for the Backpack link. OKX code X45LZTTE and the Binance registration link do not have a verified fixed rebate. Reward size, identity checks, deposit or trading tasks, and regions follow the offer shown on that account. Do not copy the Backpack split onto OKX or Binance, and do not assume a fee discount and a referral reward can be combined.",
+          "zh-cn": "不是。20% 只适用于运营者对 Backpack 链接的说明。OKX 邀请码 X45LZTTE 和 Binance 注册链接都没有核实过的固定返佣。奖励金额、身份验证、入金或交易任务以及地区，以该账户显示的活动为准。不要把 Backpack 的分成套到 OKX 或 Binance，也不要默认费率折扣和推荐奖励可以叠加。",
+          "fr": "Non. Le chiffre de 20 % ne vaut que pour la déclaration de l’opérateur sur le lien Backpack. Le code OKX X45LZTTE et le lien d’inscription Binance n’ont pas de remise fixe vérifiée. Le montant, les contrôles d’identité, les tâches de dépôt ou de trading et les régions suivent l’offre affichée sur ce compte. Ne reportez pas la répartition Backpack sur OKX ou Binance, et ne supposez pas qu’une réduction de frais et une récompense de parrainage se cumulent.",
+          "pt": "Não. Os 20% aplicam-se apenas à declaração do operador sobre o link da Backpack. O código OKX X45LZTTE e o link de registo da Binance não têm um reembolso fixo verificado. O valor, a verificação de identidade, as tarefas de depósito ou de trading e as regiões seguem a oferta mostrada nessa conta. Não copie a divisão da Backpack para a OKX ou a Binance, e não presuma que um desconto de taxa e uma recompensa de indicação se podem somar.",
+          "ko": "아닙니다. 20%는 운영자가 Backpack 링크에 대해 밝힌 내용에만 적용됩니다. OKX 코드 X45LZTTE와 Binance 가입 링크에는 확인된 고정 리베이트가 없습니다. 보상 규모, 신원 확인, 입금·거래 과제, 지역은 해당 계정에 표시된 조건을 따릅니다. Backpack의 배분을 OKX나 Binance에 옮기지 말고, 수수료 할인과 추천 보상이 합쳐진다고 가정하지 마세요.",
+          "ja": "いいえ。20% は運営者が Backpack のリンクについて述べている内容に限ります。OKX のコード X45LZTTE と Binance の登録リンクに、確認済みの固定リベートはありません。報酬額、本人確認、入金や取引の条件、対象地域は、その口座に表示される内容に従います。Backpack の配分を OKX や Binance に当てはめず、手数料割引と紹介報酬を重ねられるとも考えないでください。",
+          "ru": "Нет. Цифра 20% относится только к заявлению оператора о ссылке Backpack. У кода OKX X45LZTTE и ссылки регистрации Binance нет подтвержденного фиксированного возврата. Размер награды, проверка личности, задания по депозиту или торговле и регионы зависят от предложения в этом аккаунте. Не переносите схему Backpack на OKX или Binance и не считайте, что скидка на комиссию и реферальная награда складываются.",
+          "fa": "نه. رقم ۲۰٪ فقط به اعلام اپراتور درباره پیوند Backpack مربوط است. کد OKX یعنی X45LZTTE و پیوند ثبت‌نام Binance بازگشت ثابت تأییدشده ندارند. اندازه پاداش، احراز هویت، وظایف واریز یا معامله و منطقه تابع پیشنهادی است که در همان حساب دیده می‌شود. تقسیم Backpack را به OKX یا Binance تعمیم ندهید و فرض نکنید تخفیف کارمزد و پاداش معرفی با هم جمع می‌شوند."
+        }
+      },
+      {
+        "q": {
+          "en": "Can I add a referral code to an account I already have?",
+          "zh-cn": "已有账户还能补上推荐码吗？",
+          "fr": "Puis-je ajouter un code à un compte qui existe déjà ?",
+          "pt": "Posso acrescentar um código a uma conta que já tenho?",
+          "ko": "이미 있는 계정에 추천 코드를 넣을 수 있나요?",
+          "ja": "すでにある口座に紹介コードを付けられますか？",
+          "ru": "Можно ли добавить код к уже существующему аккаунту?",
+          "fa": "می‌توانم به حسابی که از قبل دارم کد معرفی اضافه کنم؟"
+        },
+        "a": {
+          "en": "Do not assume the exchange will attach a code after the account exists. Ask that exchange’s support before you open another account or trade in order to qualify. FeeLens cannot change referral attribution.",
+          "zh-cn": "不要假定交易所会在账户已经存在之后补绑推荐码。为了获得资格而新开账户或开始交易之前，先问该交易所的客服。FeeLens 不能更改推荐归属。",
+          "fr": "Ne supposez pas que la plateforme rattachera un code après la création du compte. Interrogez son support avant d’ouvrir un autre compte ou de trader pour devenir éligible. FeeLens ne peut pas modifier l’attribution du parrainage.",
+          "pt": "Não presuma que a corretora vai associar um código depois de a conta existir. Pergunte ao suporte dessa corretora antes de abrir outra conta ou de negociar para se qualificar. A FeeLens não pode alterar a atribuição da indicação.",
+          "ko": "계정이 생긴 뒤에 거래소가 코드를 붙여 준다고 가정하지 마세요. 자격을 위해 다른 계정을 열거나 거래하기 전에 그 거래소 지원팀에 문의하세요. FeeLens는 추천 귀속을 바꿀 수 없습니다.",
+          "ja": "口座ができてから取引所がコードを付けてくれるとは考えないでください。資格のために別の口座を開いたり取引したりする前に、その取引所のサポートに確認してください。FeeLens は紹介の帰属を変更できません。",
+          "ru": "Не рассчитывайте, что биржа привяжет код после того, как аккаунт уже создан. Спросите поддержку этой биржи, прежде чем открывать другой аккаунт или торговать ради условий. FeeLens не может изменить реферальную привязку.",
+          "fa": "فرض نکنید صرافی پس از وجود حساب، کد را به آن وصل می‌کند. پیش از آنکه برای واجد شرایط شدن حساب دیگری باز کنید یا معامله کنید، از پشتیبانی همان صرافی بپرسید. FeeLens نمی‌تواند انتساب معرفی را تغییر دهد."
+        }
+      },
+      {
+        "q": {
+          "en": "Are the fee numbers on FeeLens my personal rate?",
+          "zh-cn": "FeeLens 上的费率数字就是我的费率吗？",
+          "fr": "Les chiffres de frais sur FeeLens sont-ils mon taux personnel ?",
+          "pt": "Os números de taxas na FeeLens são a minha taxa pessoal?",
+          "ko": "FeeLens의 수수료 숫자가 제 개인 요율인가요?",
+          "ja": "FeeLens の手数料の数字は自分の料率ですか？",
+          "ru": "Цифры комиссий на FeeLens — это моя личная ставка?",
+          "fa": "عددهای کارمزد در FeeLens نرخ شخصی من است؟"
+        },
+        "a": {
+          "en": "No. They are public base-tier snapshots checked on 2026-10-22, not a live feed from your account. Backpack Tier 1 is spot 0.08% maker / 0.10% taker and futures 0.02% maker / 0.05% taker. Binance regular user is spot 0.100% / 0.100%, and USDⓈ-M USDT-margined futures are 0.0200% maker / 0.0500% taker. OKX regular user is spot 0.0800% maker / 0.1000% taker and futures 0.0200% maker / 0.0500% taker. Your tier, pair, product, and any discount can differ. A page shown while logged out can differ from the fee for your pair after you log in.",
+          "zh-cn": "不是。它们是 2026-10-22 核对的公开基础档快照，不是从你账户拉取的实时费率。Backpack Tier 1 现货为 Maker 0.08% / Taker 0.10%，合约为 Maker 0.02% / Taker 0.05%。Binance 普通用户现货为 0.100% / 0.100%，USDⓈ-M、USDT 本位合约为 Maker 0.0200% / Taker 0.0500%。OKX 普通用户现货为 Maker 0.0800% / Taker 0.1000%，合约为 Maker 0.0200% / Taker 0.0500%。你的档位、交易对、产品和折扣都可能不同。未登录时看到的页面，也可能和登录后该交易对的费率不同。",
+          "fr": "Non. Ce sont des instantanés publics du palier de base vérifiés le 2026-10-22, pas un flux en direct de votre compte. Le niveau 1 de Backpack est 0,08 % maker / 0,10 % taker au spot et 0,02 % maker / 0,05 % taker sur les contrats. L’utilisateur ordinaire de Binance est à 0,100 % / 0,100 % au spot, et les contrats USDⓈ-M margés en USDT sont à 0,0200 % maker / 0,0500 % taker. L’utilisateur ordinaire d’OKX est à 0,0800 % maker / 0,1000 % taker au spot et 0,0200 % maker / 0,0500 % taker sur les contrats. Votre palier, votre paire, votre produit et toute réduction peuvent différer. Une page vue sans connexion peut différer des frais de votre paire une fois connecté.",
+          "pt": "Não. São registos públicos do nível de base verificados em 2026-10-22, não uma leitura em direto da sua conta. O Nível 1 da Backpack é spot 0,08% maker / 0,10% taker e futuros 0,02% maker / 0,05% taker. O usuário comum da Binance é spot 0,100% / 0,100%, e os futuros USDⓈ-M com margem em USDT são 0,0200% maker / 0,0500% taker. O usuário comum da OKX é spot 0,0800% maker / 0,1000% taker e futuros 0,0200% maker / 0,0500% taker. O seu nível, par, produto e qualquer desconto podem ser diferentes. Uma página vista sem sessão pode diferir da taxa do par depois de iniciar sessão.",
+          "ko": "아닙니다. 2026-10-22에 확인한 공개 기본 등급 스냅샷이며, 계정에서 실시간으로 가져온 요율이 아닙니다. Backpack Tier 1은 현물 메이커 0.08% / 테이커 0.10%, 선물 메이커 0.02% / 테이커 0.05%입니다. Binance 일반 사용자는 현물 0.100% / 0.100%이고, USDⓈ-M USDT 마진 선물은 메이커 0.0200% / 테이커 0.0500%입니다. OKX 일반 사용자는 현물 메이커 0.0800% / 테이커 0.1000%, 선물 메이커 0.0200% / 테이커 0.0500%입니다. 등급, 거래쌍, 상품, 할인은 달라질 수 있습니다. 로그아웃 상태에서 본 페이지는 로그인 후 해당 거래쌍 수수료와 다를 수 있습니다.",
+          "ja": "いいえ。2026-10-22 に確認した公開の基本ランクの記録であり、口座からのリアルタイム料率ではありません。Backpack の Tier 1 は現物メイカー 0.08% / テイカー 0.10%、先物メイカー 0.02% / テイカー 0.05% です。Binance の一般ユーザーは現物 0.100% / 0.100%、USDⓈ-M の USDT 証拠金先物はメイカー 0.0200% / テイカー 0.0500% です。OKX の一般ユーザーは現物メイカー 0.0800% / テイカー 0.1000%、先物メイカー 0.0200% / テイカー 0.0500% です。ランク、ペア、商品、割引は異なり得ます。ログアウト中のページは、ログイン後の対象ペア手数料と違うことがあります。",
+          "ru": "Нет. Это публичные снимки базового уровня, проверенные 2026-10-22, а не живая ставка из вашего аккаунта. Уровень 1 Backpack: спот 0,08% maker / 0,10% taker, фьючерсы 0,02% maker / 0,05% taker. Обычный пользователь Binance: спот 0,100% / 0,100%, фьючерсы USDⓈ-M с маржой в USDT — 0,0200% maker / 0,0500% taker. Обычный пользователь OKX: спот 0,0800% maker / 0,1000% taker, фьючерсы 0,0200% maker / 0,0500% taker. Уровень, пара, продукт и скидка могут отличаться. Страница без входа может отличаться от комиссии пары после входа.",
+          "fa": "نه. این‌ها تصویر سطح پایه عمومی هستند که در ۲۰۲۶-۱۰-۲۲ بررسی شده‌اند، نه نرخ زنده حساب شما. سطح ۱ Backpack اسپات میکر ۰٫۰۸٪ / تیکر ۰٫۱۰٪ و آتی میکر ۰٫۰۲٪ / تیکر ۰٫۰۵٪ است. کاربر عادی Binance اسپات ۰٫۱۰۰٪ / ۰٫۱۰۰٪ است و آتی USDⓈ-M با مارجین USDT میکر ۰٫۰۲۰۰٪ / تیکر ۰٫۰۵۰۰٪ است. کاربر عادی OKX اسپات میکر ۰٫۰۸۰۰٪ / تیکر ۰٫۱۰۰۰٪ و آتی میکر ۰٫۰۲۰۰٪ / تیکر ۰٫۰۵۰۰٪ است. سطح، جفت، محصول و هر تخفیفی می‌تواند فرق کند. صفحه‌ای که بدون ورود دیده می‌شود ممکن است با کارمزد همان جفت پس از ورود یکی نباشد."
+        }
+      },
+      {
+        "q": {
+          "en": "Why can my fee differ from the table or the worksheet?",
+          "zh-cn": "为什么我的手续费和表格或试算不一样？",
+          "fr": "Pourquoi mes frais diffèrent-ils du tableau ou de la feuille de calcul ?",
+          "pt": "Porque é que a minha taxa difere da tabela ou da folha de cálculo?",
+          "ko": "수수료가 표나 계산표와 다른 이유는 무엇인가요?",
+          "ja": "手数料が表や計算シートと違うのはなぜですか？",
+          "ru": "Почему моя комиссия отличается от таблицы или листа расчета?",
+          "fa": "چرا کارمزد من با جدول یا برگه محاسبه فرق دارد؟"
+        },
+        "a": {
+          "en": "Check the product, whether the fill was maker or taker, the account tier, the filled amount, and whether any sharing actually applies. A limit order is not automatically a maker order. The worksheet uses the rate you type. It does not download a fee. Funding, spread, slippage, and withdrawal charges are separate from that rate.",
+          "zh-cn": "请核对产品、成交是 Maker 还是 Taker、账户档位、实际成交额，以及分享是否真的适用。限价单并不自动按 Maker 成交。试算表用的是你输入的费率，不会下载费率。资金费、价差、滑点和提现费用都不在这个费率里面。",
+          "fr": "Vérifiez le produit, si l’exécution était maker ou taker, le palier du compte, le montant exécuté et si un partage s’applique vraiment. Un ordre limite n’est pas automatiquement maker. La feuille utilise le taux que vous saisissez. Elle ne télécharge pas un frais. Le funding, le spread, le slippage et les frais de retrait sont distincts de ce taux.",
+          "pt": "Confira o produto, se a execução foi maker ou taker, o nível da conta, o montante executado e se alguma partilha se aplica mesmo. Uma ordem limitada não é automaticamente maker. A folha usa a taxa que escreve. Não descarrega uma taxa. Funding, spread, slippage e custos de levantamento são separados dessa taxa.",
+          "ko": "상품, 체결이 메이커였는지 테이커였는지, 계정 등급, 체결 금액, 그리고 공유가 실제로 적용되는지를 확인하세요. 지정가 주문은 자동으로 메이커가 아닙니다. 계산표는 입력한 요율을 사용합니다. 수수료를 내려받지 않습니다. 펀딩비, 스프레드, 슬리피지, 출금 비용은 그 요율과 별개입니다.",
+          "ja": "商品、約定がメイカーかテイカーか、口座ランク、約定額、そして共有が実際に適用されるかを確認してください。指値は自動的にメイカーではありません。計算シートは入力した料率を使います。手数料を取得しません。ファンディング、スプレッド、スリッページ、出金費用はその料率とは別です。",
+          "ru": "Проверьте продукт, был ли филл maker или taker, уровень аккаунта, исполненную сумму и применяется ли доля на самом деле. Лимитный ордер не становится maker сам по себе. Лист расчета использует введенную вами ставку. Он не загружает комиссию. Финансирование, спред, проскальзывание и плата за вывод в эту ставку не входят.",
+          "fa": "محصول، میکر یا تیکر بودن اجرا، سطح حساب، مبلغ اجراشده و اینکه سهم واقعاً اعمال می‌شود را بررسی کنید. سفارش محدود خودبه‌خود میکر نیست. برگه محاسبه نرخی را که تایپ می‌کنید به کار می‌برد. کارمزدی دانلود نمی‌کند. فاندینگ، اسپرد، لغزش و هزینه برداشت جدا از آن نرخ‌اند."
+        }
+      },
+      {
+        "q": {
+          "en": "What else changes what a trade costs?",
+          "zh-cn": "还有什么会改变一笔交易的成本？",
+          "fr": "Qu’est-ce qui change encore le coût d’une transaction ?",
+          "pt": "O que mais muda o custo de uma operação?",
+          "ko": "거래 비용을 바꾸는 다른 요인은 무엇인가요?",
+          "ja": "取引コストを変える他の要因は何ですか？",
+          "ru": "Что еще меняет стоимость сделки?",
+          "fa": "چه چیز دیگری هزینه معامله را عوض می‌کند؟"
+        },
+        "a": {
+          "en": "Maker and taker fees are only part of the cost. Compare the same product, pair, and size, then include the spread, slippage, funding on perpetuals, and deposit or withdrawal charges for the asset and network you use. A lower quoted fee does not guarantee a better fill. When Binance’s BNB fee discount is turned on and the balance is enough, spot fees can be lower. That discount is not in the base snapshot, and it is not referral cashback.",
+          "zh-cn": "Maker 和 Taker 手续费只是成本的一部分。请比较相同的产品、交易对和规模，再计入价差、滑点、永续合约的资金费，以及你所用资产和网络的充值或提现费用。标价更低不保证成交更好。Binance 的 BNB 手续费折扣在开启且余额足够时，可以降低现货费率。该折扣不在基础档快照里，也不是推荐返现。",
+          "fr": "Les frais maker et taker ne sont qu’une partie du coût. Comparez le même produit, la même paire et la même taille, puis incluez le spread, le slippage, le funding des perpétuels et les frais de dépôt ou de retrait de l’actif et du réseau utilisés. Un frais affiché plus bas ne garantit pas une meilleure exécution. Lorsque la réduction BNB de Binance est activée et que le solde suffit, les frais spot peuvent être plus bas. Cette réduction n’est pas dans l’instantané de base et ce n’est pas du cashback de parrainage.",
+          "pt": "As taxas maker e taker são só parte do custo. Compare o mesmo produto, par e tamanho e depois inclua o spread, o slippage, o funding dos perpétuos e as taxas de depósito ou levantamento do ativo e da rede que usa. Uma taxa anunciada mais baixa não garante uma melhor execução. Quando o desconto de taxa em BNB da Binance está ligado e o saldo chega, as taxas spot podem ser mais baixas. Esse desconto não está no registo de base e não é cashback de indicação.",
+          "ko": "메이커와 테이커 수수료는 비용의 일부입니다. 같은 상품, 거래쌍, 규모를 비교한 뒤 스프레드, 슬리피지, 무기한 펀딩비, 그리고 사용하는 자산과 네트워크의 입출금 비용을 더하세요. 표시된 수수료가 더 낮다고 더 나은 체결이 보장되지는 않습니다. Binance의 BNB 수수료 할인이 켜져 있고 잔액이 충분하면 현물 수수료가 낮아질 수 있습니다. 그 할인은 기본 스냅샷에 없고 추천 캐시백도 아닙니다.",
+          "ja": "メイカーとテイカーの手数料はコストの一部です。同じ商品、ペア、規模で比べ、そのうえでスプレッド、スリッページ、無期限のファンディング、使う資産とネットワークの入出金費用を含めてください。表示手数料が低くても、より良い約定は保証されません。Binance の BNB 手数料割引が有効で残高が十分なら、現物手数料は下がることがあります。その割引は基本スナップショットに含まれず、紹介キャッシュバックでもありません。",
+          "ru": "Комиссии maker и taker — только часть стоимости. Сравнивайте один и тот же продукт, пару и размер, затем добавьте спред, проскальзывание, финансирование бессрочных контрактов и плату за депозит или вывод выбранного актива и сети. Более низкая заявленная комиссия не гарантирует лучшее исполнение. Когда скидка Binance за BNB включена и баланса хватает, спотовые комиссии могут быть ниже. Этой скидки нет в базовом снимке, и это не реферальный кэшбэк.",
+          "fa": "کارمزد میکر و تیکر فقط بخشی از هزینه است. همان محصول، جفت و اندازه را مقایسه کنید و سپس اسپرد، لغزش، فاندینگ قرارداد دائمی و هزینه واریز یا برداشت دارایی و شبکه‌ای را که استفاده می‌کنید اضافه کنید. کارمزد اعلام‌شده پایین‌تر اجرای بهتر را تضمین نمی‌کند. وقتی تخفیف کارمزد BNB در Binance روشن باشد و موجودی کافی باشد، کارمزد اسپات می‌تواند کمتر شود. آن تخفیف در تصویر پایه نیست و بازگشت نقدی معرفی هم نیست."
+        }
+      },
+      {
+        "q": {
+          "en": "Is FeeLens the exchange or its customer support?",
+          "zh-cn": "FeeLens 是交易所或它的客服吗？",
+          "fr": "FeeLens est-il la plateforme ou son support client ?",
+          "pt": "A FeeLens é a corretora ou o apoio ao cliente dela?",
+          "ko": "FeeLens는 거래소이거나 그 고객 지원인가요?",
+          "ja": "FeeLens は取引所、またはそのカスタマーサポートですか？",
+          "ru": "FeeLens — это биржа или ее поддержка?",
+          "fa": "FeeLens خود صرافی یا پشتیبانی آن است؟"
+        },
+        "a": {
+          "en": "No. Mike Xu creates and operates this independent site and may earn a commission if you use a referral link. FeeLens does not hold funds, connect a wallet, or handle identity checks, transfers, or fee disputes. Use the exchange’s own support for the account. Use the contact page to correct this guide.",
+          "zh-cn": "不是。Mike Xu 创建并运营这个独立网站，如果你使用推荐链接，本站可能获得佣金。FeeLens 不持有资金、不连接钱包，也不处理身份验证、转账或费用争议。账户问题请联系交易所自己的客服。指南需要更正时，请使用联系页。",
+          "fr": "Non. Mike Xu crée et exploite ce site indépendant et peut recevoir une commission si vous utilisez un lien de parrainage. FeeLens ne détient pas de fonds, ne connecte pas de portefeuille et ne traite pas les vérifications d’identité, les transferts ou les litiges de frais. Utilisez le support de la plateforme pour le compte. Utilisez la page de contact pour corriger ce guide.",
+          "pt": "Não. Mike Xu cria e opera este site independente e pode receber uma comissão se usar um link de indicação. A FeeLens não guarda fundos, não liga uma carteira e não trata de verificação de identidade, transferências ou disputas de taxas. Use o suporte da própria corretora para a conta. Use a página de contacto para corrigir este guia.",
+          "ko": "아닙니다. Mike Xu가 이 독립 사이트를 만들고 운영하며, 추천 링크를 사용하면 수수료를 받을 수 있습니다. FeeLens는 자금을 보관하지 않고, 지갑을 연결하지 않으며, 신원 확인, 이체, 수수료 분쟁을 처리하지 않습니다. 계정 문제는 해당 거래소 지원팀을 이용하세요. 이 가이드의 정정은 연락 페이지를 이용하세요.",
+          "ja": "いいえ。Mike Xu がこの独立サイトを作成・運営しており、紹介リンクを使うと手数料を得ることがあります。FeeLens は資金を預からず、ウォレットを接続せず、本人確認、送金、手数料の紛争も扱いません。口座のことはその取引所のサポートに連絡してください。このガイドの訂正は連絡ページから送ってください。",
+          "ru": "Нет. Mike Xu создает и ведет этот независимый сайт и может получить комиссию, если вы перейдете по реферальной ссылке. FeeLens не хранит средства, не подключает кошелек и не занимается проверкой личности, переводами или спорами о комиссиях. По аккаунту обращайтесь в поддержку самой биржи. Исправления к этому руководству отправляйте через страницу контактов.",
+          "fa": "نه. Mike Xu این سایت مستقل را می‌سازد و اداره می‌کند و اگر از پیوند معرفی استفاده کنید ممکن است کمیسیون بگیرد. FeeLens وجوه نگه نمی‌دارد، کیف پول وصل نمی‌کند و احراز هویت، انتقال یا اختلاف کارمزد را رسیدگی نمی‌کند. برای حساب از پشتیبانی خود صرافی استفاده کنید. برای اصلاح این راهنما صفحه تماس را به کار ببرید."
+        }
+      },
+      {
+        "q": {
+          "en": "Which page should I open next?",
+          "zh-cn": "接下来该打开哪一页？",
+          "fr": "Quelle page ouvrir ensuite ?",
+          "pt": "Que página devo abrir a seguir?",
+          "ko": "다음에는 어느 페이지를 보면 되나요?",
+          "ja": "次はどのページを開けばよいですか？",
+          "ru": "Какую страницу открыть дальше?",
+          "fa": "بعد کدام صفحه را باز کنم؟"
+        },
+        "a": {
+          "en": "Open Trading fees to see how a fee is calculated and to read the public snapshot. Open Compare fees for Backpack, OKX, and Binance side by side, including the pair pages. Open Invite codes for the referral terms of each exchange. Read Risks and eligibility before you register. Availability depends on your country, account, and product.",
+          "zh-cn": "打开「交易费用」了解手续费如何计算，并阅读公开快照。打开「费率比较」并排查看 Backpack、OKX 和 Binance，包括两两对比页。打开「邀请码与返佣」查看各交易所的推荐条款。注册前阅读「风险与资格」。是否可用取决于你的地区、账户和产品。",
+          "fr": "Ouvrez Frais de trading pour voir comment un frais se calcule et pour lire l’instantané public. Ouvrez Comparer les frais pour Backpack, OKX et Binance côte à côte, y compris les pages de paires. Ouvrez Codes d’invitation pour les conditions de parrainage de chaque plateforme. Lisez Risques et éligibilité avant de vous inscrire. La disponibilité dépend de votre pays, de votre compte et du produit.",
+          "pt": "Abra Taxas de negociação para ver como uma taxa se calcula e para ler o registo público. Abra Comparar taxas para ver a Backpack, a OKX e a Binance lado a lado, incluindo as páginas de pares. Abra Códigos de convite para as condições de indicação de cada corretora. Leia Riscos e elegibilidade antes de se registar. A disponibilidade depende do seu país, da conta e do produto.",
+          "ko": "수수료가 어떻게 계산되는지와 공개 스냅샷은 거래 수수료에서 보세요. Backpack, OKX, Binance를 나란히 보려면 페어 페이지를 포함한 수수료 비교를 여세요. 각 거래소의 추천 조건은 초대 코드에서 보세요. 가입 전에 위험과 자격을 읽으세요. 이용 가능 여부는 국가, 계정, 상품에 따라 다릅니다.",
+          "ja": "手数料の計算方法と公開スナップショットは「取引手数料」で確認します。Backpack、OKX、Binance を並べて見るには、ペアページを含む「手数料比較」を開きます。各取引所の紹介条件は「招待コード」で確認します。登録前に「リスクと資格」を読んでください。利用できるかどうかは、国、口座、商品によります。",
+          "ru": "Откройте «Торговые комиссии», чтобы увидеть расчет комиссии и публичный снимок. Откройте сравнение комиссий, чтобы посмотреть Backpack, OKX и Binance рядом, включая страницы пар. Откройте пригласительные коды, чтобы прочитать условия реферальной программы каждой биржи. Перед регистрацией прочитайте риски и условия доступа. Доступность зависит от страны, аккаунта и продукта.",
+          "fa": "برای دیدن محاسبه کارمزد و تصویر عمومی، کارمزد معامله را باز کنید. برای دیدن Backpack، OKX و Binance در کنار هم، از جمله صفحه‌های مقایسه جفت، مقایسه کارمزد را باز کنید. شرایط معرفی هر صرافی در کدهای دعوت است. پیش از ثبت‌نام ریسک و شرایط را بخوانید. در دسترس بودن به کشور، حساب و محصول شما بستگی دارد."
+        }
+      }
+    ]
+  }
+}

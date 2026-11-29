@@ -25,6 +25,8 @@ export default async function Layout({
     ["updates", "updates"],
   ];
   const footer: [string, MessageKey][] = [
+    ["fees", "feesPage"],
+    ["faq", "faq"],
     ["about", "about"],
     ["affiliate-disclosure", "disclosure"],
     ["privacy", "privacy"],
