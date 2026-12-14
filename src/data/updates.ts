@@ -44,6 +44,1070 @@ export type UpdateItem = {
 
 export const updateItems: readonly UpdateItem[] = [
   {
+    "id": "okx-2026-12-13-card-holiday-extra-cashback",
+    "exchange": "okx",
+    "date": "2026-12-13",
+    "category": "promotion",
+    "sourceUrl": "https://x.com/okx/status/2132075564261683323",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "OKX Card holiday campaign offers an extra 2% back in USDG",
+      "zh": "OKX Card 节日活动额外返还 2% USDG",
+      "fr": "La campagne de fêtes OKX Card offre 2% supplémentaires en USDG",
+      "pt": "A campanha de festas do OKX Card oferece mais 2% de volta em USDG",
+      "ko": "OKX Card 연말 캠페인, USDG로 추가 2% 환급",
+      "ja": "OKX Cardのホリデーキャンペーン、USDGで追加2%還元",
+      "ru": "Праздничная кампания OKX Card дает дополнительные 2% обратно в USDG",
+      "fa": "کمپین تعطیلات OKX Card 2% اضافه به‌صورت USDG برمی‌گرداند"
+    },
+    "summary": {
+      "en": "OKX said spending USDT, USDC or USDG with OKX Card earns an extra 2% back in USDG on top of usual cashback from the first eligible purchase, with no minimum spend, for eligible customers in indicated regions.",
+      "zh": "OKX 表示，使用 OKX Card 消费 USDT、USDC 或 USDG，从首笔符合条件的消费起，可在常规返现基础上额外获得 2% 的 USDG 返还，无最低消费要求，仅限指定地区的符合条件用户。",
+      "fr": "OKX a indiqué que dépenser des USDT, USDC ou USDG avec OKX Card rapporte 2% supplémentaires en USDG en plus du cashback habituel dès le premier achat éligible, sans dépense minimale, pour les clients éligibles dans les régions indiquées.",
+      "pt": "A OKX disse que gastar USDT, USDC ou USDG com o OKX Card rende mais 2% de volta em USDG além do cashback habitual, a partir da primeira compra elegível, sem gasto mínimo, para clientes elegíveis nas regiões indicadas.",
+      "ko": "OKX는 OKX Card로 USDT, USDC 또는 USDG를 쓰면 첫 적격 구매부터 일반 캐시백에 더해 USDG로 추가 2%를 돌려받으며, 최소 지출은 없고 안내된 지역의 적격 고객에게 적용된다고 밝혔습니다.",
+      "ja": "OKXは、OKX CardでUSDT、USDCまたはUSDGを使うと、最初の対象購入から通常のキャッシュバックに加えてUSDGで追加2%が戻り、最低利用額はなく、示された地域の対象顧客向けだと述べました。",
+      "ru": "OKX сообщила, что траты USDT, USDC или USDG с OKX Card приносят дополнительные 2% обратно в USDG сверх обычного кэшбэка с первой подходящей покупки, без минимальной суммы, для подходящих клиентов в указанных регионах.",
+      "fa": "OKX گفت خرج کردن USDT، USDC یا USDG با OKX Card از اولین خرید واجد شرایط، علاوه بر کش‌بک معمول 2% اضافه به‌صورت USDG برمی‌گرداند، بدون حداقل خرید، برای مشتریان واجد شرایط در مناطق اعلام‌شده."
+    }
+  },
+  {
+    "id": "binance-2026-12-12-predict-earn-margin",
+    "exchange": "binance",
+    "date": "2026-12-12",
+    "category": "product",
+    "sourceUrl": "https://x.com/binance/status/2131729535515423213",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance adds Predict (PREDICT) to Earn, Buy Crypto, Convert, VIP Loan and Margin",
+      "zh": "币安在赚币、买币、闪兑、VIP 借币和杠杆中新增 Predict（PREDICT）",
+      "fr": "Binance ajoute Predict (PREDICT) à Earn, Buy Crypto, Convert, VIP Loan et Margin",
+      "pt": "A Binance adiciona Predict (PREDICT) a Earn, Buy Crypto, Convert, VIP Loan e Margin",
+      "ko": "바이낸스, Earn, Buy Crypto, Convert, VIP Loan, Margin에 Predict(PREDICT) 추가",
+      "ja": "Binance、Earn、Buy Crypto、Convert、VIP Loan、MarginにPredict（PREDICT）を追加",
+      "ru": "Binance добавляет Predict (PREDICT) в Earn, Buy Crypto, Convert, VIP Loan и Margin",
+      "fa": "بایننس Predict (PREDICT) را به Earn، Buy Crypto، Convert، VIP Loan و Margin افزود"
+    },
+    "summary": {
+      "en": "Binance said it added Predict (PREDICT) on Earn, Buy Crypto, Convert, VIP Loan and Margin.",
+      "zh": "币安表示，已在赚币（Earn）、买币（Buy Crypto）、闪兑（Convert）、VIP 借币（VIP Loan）和杠杆（Margin）中新增 Predict（PREDICT）。",
+      "fr": "Binance a indiqué avoir ajouté Predict (PREDICT) sur Earn, Buy Crypto, Convert, VIP Loan et Margin.",
+      "pt": "A Binance disse que adicionou Predict (PREDICT) em Earn, Buy Crypto, Convert, VIP Loan e Margin.",
+      "ko": "바이낸스는 Earn, Buy Crypto, Convert, VIP Loan, Margin에 Predict(PREDICT)를 추가했다고 밝혔습니다.",
+      "ja": "Binanceは、Earn、Buy Crypto、Convert、VIP Loan、MarginにPredict（PREDICT）を追加したと述べました。",
+      "ru": "Binance сообщила, что добавила Predict (PREDICT) в Earn, Buy Crypto, Convert, VIP Loan и Margin.",
+      "fa": "بایننس گفت Predict (PREDICT) را در Earn، Buy Crypto، Convert، VIP Loan و Margin اضافه کرده است."
+    }
+  },
+  {
+    "id": "binance-2026-12-12-bstocks-cash-dividends",
+    "exchange": "binance",
+    "date": "2026-12-12",
+    "category": "other",
+    "sourceUrl": "https://x.com/binance/status/2131729533296673236",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance will support cash dividends for META, CRM and several ETFs via bStocks",
+      "zh": "币安将通过 bStocks 支持 META、CRM 及多只 ETF 的现金分红",
+      "fr": "Binance prendra en charge les dividendes en espèces de META, CRM et de plusieurs ETF via bStocks",
+      "pt": "A Binance vai suportar dividendos em dinheiro de META, CRM e de vários ETF via bStocks",
+      "ko": "바이낸스, bStocks로 META, CRM 및 여러 ETF의 현금 배당을 지원",
+      "ja": "Binance、bStocks経由でMETA、CRMおよび複数ETFの現金配当に対応",
+      "ru": "Binance поддержит денежные дивиденды META, CRM и нескольких ETF через bStocks",
+      "fa": "بایننس از طریق bStocks سود نقدی META، CRM و چند ETF را پشتیبانی می‌کند"
+    },
+    "summary": {
+      "en": "Binance said it will support the cash dividend distribution of Meta Platforms (META), Salesforce (CRM) and ETFs including EWY, EWZ, EWZS, EWT, EWJ, IWM, SOXX, IGV, ARTY and SPY via bStocks.",
+      "zh": "币安表示，将通过 bStocks 支持 Meta Platforms（META）、Salesforce（CRM）以及 EWY、EWZ、EWZS、EWT、EWJ、IWM、SOXX、IGV、ARTY、SPY 等 ETF 的现金分红派发。",
+      "fr": "Binance a indiqué qu’elle prendra en charge la distribution de dividendes en espèces de Meta Platforms (META), Salesforce (CRM) et d’ETF dont EWY, EWZ, EWZS, EWT, EWJ, IWM, SOXX, IGV, ARTY et SPY via bStocks.",
+      "pt": "A Binance disse que vai suportar a distribuição de dividendos em dinheiro da Meta Platforms (META), da Salesforce (CRM) e de ETF incluindo EWY, EWZ, EWZS, EWT, EWJ, IWM, SOXX, IGV, ARTY e SPY via bStocks.",
+      "ko": "바이낸스는 bStocks를 통해 Meta Platforms(META), Salesforce(CRM)와 EWY, EWZ, EWZS, EWT, EWJ, IWM, SOXX, IGV, ARTY, SPY를 포함한 ETF의 현금 배당 지급을 지원한다고 밝혔습니다.",
+      "ja": "Binanceは、bStocksを通じてMeta Platforms（META）、Salesforce（CRM）、およびEWY、EWZ、EWZS、EWT、EWJ、IWM、SOXX、IGV、ARTY、SPYなどのETFの現金配当分配に対応すると述べました。",
+      "ru": "Binance сообщила, что поддержит выплату денежных дивидендов Meta Platforms (META), Salesforce (CRM) и ETF, включая EWY, EWZ, EWZS, EWT, EWJ, IWM, SOXX, IGV, ARTY и SPY, через bStocks.",
+      "fa": "بایننس گفت از طریق bStocks توزیع سود نقدی Meta Platforms (META)، Salesforce (CRM) و ETFهایی از جمله EWY، EWZ، EWZS، EWT، EWJ، IWM، SOXX، IGV، ARTY و SPY را پشتیبانی خواهد کرد."
+    }
+  },
+  {
+    "id": "binance-2026-12-12-cyber-deposits-withdrawals-ceased",
+    "exchange": "binance",
+    "date": "2026-12-12",
+    "category": "other",
+    "sourceUrl": "https://x.com/binance/status/2131729529383395735",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance ceases Cyber (CYBER) deposits and withdrawals via Cyber Mainnet",
+      "zh": "币安停止 Cyber 主网上的 Cyber（CYBER）充值和提现",
+      "fr": "Binance cesse les dépôts et retraits de Cyber (CYBER) via Cyber Mainnet",
+      "pt": "A Binance cessa depósitos e levantamentos de Cyber (CYBER) via Cyber Mainnet",
+      "ko": "바이낸스, Cyber Mainnet을 통한 Cyber(CYBER) 입출금을 중단",
+      "ja": "Binance、Cyber Mainnet経由のCyber（CYBER）入出金を停止",
+      "ru": "Binance прекращает депозиты и выводы Cyber (CYBER) через Cyber Mainnet",
+      "fa": "بایننس واریز و برداشت Cyber (CYBER) از طریق Cyber Mainnet را متوقف کرد"
+    },
+    "summary": {
+      "en": "Binance said it ceased support for deposits and withdrawals of Cyber (CYBER) via Cyber Mainnet.",
+      "zh": "币安表示，已停止支持通过 Cyber 主网进行的 Cyber（CYBER）充值和提现。",
+      "fr": "Binance a indiqué avoir cessé la prise en charge des dépôts et retraits de Cyber (CYBER) via Cyber Mainnet.",
+      "pt": "A Binance disse que cessou o suporte a depósitos e levantamentos de Cyber (CYBER) via Cyber Mainnet.",
+      "ko": "바이낸스는 Cyber Mainnet을 통한 Cyber(CYBER) 입금과 출금 지원을 중단했다고 밝혔습니다.",
+      "ja": "Binanceは、Cyber Mainnet経由のCyber（CYBER）の入金と出金のサポートを停止したと述べました。",
+      "ru": "Binance сообщила, что прекратила поддержку депозитов и выводов Cyber (CYBER) через Cyber Mainnet.",
+      "fa": "بایننس گفت پشتیبانی از واریز و برداشت Cyber (CYBER) از طریق Cyber Mainnet را متوقف کرده است."
+    }
+  },
+  {
+    "id": "binance-2026-12-12-us-stocks-adr-fees",
+    "exchange": "binance",
+    "date": "2026-12-12",
+    "category": "fees",
+    "sourceUrl": "https://x.com/binance/status/2131729527353307375",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance posts a notice on ADR fees for U.S. stocks",
+      "zh": "币安发布美股 ADR 费用通知",
+      "fr": "Binance publie un avis sur les frais d’ADR pour les actions américaines",
+      "pt": "A Binance publica um aviso sobre taxas de ADR para ações dos EUA",
+      "ko": "바이낸스, 미국 주식 ADR 수수료 공지를 게시",
+      "ja": "Binance、米国株のADR手数料に関する告知を掲載",
+      "ru": "Binance публикует уведомление о комиссиях ADR для акций США",
+      "fa": "بایننس اطلاعیه‌ای درباره کارمزد ADR سهام آمریکا منتشر کرد"
+    },
+    "summary": {
+      "en": "Binance posted a notice on ADR fees for U.S. stocks on Binance Stock Trading.",
+      "zh": "币安发布了关于币安股票交易中美股 ADR 费用的通知。",
+      "fr": "Binance a publié un avis sur les frais d’ADR pour les actions américaines sur Binance Stock Trading.",
+      "pt": "A Binance publicou um aviso sobre taxas de ADR para ações dos EUA no Binance Stock Trading.",
+      "ko": "바이낸스는 Binance Stock Trading의 미국 주식 ADR 수수료에 관한 공지를 게시했습니다.",
+      "ja": "Binanceは、Binance Stock Tradingにおける米国株のADR手数料に関する告知を掲載しました。",
+      "ru": "Binance опубликовала уведомление о комиссиях ADR для акций США в Binance Stock Trading.",
+      "fa": "بایننس اطلاعیه‌ای درباره کارمزد ADR سهام آمریکا در Binance Stock Trading منتشر کرد."
+    }
+  },
+  {
+    "id": "binance-2026-12-12-spot-tick-size-updates",
+    "exchange": "binance",
+    "date": "2026-12-12",
+    "category": "other",
+    "sourceUrl": "https://x.com/binance/status/2131729525214216402",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance updates tick sizes for spot trading pairs",
+      "zh": "币安更新现货交易对的最小价格变动单位",
+      "fr": "Binance met à jour les tick sizes des paires de trading au comptant",
+      "pt": "A Binance atualiza os tick sizes dos pares de negociação à vista",
+      "ko": "바이낸스, 현물 거래쌍의 tick size를 업데이트",
+      "ja": "Binance、現物取引ペアのtick sizeを更新",
+      "ru": "Binance обновляет tick size спотовых торговых пар",
+      "fa": "بایننس tick size جفت‌های معاملات اسپات را به‌روز کرد"
+    },
+    "summary": {
+      "en": "Binance announced updates on tick size for spot trading pairs.",
+      "zh": "币安宣布更新现货交易对的最小价格变动单位（Tick Size）。",
+      "fr": "Binance a annoncé des mises à jour du tick size pour les paires de trading au comptant.",
+      "pt": "A Binance anunciou atualizações do tick size para pares de negociação à vista.",
+      "ko": "바이낸스는 현물 거래쌍의 tick size 업데이트를 발표했습니다.",
+      "ja": "Binanceは、現物取引ペアのtick sizeの更新を発表しました。",
+      "ru": "Binance объявила об обновлениях tick size для спотовых торговых пар.",
+      "fa": "بایننس به‌روزرسانی tick size برای جفت‌های معاملات اسپات را اعلام کرد."
+    }
+  },
+  {
+    "id": "binance-2026-12-12-cyph-reverse-split",
+    "exchange": "binance",
+    "date": "2026-12-12",
+    "category": "other",
+    "sourceUrl": "https://x.com/binance/status/2131729523372966010",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance will support Cypherpunk Technologies (CYPH) 1-for-10 reverse stock split via bStocks",
+      "zh": "币安将通过 bStocks 支持 Cypherpunk Technologies（CYPH）1 拆 10 反向拆股",
+      "fr": "Binance prendra en charge le regroupement d’actions 1-for-10 de Cypherpunk Technologies (CYPH) via bStocks",
+      "pt": "A Binance vai suportar o reverse stock split 1-for-10 da Cypherpunk Technologies (CYPH) via bStocks",
+      "ko": "바이낸스, bStocks로 Cypherpunk Technologies(CYPH)의 1-for-10 주식 병합을 지원",
+      "ja": "Binance、bStocks経由でCypherpunk Technologies（CYPH）の1-for-10株式併合に対応",
+      "ru": "Binance поддержит обратный сплит акций Cypherpunk Technologies (CYPH) 1-for-10 через bStocks",
+      "fa": "بایننس از طریق bStocks تجمیع معکوس سهام 1-for-10 شرکت Cypherpunk Technologies (CYPH) را پشتیبانی می‌کند"
+    },
+    "summary": {
+      "en": "Binance said it will support the Cypherpunk Technologies (CYPH) 1-for-10 reverse stock split via bStocks.",
+      "zh": "币安表示，将通过 bStocks 支持 Cypherpunk Technologies（CYPH）的 1 拆 10 反向拆股。",
+      "fr": "Binance a indiqué qu’elle prendra en charge le regroupement d’actions 1-for-10 de Cypherpunk Technologies (CYPH) via bStocks.",
+      "pt": "A Binance disse que vai suportar o reverse stock split 1-for-10 da Cypherpunk Technologies (CYPH) via bStocks.",
+      "ko": "바이낸스는 bStocks를 통해 Cypherpunk Technologies(CYPH)의 1-for-10 주식 병합을 지원한다고 밝혔습니다.",
+      "ja": "Binanceは、bStocksを通じてCypherpunk Technologies（CYPH）の1-for-10株式併合に対応すると述べました。",
+      "ru": "Binance сообщила, что поддержит обратный сплит акций Cypherpunk Technologies (CYPH) 1-for-10 через bStocks.",
+      "fa": "بایننس گفت از طریق bStocks تجمیع معکوس سهام 1-for-10 شرکت Cypherpunk Technologies (CYPH) را پشتیبانی خواهد کرد."
+    }
+  },
+  {
+    "id": "binance-2026-12-12-earn-yield-arena-weekly",
+    "exchange": "binance",
+    "date": "2026-12-12",
+    "category": "promotion",
+    "sourceUrl": "https://x.com/binance/status/2131729521422544956",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance Earn Yield Arena offers up to 35% APR in this week's limited-time offers",
+      "zh": "币安赚币 Yield Arena 本周限时活动最高 35% 年化",
+      "fr": "Binance Earn Yield Arena propose jusqu’à 35% d’APR dans les offres limitées de cette semaine",
+      "pt": "O Binance Earn Yield Arena oferece até 35% de APR nas ofertas por tempo limitado desta semana",
+      "ko": "바이낸스 Earn Yield Arena, 이번 주 한정 혜택 최고 35% APR",
+      "ja": "Binance Earn Yield Arena、今週の期間限定オファーで最大35% APR",
+      "ru": "Binance Earn Yield Arena предлагает до 35% APR в ограниченных предложениях этой недели",
+      "fa": "Binance Earn Yield Arena در پیشنهادهای محدود این هفته تا 35% APR ارائه می‌کند"
+    },
+    "summary": {
+      "en": "Binance said Binance Earn Yield Arena offers up to 35% APR with this week's new limited-time offers.",
+      "zh": "币安表示，币安赚币 Yield Arena 本周新增限时活动，最高可享 35% 年化收益。",
+      "fr": "Binance a indiqué que Binance Earn Yield Arena propose jusqu’à 35% d’APR avec les nouvelles offres à durée limitée de cette semaine.",
+      "pt": "A Binance disse que o Binance Earn Yield Arena oferece até 35% de APR com as novas ofertas por tempo limitado desta semana.",
+      "ko": "바이낸스는 바이낸스 Earn Yield Arena가 이번 주 새 한정 혜택으로 최고 35% APR을 제공한다고 밝혔습니다.",
+      "ja": "Binanceは、Binance Earn Yield Arenaが今週の新しい期間限定オファーで最大35% APRを提供すると述べました。",
+      "ru": "Binance сообщила, что Binance Earn Yield Arena предлагает до 35% APR в новых ограниченных по времени предложениях этой недели.",
+      "fa": "بایننس گفت Binance Earn Yield Arena با پیشنهادهای محدود زمانی جدید این هفته تا 35% APR ارائه می‌کند."
+    }
+  },
+  {
+    "id": "binance-2026-12-12-margin-maintenance-postponed",
+    "exchange": "binance",
+    "date": "2026-12-12",
+    "category": "other",
+    "sourceUrl": "https://x.com/binance/status/2131729519346368787",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance postpones Margin system maintenance; certain order types will be canceled",
+      "zh": "币安推迟杠杆系统维护，部分订单类型将被取消",
+      "fr": "Binance reporte la maintenance du système Margin ; certains types d’ordres seront annulés",
+      "pt": "A Binance adia a manutenção do sistema Margin; certos tipos de ordens serão cancelados",
+      "ko": "바이낸스, Margin 시스템 점검을 연기하고 일부 주문 유형은 취소",
+      "ja": "Binance、Marginシステムのメンテナンスを延期し、一部の注文タイプはキャンセル",
+      "ru": "Binance откладывает обслуживание системы Margin; некоторые типы ордеров будут отменены",
+      "fa": "بایننس نگهداری سیستم Margin را به تعویق انداخت؛ برخی انواع سفارش لغو می‌شوند"
+    },
+    "summary": {
+      "en": "Binance said Margin system maintenance is postponed and certain order types will be canceled.",
+      "zh": "币安表示，杠杆（Margin）系统维护已推迟，部分订单类型将被取消。",
+      "fr": "Binance a indiqué que la maintenance du système Margin est reportée et que certains types d’ordres seront annulés.",
+      "pt": "A Binance disse que a manutenção do sistema Margin foi adiada e que certos tipos de ordens serão cancelados.",
+      "ko": "바이낸스는 Margin 시스템 점검이 연기되었고 일부 주문 유형이 취소된다고 밝혔습니다.",
+      "ja": "Binanceは、Marginシステムのメンテナンスが延期され、一部の注文タイプがキャンセルされると述べました。",
+      "ru": "Binance сообщила, что обслуживание системы Margin отложено и некоторые типы ордеров будут отменены.",
+      "fa": "بایننس گفت نگهداری سیستم Margin به تعویق افتاده و برخی انواع سفارش لغو خواهند شد."
+    }
+  },
+  {
+    "id": "binance-2026-12-12-rwusd-zero-fee-update",
+    "exchange": "binance",
+    "date": "2026-12-12",
+    "category": "fees",
+    "sourceUrl": "https://x.com/binance/status/2131729517253451812",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance updates the RWUSD Zero Trading Fee Promotion",
+      "zh": "币安更新 RWUSD 零交易手续费活动",
+      "fr": "Binance met à jour la RWUSD Zero Trading Fee Promotion",
+      "pt": "A Binance atualiza a RWUSD Zero Trading Fee Promotion",
+      "ko": "바이낸스, RWUSD Zero Trading Fee Promotion을 업데이트",
+      "ja": "Binance、RWUSD Zero Trading Fee Promotionを更新",
+      "ru": "Binance обновляет акцию RWUSD Zero Trading Fee Promotion",
+      "fa": "بایننس RWUSD Zero Trading Fee Promotion را به‌روز کرد"
+    },
+    "summary": {
+      "en": "Binance said it updates the RWUSD Zero Trading Fee Promotion for all users.",
+      "zh": "币安表示，已面向所有用户更新 RWUSD 零交易手续费活动。",
+      "fr": "Binance a indiqué qu’elle met à jour la RWUSD Zero Trading Fee Promotion pour tous les utilisateurs.",
+      "pt": "A Binance disse que atualiza a RWUSD Zero Trading Fee Promotion para todos os utilizadores.",
+      "ko": "바이낸스는 모든 사용자를 대상으로 RWUSD Zero Trading Fee Promotion을 업데이트한다고 밝혔습니다.",
+      "ja": "Binanceは、すべての利用者向けにRWUSD Zero Trading Fee Promotionを更新すると述べました。",
+      "ru": "Binance сообщила, что обновляет RWUSD Zero Trading Fee Promotion для всех пользователей.",
+      "fa": "بایننس گفت RWUSD Zero Trading Fee Promotion را برای همه کاربران به‌روز می‌کند."
+    }
+  },
+  {
+    "id": "binance-2026-12-12-margin-loans-delist-glmr-porto",
+    "exchange": "binance",
+    "date": "2026-12-12",
+    "category": "listing",
+    "sourceUrl": "https://x.com/binance/status/2131729514912985223",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance Margin and Loans delist GLMR and PORTO",
+      "zh": "币安杠杆和借币下架 GLMR 和 PORTO",
+      "fr": "Binance Margin et Loans retirent GLMR et PORTO",
+      "pt": "Binance Margin e Loans removem GLMR e PORTO",
+      "ko": "바이낸스 Margin과 Loans, GLMR과 PORTO를 상장 폐지",
+      "ja": "Binance MarginとLoansがGLMRとPORTOを上場廃止",
+      "ru": "Binance Margin и Loans исключают GLMR и PORTO",
+      "fa": "Binance Margin و Loans، GLMR و PORTO را از فهرست خارج کردند"
+    },
+    "summary": {
+      "en": "Binance said Binance Margin and Loans delisted GLMR and PORTO.",
+      "zh": "币安表示，币安杠杆和借币已下架 GLMR 和 PORTO。",
+      "fr": "Binance a indiqué que Binance Margin et Loans ont retiré GLMR et PORTO.",
+      "pt": "A Binance disse que o Binance Margin e o Loans removeram GLMR e PORTO.",
+      "ko": "바이낸스는 바이낸스 Margin과 Loans가 GLMR과 PORTO를 상장 폐지했다고 밝혔습니다.",
+      "ja": "Binanceは、Binance MarginとLoansがGLMRとPORTOを上場廃止したと述べました。",
+      "ru": "Binance сообщила, что Binance Margin и Loans исключили GLMR и PORTO.",
+      "fa": "بایننس گفت Binance Margin و Loans، GLMR و PORTO را از فهرست خارج کردند."
+    }
+  },
+  {
+    "id": "okx-2026-12-12-x-layer-post-quantum-testnet",
+    "exchange": "okx",
+    "date": "2026-12-12",
+    "category": "product",
+    "sourceUrl": "https://x.com/okx/status/2131581366504702280",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "OKX enables native post-quantum signature verification on X Layer testnet",
+      "zh": "OKX 在 X Layer 测试网上启用原生后量子签名验证",
+      "fr": "OKX active la vérification native de signatures post-quantiques sur le testnet X Layer",
+      "pt": "A OKX ativa a verificação nativa de assinaturas pós-quânticas na testnet X Layer",
+      "ko": "OKX, X Layer 테스트넷에서 네이티브 양자내성 서명 검증을 활성화",
+      "ja": "OKX、X Layerテストネットでネイティブな耐量子署名検証を有効化",
+      "ru": "OKX включает нативную проверку постквантовых подписей в тестнете X Layer",
+      "fa": "OKX تأیید امضای پساکوانتومی بومی را در تست‌نت X Layer فعال کرد"
+    },
+    "summary": {
+      "en": "OKX said that, with support from ecosystem partners, it has enabled native post-quantum signature verification on X Layer testnet.",
+      "zh": "OKX 表示，在生态合作伙伴的支持下，已在 X Layer 测试网上启用原生后量子签名验证。",
+      "fr": "OKX a indiqué que, avec le soutien de partenaires de l’écosystème, elle a activé la vérification native de signatures post-quantiques sur le testnet X Layer.",
+      "pt": "A OKX disse que, com o apoio de parceiros do ecossistema, ativou a verificação nativa de assinaturas pós-quânticas na testnet X Layer.",
+      "ko": "OKX는 생태계 파트너의 지원으로 X Layer 테스트넷에서 네이티브 양자내성 서명 검증을 활성화했다고 밝혔습니다.",
+      "ja": "OKXは、エコシステムパートナーの支援を得て、X Layerテストネットでネイティブな耐量子署名検証を有効にしたと述べました。",
+      "ru": "OKX сообщила, что при поддержке партнёров экосистемы включила нативную проверку постквантовых подписей в тестнете X Layer.",
+      "fa": "OKX گفت با پشتیبانی شرکای اکوسیستم، تأیید امضای پساکوانتومی بومی را در تست‌نت X Layer فعال کرده است."
+    }
+  },
+  {
+    "id": "okx-2026-12-12-card-europe-extra-cashback",
+    "exchange": "okx",
+    "date": "2026-12-12",
+    "category": "promotion",
+    "sourceUrl": "https://x.com/okx/status/2131743386977657296",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "OKX Card in Europe offers an extra 2% cashback, capped at €20",
+      "zh": "OKX Card 欧洲用户额外享 2% 返现，上限 20 欧元",
+      "fr": "OKX Card en Europe offre 2% de cashback supplémentaire, plafonné à €20",
+      "pt": "O OKX Card na Europa oferece mais 2% de cashback, com limite de €20",
+      "ko": "유럽 OKX Card, 추가 2% 캐시백, 상한 €20",
+      "ja": "欧州のOKX Card、追加2%キャッシュバック、上限€20",
+      "ru": "OKX Card в Европе дает дополнительные 2% кэшбэка, с лимитом €20",
+      "fa": "OKX Card در اروپا 2% کش‌بک اضافه می‌دهد، با سقف €20"
+    },
+    "summary": {
+      "en": "OKX said OKX Card users in Europe can get an extra 2% cashback on top of regular cashback, capped at €20, spending anywhere Mastercard is accepted with no FX fees abroad.",
+      "zh": "OKX 表示，欧洲的 OKX Card 用户可在常规返现基础上额外获得 2% 返现，上限 20 欧元；可在接受 Mastercard 的地方消费，境外消费无外汇手续费。",
+      "fr": "OKX a indiqué que les utilisateurs d’OKX Card en Europe peuvent obtenir 2% de cashback supplémentaire en plus du cashback habituel, plafonné à €20, en dépensant partout où Mastercard est acceptée, sans frais de change à l’étranger.",
+      "pt": "A OKX disse que os utilizadores do OKX Card na Europa podem obter mais 2% de cashback além do cashback habitual, com limite de €20, gastando em qualquer lugar onde a Mastercard seja aceite, sem taxas de câmbio no estrangeiro.",
+      "ko": "OKX는 유럽의 OKX Card 사용자가 일반 캐시백에 더해 추가 2% 캐시백을 받을 수 있으며 상한은 €20이고, Mastercard를 받는 곳이라면 어디서나 쓸 수 있으며 해외 사용 시 환전 수수료가 없다고 밝혔습니다.",
+      "ja": "OKXは、欧州のOKX Card利用者が通常のキャッシュバックに加えて追加2%のキャッシュバックを受け取れ、上限は€20で、Mastercardが使える場所ならどこでも使え、海外利用に為替手数料はないと述べました。",
+      "ru": "OKX сообщила, что пользователи OKX Card в Европе могут получить дополнительные 2% кэшбэка сверх обычного, с лимитом €20, тратя везде, где принимают Mastercard, без комиссий за обмен валюты за рубежом.",
+      "fa": "OKX گفت کاربران OKX Card در اروپا می‌توانند علاوه بر کش‌بک معمول 2% کش‌بک اضافه بگیرند، با سقف €20، و هر جا Mastercard پذیرفته می‌شود خرج کنند، بدون کارمزد تبدیل ارز در خارج."
+    }
+  },
+  {
+    "id": "binance-2026-12-11-new-btc-destination-addresses",
+    "exchange": "binance",
+    "date": "2026-12-11",
+    "category": "other",
+    "sourceUrl": "https://x.com/binance/status/2131241689809658141",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance shares two new BTC destination addresses",
+      "zh": "币安公布两个新的 BTC 目标地址",
+      "fr": "Binance partage deux nouvelles adresses de destination BTC",
+      "pt": "A Binance partilha dois novos endereços de destino BTC",
+      "ko": "바이낸스, 새 BTC 목적지 주소 2개를 공개",
+      "ja": "Binance、新しいBTC送金先アドレスを2つ公開",
+      "ru": "Binance публикует два новых адреса назначения BTC",
+      "fa": "بایننس دو نشانی مقصد جدید BTC را اعلام کرد"
+    },
+    "summary": {
+      "en": "Binance said the two new BTC destination addresses are bc1q5kvqgze3ryd78xw0txfluk8qpk4yklfrzag2wd and bc1qa3zz79vvex6qztn3euqldw5xnwgyfjnut4926r.",
+      "zh": "币安表示，两个新的 BTC 目标地址为 bc1q5kvqgze3ryd78xw0txfluk8qpk4yklfrzag2wd 和 bc1qa3zz79vvex6qztn3euqldw5xnwgyfjnut4926r。",
+      "fr": "Binance a indiqué que les deux nouvelles adresses de destination BTC sont bc1q5kvqgze3ryd78xw0txfluk8qpk4yklfrzag2wd et bc1qa3zz79vvex6qztn3euqldw5xnwgyfjnut4926r.",
+      "pt": "A Binance disse que os dois novos endereços de destino BTC são bc1q5kvqgze3ryd78xw0txfluk8qpk4yklfrzag2wd e bc1qa3zz79vvex6qztn3euqldw5xnwgyfjnut4926r.",
+      "ko": "바이낸스는 새 BTC 목적지 주소 2개가 bc1q5kvqgze3ryd78xw0txfluk8qpk4yklfrzag2wd와 bc1qa3zz79vvex6qztn3euqldw5xnwgyfjnut4926r라고 밝혔습니다.",
+      "ja": "Binanceは、新しいBTC送金先アドレス2つがbc1q5kvqgze3ryd78xw0txfluk8qpk4yklfrzag2wdとbc1qa3zz79vvex6qztn3euqldw5xnwgyfjnut4926rだと述べました。",
+      "ru": "Binance сообщила, что два новых адреса назначения BTC — bc1q5kvqgze3ryd78xw0txfluk8qpk4yklfrzag2wd и bc1qa3zz79vvex6qztn3euqldw5xnwgyfjnut4926r.",
+      "fa": "بایننس گفت دو نشانی مقصد جدید BTC عبارت‌اند از bc1q5kvqgze3ryd78xw0txfluk8qpk4yklfrzag2wd و bc1qa3zz79vvex6qztn3euqldw5xnwgyfjnut4926r."
+    }
+  },
+  {
+    "id": "binance-2026-12-11-ai-pro-backtesting",
+    "exchange": "binance",
+    "date": "2026-12-11",
+    "category": "product",
+    "sourceUrl": "https://x.com/binance/status/2131328543929798831",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance AI Pro shows 30-day backtest results for strategies",
+      "zh": "币安 AI Pro 可查看策略 30 天回测结果",
+      "fr": "Binance AI Pro affiche les résultats de backtest sur 30 jours des stratégies",
+      "pt": "O Binance AI Pro mostra resultados de backtest de 30 dias das estratégias",
+      "ko": "바이낸스 AI Pro, 전략의 30일 백테스트 결과를 표시",
+      "ja": "Binance AI Pro、戦略の30日バックテスト結果を表示",
+      "ru": "Binance AI Pro показывает результаты 30-дневного бэктеста стратегий",
+      "fa": "Binance AI Pro نتایج بک‌تست 30 روزه استراتژی‌ها را نشان می‌دهد"
+    },
+    "summary": {
+      "en": "Binance said users can view 30-day historical backtest results for all strategies before choosing one with Binance AI Pro.",
+      "zh": "币安表示，用户在选择策略前，可通过币安 AI Pro 查看所有策略 30 天的历史回测结果。",
+      "fr": "Binance a indiqué que les utilisateurs peuvent consulter les résultats de backtest historique sur 30 jours de toutes les stratégies avant d’en choisir une avec Binance AI Pro.",
+      "pt": "A Binance disse que os utilizadores podem ver os resultados de backtest histórico de 30 dias de todas as estratégias antes de escolher uma com o Binance AI Pro.",
+      "ko": "바이낸스는 사용자가 바이낸스 AI Pro로 전략을 고르기 전에 모든 전략의 30일 과거 백테스트 결과를 볼 수 있다고 밝혔습니다.",
+      "ja": "Binanceは、利用者がBinance AI Proで戦略を選ぶ前に、すべての戦略の30日の過去バックテスト結果を確認できると述べました。",
+      "ru": "Binance сообщила, что пользователи могут посмотреть 30-дневные исторические результаты бэктеста всех стратегий, прежде чем выбрать одну в Binance AI Pro.",
+      "fa": "بایننس گفت کاربران پیش از انتخاب یک استراتژی با Binance AI Pro می‌توانند نتایج بک‌تست تاریخی 30 روزه همه استراتژی‌ها را ببینند."
+    }
+  },
+  {
+    "id": "binance-2026-12-11-post-quantum-security-hub",
+    "exchange": "binance",
+    "date": "2026-12-11",
+    "category": "product",
+    "sourceUrl": "https://x.com/binance/status/2131365549728817482",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance launches its Post-Quantum Security Hub",
+      "zh": "币安推出后量子安全中心（Post-Quantum Security Hub）",
+      "fr": "Binance lance son Post-Quantum Security Hub",
+      "pt": "A Binance lança o Post-Quantum Security Hub",
+      "ko": "바이낸스, Post-Quantum Security Hub를 출시",
+      "ja": "Binance、Post-Quantum Security Hubを開始",
+      "ru": "Binance запускает Post-Quantum Security Hub",
+      "fa": "بایننس Post-Quantum Security Hub را راه‌اندازی کرد"
+    },
+    "summary": {
+      "en": "Binance said it has launched its Post-Quantum Security Hub, noting there is no public evidence that today's quantum computers can break the cryptographic signatures used in crypto, but it is preparing for the future.",
+      "zh": "币安表示已推出后量子安全中心（Post-Quantum Security Hub），并指出目前没有公开证据表明现有量子计算机能破解加密领域使用的密码学签名，但币安正在为未来做准备。",
+      "fr": "Binance a indiqué avoir lancé son Post-Quantum Security Hub, en notant qu’il n’existe aucune preuve publique que les ordinateurs quantiques actuels puissent casser les signatures cryptographiques utilisées dans la crypto, mais qu’elle se prépare pour l’avenir.",
+      "pt": "A Binance disse que lançou o Post-Quantum Security Hub, observando que não há evidência pública de que os computadores quânticos de hoje consigam quebrar as assinaturas criptográficas usadas em cripto, mas que se está a preparar para o futuro.",
+      "ko": "바이낸스는 Post-Quantum Security Hub를 출시했으며, 오늘날의 양자 컴퓨터가 암호화 분야에서 쓰이는 암호 서명을 깰 수 있다는 공개 증거는 없지만 미래에 대비하고 있다고 밝혔습니다.",
+      "ja": "BinanceはPost-Quantum Security Hubを開始したと述べ、今日の量子コンピュータが暗号分野で使われる暗号署名を破れるという公開証拠はないが、将来に備えているとしました。",
+      "ru": "Binance сообщила, что запустила Post-Quantum Security Hub, отметив, что нет публичных свидетельств того, что сегодняшние квантовые компьютеры могут взломать криптографические подписи, используемые в крипто, но она готовится к будущему.",
+      "fa": "بایننس گفت Post-Quantum Security Hub را راه‌اندازی کرده و اشاره کرد هیچ شواهد عمومی وجود ندارد که رایانه‌های کوانتومی امروز بتوانند امضاهای رمزنگاری مورد استفاده در رمزارز را بشکنند، اما برای آینده آماده می‌شود."
+    }
+  },
+  {
+    "id": "binance-2026-12-11-binance-treats-futures",
+    "exchange": "binance",
+    "date": "2026-12-11",
+    "category": "promotion",
+    "sourceUrl": "https://x.com/binance/status/2131389284296937539",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance Treats offers 100,000 USDC in rewards for Futures tasks",
+      "zh": "币安 Treats 活动上线，完成合约任务可瓜分 100,000 USDC",
+      "fr": "Binance Treats offre 100,000 USDC de récompenses pour des tâches Futures",
+      "pt": "O Binance Treats oferece 100,000 USDC em recompensas por tarefas de Futures",
+      "ko": "바이낸스 Treats, 선물 과제로 100,000 USDC 보상",
+      "ja": "Binance Treats、先物タスクで100,000 USDCの報酬",
+      "ru": "Binance Treats предлагает 100,000 USDC наград за задания Futures",
+      "fa": "Binance Treats برای وظایف Futures 100,000 USDC پاداش می‌دهد"
+    },
+    "summary": {
+      "en": "Binance said Binance Treats is live with 100,000 USDC in rewards: users complete Futures tasks to earn a fixed USDC reward for each task, open to returning, new and active futures users, with limited quotas, ending 23 December.",
+      "zh": "币安表示，Binance Treats 活动已上线，奖励总额 100,000 USDC：用户完成合约任务即可获得每项任务固定的 USDC 奖励，面向回归、新用户和活跃合约用户，名额有限，12 月 23 日结束。",
+      "fr": "Binance a indiqué que Binance Treats est en ligne avec 100,000 USDC de récompenses : les utilisateurs accomplissent des tâches Futures pour gagner une récompense USDC fixe par tâche. L’offre est ouverte aux utilisateurs de futures de retour, nouveaux et actifs, avec des quotas limités, et se termine le 23 décembre.",
+      "pt": "A Binance disse que o Binance Treats está no ar com 100,000 USDC em recompensas: os utilizadores completam tarefas de Futures para ganhar uma recompensa fixa em USDC por tarefa. Está aberto a utilizadores de futuros que regressam, novos e ativos, com quotas limitadas, e termina a 23 de dezembro.",
+      "ko": "바이낸스는 Binance Treats가 100,000 USDC 보상으로 시작됐다고 밝혔습니다. 사용자는 선물(Futures) 과제를 완료해 과제마다 고정 USDC 보상을 받으며, 복귀·신규·활성 선물 이용자에게 열려 있고 정원은 제한되며 12월 23일에 끝납니다.",
+      "ja": "Binanceは、Binance Treatsが100,000 USDCの報酬で開始したと述べました。利用者は先物（Futures）タスクを完了してタスクごとに固定のUSDC報酬を得られ、復帰・新規・アクティブな先物利用者を対象とし、枠は限られ、12月23日に終了します。",
+      "ru": "Binance сообщила, что Binance Treats запущена с наградами на 100,000 USDC: пользователи выполняют задания Futures и получают фиксированную награду в USDC за каждое задание. Акция открыта возвращающимся, новым и активным пользователям фьючерсов, квоты ограничены, окончание 23 декабря.",
+      "fa": "بایننس گفت Binance Treats با 100,000 USDC پاداش زنده است: کاربران وظایف Futures را کامل می‌کنند تا برای هر وظیفه پاداش ثابت USDC بگیرند. برای کاربران بازگشتی، جدید و فعال فیوچرز باز است، سهمیه محدود دارد و 23 دسامبر پایان می‌یابد."
+    }
+  },
+  {
+    "id": "okx-2026-12-11-bitcoin-post-quantum-infrastructure",
+    "exchange": "okx",
+    "date": "2026-12-11",
+    "category": "other",
+    "sourceUrl": "https://x.com/okx/status/2131252642064286045",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "OKX prepares custody, wallet, deposit and withdrawal infrastructure for Bitcoin's post-quantum upgrade",
+      "zh": "OKX 为比特币后量子升级准备托管、钱包、充值和提现基础设施",
+      "fr": "OKX prépare l’infrastructure de conservation, de wallet, de dépôt et de retrait pour la mise à niveau post-quantique de Bitcoin",
+      "pt": "A OKX prepara a infraestrutura de custódia, carteira, depósito e levantamento para a atualização pós-quântica do Bitcoin",
+      "ko": "OKX, Bitcoin의 양자내성 업그레이드를 위해 수탁·월렛·입출금 인프라를 준비",
+      "ja": "OKX、Bitcoinの耐量子アップグレードに向けカストディ、ウォレット、入出金インフラを準備",
+      "ru": "OKX готовит инфраструктуру хранения, кошельков, депозитов и выводов к постквантовому обновлению Bitcoin",
+      "fa": "OKX زیرساخت حضانت، کیف پول، واریز و برداشت را برای ارتقای پساکوانتومی Bitcoin آماده می‌کند"
+    },
+    "summary": {
+      "en": "OKX said it is actively preparing its custody, wallet, deposit and withdrawal infrastructure for Bitcoin's post-quantum upgrade, collaborating with industry leaders on engineering support, and that no action is required from customers right now.",
+      "zh": "OKX 表示，正在积极为比特币的后量子升级准备托管、钱包、充值和提现基础设施，并与行业领先者合作提供工程支持；目前用户无需采取任何操作。",
+      "fr": "OKX a indiqué qu’elle prépare activement son infrastructure de conservation, de wallet, de dépôt et de retrait pour la mise à niveau post-quantique de Bitcoin, en collaborant avec des leaders du secteur sur le soutien technique, et qu’aucune action n’est requise des clients pour le moment.",
+      "pt": "A OKX disse que está a preparar ativamente a sua infraestrutura de custódia, carteira, depósito e levantamento para a atualização pós-quântica do Bitcoin, colaborando com líderes do setor no apoio de engenharia, e que neste momento não é necessária qualquer ação dos clientes.",
+      "ko": "OKX는 Bitcoin의 양자내성 업그레이드를 위해 수탁, 월렛, 입금, 출금 인프라를 적극 준비하고 있으며, 엔지니어링 지원을 위해 업계 선도 주체와 협력하고, 현재 고객이 취할 조치는 없다고 밝혔습니다.",
+      "ja": "OKXは、Bitcoinの耐量子アップグレードに向けてカストディ、ウォレット、入金、出金のインフラを積極的に準備し、エンジニアリング支援について業界のリーダーと協力しており、現時点で顧客の対応は不要だと述べました。",
+      "ru": "OKX сообщила, что активно готовит инфраструктуру хранения, кошельков, депозитов и выводов к постквантовому обновлению Bitcoin, сотрудничает с лидерами отрасли по инженерной поддержке и что от клиентов сейчас не требуется никаких действий.",
+      "fa": "OKX گفت فعالانه زیرساخت حضانت، کیف پول، واریز و برداشت خود را برای ارتقای پساکوانتومی Bitcoin آماده می‌کند، در پشتیبانی مهندسی با رهبران صنعت همکاری دارد و در حال حاضر اقدامی از مشتریان لازم نیست."
+    }
+  },
+  {
+    "id": "okx-2026-12-11-simple-earn-tokenized-equities",
+    "exchange": "okx",
+    "date": "2026-12-11",
+    "category": "product",
+    "sourceUrl": "https://x.com/okx/status/2131316825929797897",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "OKX Simple Earn supports hourly rewards on 8 tokenized stocks and ETFs",
+      "zh": "OKX 简单赚币支持 8 种代币化股票和 ETF，按小时发放收益",
+      "fr": "OKX Simple Earn prend en charge des récompenses horaires sur 8 actions et ETF tokenisés",
+      "pt": "O OKX Simple Earn suporta recompensas horárias em 8 ações e ETF tokenizados",
+      "ko": "OKX Simple Earn, 토큰화 주식과 ETF 8종에 시간당 보상",
+      "ja": "OKX Simple Earn、トークン化株式とETF 8種で時間ごとの報酬に対応",
+      "ru": "OKX Simple Earn поддерживает почасовые награды по 8 токенизированным акциям и ETF",
+      "fa": "OKX Simple Earn پاداش ساعتی روی 8 سهام و ETF توکنیزه‌شده را پشتیبانی می‌کند"
+    },
+    "summary": {
+      "en": "OKX said holders of tokenized stocks or ETFs on OKX can earn hourly rewards on them, with Simple Earn supporting 8 tokenized equities and ETFs.",
+      "zh": "OKX 表示，在 OKX 持有代币化股票或 ETF 的用户可获得按小时发放的收益，简单赚币支持 8 种代币化股票和 ETF。",
+      "fr": "OKX a indiqué que les détenteurs d’actions ou d’ETF tokenisés sur OKX peuvent percevoir des récompenses horaires sur ces actifs, Simple Earn prenant en charge 8 actions et ETF tokenisés.",
+      "pt": "A OKX disse que quem detém ações ou ETF tokenizados na OKX pode receber recompensas horárias sobre eles, e o Simple Earn suporta 8 ações e ETF tokenizados.",
+      "ko": "OKX는 OKX에서 토큰화 주식이나 ETF를 보유한 사용자가 시간당 보상을 받을 수 있으며, Simple Earn이 토큰화 주식과 ETF 8종을 지원한다고 밝혔습니다.",
+      "ja": "OKXは、OKXでトークン化株式またはETFを保有する人がそれらで時間ごとの報酬を得られ、Simple Earnがトークン化株式とETF 8種に対応すると述べました。",
+      "ru": "OKX сообщила, что держатели токенизированных акций или ETF на OKX могут получать по ним почасовые награды, а Simple Earn поддерживает 8 токенизированных акций и ETF.",
+      "fa": "OKX گفت دارندگان سهام یا ETF توکنیزه‌شده در OKX می‌توانند روی آن‌ها پاداش ساعتی بگیرند و Simple Earn از 8 سهام و ETF توکنیزه‌شده پشتیبانی می‌کند."
+    }
+  },
+  {
+    "id": "binance-2026-12-10-3era-rwa-mou",
+    "exchange": "binance",
+    "date": "2026-12-10",
+    "category": "other",
+    "sourceUrl": "https://x.com/binance/status/2130712328752492830",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance and 3ERA sign MoU to explore tokenising real-world assets",
+      "zh": "币安与 3ERA 签署谅解备忘录，探索现实世界资产代币化",
+      "fr": "Binance et 3ERA signent un MoU pour explorer la tokenisation d’actifs du monde réel",
+      "pt": "A Binance e a 3ERA assinam um MoU para explorar a tokenização de ativos do mundo real",
+      "ko": "바이낸스와 3ERA, 실물자산 토큰화 탐색을 위한 MoU 체결",
+      "ja": "Binanceと3ERA、実世界資産のトークン化を探るMoUに署名",
+      "ru": "Binance и 3ERA подписали MoU об изучении токенизации реальных активов",
+      "fa": "بایننس و 3ERA برای بررسی توکنیزه کردن دارایی‌های دنیای واقعی MoU امضا کردند"
+    },
+    "summary": {
+      "en": "Binance said it and 3ERA signed a non-binding MoU at Abu Dhabi Finance Week to explore tokenising real-world assets, starting in ADGM and selected Central Asian markets.",
+      "zh": "币安表示，在阿布扎比金融周期间与 3ERA 签署了不具约束力的谅解备忘录，探索现实世界资产代币化，首先从 ADGM 和部分中亚市场开始。",
+      "fr": "Binance a indiqué qu’elle et 3ERA ont signé un MoU non contraignant lors de l’Abu Dhabi Finance Week afin d’explorer la tokenisation d’actifs du monde réel, en commençant par l’ADGM et certains marchés d’Asie centrale.",
+      "pt": "A Binance disse que ela e a 3ERA assinaram um MoU não vinculativo na Abu Dhabi Finance Week para explorar a tokenização de ativos do mundo real, começando no ADGM e em mercados selecionados da Ásia Central.",
+      "ko": "바이낸스는 Abu Dhabi Finance Week에서 3ERA와 구속력 없는 MoU를 체결해 실물자산 토큰화를 탐색하며, ADGM과 일부 중앙아시아 시장에서 시작한다고 밝혔습니다.",
+      "ja": "Binanceは、Abu Dhabi Finance Weekで3ERAと拘束力のないMoUを結び、実世界資産のトークン化を探ると述べ、ADGMと一部の中央アジア市場から始めるとしています。",
+      "ru": "Binance сообщила, что она и 3ERA подписали необязывающий MoU на Abu Dhabi Finance Week, чтобы изучать токенизацию реальных активов, начиная с ADGM и отдельных рынков Центральной Азии.",
+      "fa": "بایننس گفت در Abu Dhabi Finance Week با 3ERA یک MoU غیرالزام‌آور امضا کرده تا توکنیزه کردن دارایی‌های دنیای واقعی را بررسی کند، و کار را از ADGM و بازارهای منتخب آسیای مرکزی آغاز می‌کند."
+    }
+  },
+  {
+    "id": "binance-2026-12-10-resume-predict-listing",
+    "exchange": "binance",
+    "date": "2026-12-10",
+    "category": "listing",
+    "sourceUrl": "https://x.com/binance/status/2130950681452519553",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance will resume the listing of Predict (PREDICT)",
+      "zh": "币安将恢复 Predict（PREDICT）上线",
+      "fr": "Binance reprendra la cotation de Predict (PREDICT)",
+      "pt": "A Binance vai retomar a listagem de Predict (PREDICT)",
+      "ko": "바이낸스, Predict(PREDICT) 상장을 재개",
+      "ja": "Binance、Predict（PREDICT）の上場を再開",
+      "ru": "Binance возобновит листинг Predict (PREDICT)",
+      "fa": "بایننس فهرست Predict (PREDICT) را از سر می‌گیرد"
+    },
+    "summary": {
+      "en": "Binance announced it will resume the listing of Predict (PREDICT).",
+      "zh": "币安宣布将恢复 Predict（PREDICT）的上线。",
+      "fr": "Binance a annoncé qu’elle reprendra la cotation de Predict (PREDICT).",
+      "pt": "A Binance anunciou que vai retomar a listagem de Predict (PREDICT).",
+      "ko": "바이낸스는 Predict(PREDICT) 상장을 재개한다고 발표했습니다.",
+      "ja": "Binanceは、Predict（PREDICT）の上場を再開すると発表しました。",
+      "ru": "Binance объявила, что возобновит листинг Predict (PREDICT).",
+      "fa": "بایننس اعلام کرد فهرست Predict (PREDICT) را از سر می‌گیرد."
+    }
+  },
+  {
+    "id": "binance-2026-12-10-spot-tournament-season-16",
+    "exchange": "binance",
+    "date": "2026-12-10",
+    "category": "promotion",
+    "sourceUrl": "https://x.com/binance/status/2130976456784466081",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance Spot Trading Tournament Season 16 offers up to 400 BNB in prizes",
+      "zh": "币安现货交易大赛第 16 季开启，奖池最高 400 BNB",
+      "fr": "La saison 16 du Spot Trading Tournament de Binance offre jusqu’à 400 BNB de prix",
+      "pt": "A temporada 16 do Spot Trading Tournament da Binance oferece até 400 BNB em prémios",
+      "ko": "바이낸스 현물 거래 토너먼트 시즌 16, 최고 400 BNB 상금",
+      "ja": "Binance現物トレーディングトーナメントシーズン16、賞金は最大400 BNB",
+      "ru": "Сезон 16 турнира Binance Spot Trading Tournament предлагает до 400 BNB призов",
+      "fa": "فصل 16 تورنمنت معاملات اسپات بایننس تا 400 BNB جایزه دارد"
+    },
+    "summary": {
+      "en": "Binance said Spot Trading Tournament Season 16 is live, with traders sharing a total prize pool of up to 400 BNB in token vouchers.",
+      "zh": "币安表示，现货交易大赛第 16 季已开启，参赛者可瓜分最高 400 BNB 代币券的总奖池。",
+      "fr": "Binance a indiqué que la saison 16 du Spot Trading Tournament est en ligne, les traders se partageant une cagnotte totale pouvant atteindre 400 BNB en bons de tokens.",
+      "pt": "A Binance disse que a temporada 16 do Spot Trading Tournament está no ar, e os traders partilham um prémio total de até 400 BNB em vales de tokens.",
+      "ko": "바이낸스는 현물 거래 토너먼트 시즌 16이 시작됐으며, 참가자가 토큰 바우처로 총 최고 400 BNB의 상금을 나눈다고 밝혔습니다.",
+      "ja": "Binanceは、Spot Trading Tournamentシーズン16が開始し、参加者がトークンバウチャーで総額最大400 BNBの賞金を分け合うと述べました。",
+      "ru": "Binance сообщила, что сезон 16 Spot Trading Tournament стартовал, и трейдеры делят общий призовой фонд до 400 BNB в токен-ваучерах.",
+      "fa": "بایننس گفت فصل 16 Spot Trading Tournament زنده است و معامله‌گران مجموع جایزه‌ای تا 400 BNB در ووچر توکن را تقسیم می‌کنند."
+    }
+  },
+  {
+    "id": "binance-2026-12-10-hot-wallet-fund-transfer",
+    "exchange": "binance",
+    "date": "2026-12-10",
+    "category": "other",
+    "sourceUrl": "https://x.com/binance/status/2130991668203598177",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance moves funds from a previously impacted hot wallet to new wallets",
+      "zh": "币安将此前受影响热钱包中的资金转移至新钱包",
+      "fr": "Binance transfère des fonds d’un hot wallet précédemment affecté vers de nouveaux wallets",
+      "pt": "A Binance transfere fundos de uma hot wallet anteriormente afetada para novas wallets",
+      "ko": "바이낸스, 이전에 영향을 받은 핫월렛의 자금을 새 월렛으로 이전",
+      "ja": "Binance、以前影響を受けたホットウォレットから新ウォレットへ資金を移動",
+      "ru": "Binance переводит средства с ранее затронутого горячего кошелька на новые кошельки",
+      "fa": "بایننس وجوه را از یک کیف پول داغِ پیش‌تر آسیب‌دیده به کیف‌های جدید منتقل می‌کند"
+    },
+    "summary": {
+      "en": "Binance said that, as part of its post-incident operational management and restoration, it is transferring funds from a previously impacted hot wallet to its new wallets, and that these transfers were intentionally not carried out earlier to maintain a full shutdown of the relevant hot wallet.",
+      "zh": "币安表示，作为事件后运营管理和恢复工作的一部分，正在将此前受影响的热钱包中的资金转移至新钱包；此前有意推迟这些转移，是为了保持相关热钱包的完全关闭状态。",
+      "fr": "Binance a indiqué que, dans le cadre de la gestion opérationnelle et de la remise en état après l’incident, elle transfère des fonds d’un hot wallet précédemment affecté vers ses nouveaux wallets, et que ces transferts n’avaient volontairement pas été effectués plus tôt afin de maintenir un arrêt complet du hot wallet concerné.",
+      "pt": "A Binance disse que, no âmbito da gestão operacional e da recuperação após o incidente, está a transferir fundos de uma hot wallet anteriormente afetada para as suas novas wallets, e que estas transferências não foram feitas antes de propósito, para manter um encerramento total da hot wallet em causa.",
+      "ko": "바이낸스는 사고 이후 운영 관리와 복구의 일환으로, 이전에 영향을 받은 핫월렛의 자금을 새 월렛으로 옮기고 있다고 밝혔습니다. 해당 핫월렛의 완전한 종료 상태를 유지하기 위해 이 이전을 의도적으로 더 일찍 하지 않았다고 했습니다.",
+      "ja": "Binanceは、事後の運用管理と復旧の一環として、以前影響を受けたホットウォレットから新しいウォレットへ資金を移していると述べました。関係するホットウォレットの完全な停止を保つため、これらの移転は意図的にそれ以前には行わなかったとしています。",
+      "ru": "Binance сообщила, что в рамках операционного управления и восстановления после инцидента переводит средства с ранее затронутого горячего кошелька на новые кошельки, и что эти переводы намеренно не проводились раньше, чтобы сохранить полное отключение соответствующего горячего кошелька.",
+      "fa": "بایننس گفت به‌عنوان بخشی از مدیریت عملیاتی و بازیابی پس از حادثه، وجوه را از یک کیف پول داغِ پیش‌تر آسیب‌دیده به کیف‌های جدید خود منتقل می‌کند، و این انتقال‌ها عمداً زودتر انجام نشد تا خاموشی کامل کیف پول داغ مربوط حفظ شود."
+    }
+  },
+  {
+    "id": "okx-2026-12-10-blockchain-association-post-quantum",
+    "exchange": "okx",
+    "date": "2026-12-10",
+    "category": "other",
+    "sourceUrl": "https://x.com/okx/status/2130754433818501618",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "OKX joins Blockchain Association and 80+ peers on post-quantum security",
+      "zh": "OKX 与区块链协会及 80 多家同行共同推进后量子安全",
+      "fr": "OKX rejoint la Blockchain Association et 80+ pairs sur la sécurité post-quantique",
+      "pt": "A OKX junta-se à Blockchain Association e a 80+ pares na segurança pós-quântica",
+      "ko": "OKX, Blockchain Association 및 80+ 업계 동료와 양자내성 보안에 참여",
+      "ja": "OKX、Blockchain Associationと80+の同業者とともに耐量子セキュリティへ",
+      "ru": "OKX присоединяется к Blockchain Association и 80+ коллегам по отрасли в постквантовой безопасности",
+      "fa": "OKX به Blockchain Association و 80+ همتای صنعت در امنیت پساکوانتومی می‌پیوندد"
+    },
+    "summary": {
+      "en": "OKX said it signed on with the Blockchain Association and 80+ industry peers to build post-quantum security into the products and infrastructure it operates.",
+      "zh": "OKX 表示，已与区块链协会（Blockchain Association）及 80 多家行业同行共同签署，将后量子安全融入其运营的产品和基础设施。",
+      "fr": "OKX a indiqué s’être engagée avec la Blockchain Association et 80+ pairs du secteur pour intégrer la sécurité post-quantique aux produits et à l’infrastructure qu’elle exploite.",
+      "pt": "A OKX disse que se associou à Blockchain Association e a 80+ pares do setor para incorporar segurança pós-quântica nos produtos e na infraestrutura que opera.",
+      "ko": "OKX는 Blockchain Association 및 80+ 업계 동료와 함께, 운영하는 제품과 인프라에 양자내성 보안을 구축하기로 서명했다고 밝혔습니다.",
+      "ja": "OKXは、Blockchain Associationおよび80+の業界の同業者とともに署名し、自らが運営する製品とインフラに耐量子セキュリティを組み込むと述べました。",
+      "ru": "OKX сообщила, что подписалась вместе с Blockchain Association и 80+ коллегами по отрасли, чтобы встроить постквантовую безопасность в продукты и инфраструктуру, которыми она управляет.",
+      "fa": "OKX گفت همراه با Blockchain Association و 80+ همتای صنعت امضا کرده تا امنیت پساکوانتومی را در محصولات و زیرساختی که اداره می‌کند بسازد."
+    }
+  },
+  {
+    "id": "okx-2026-12-10-solana-post-quantum-working-group",
+    "exchange": "okx",
+    "date": "2026-12-10",
+    "category": "other",
+    "sourceUrl": "https://x.com/okx/status/2130899544632332527",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "OKX joins Solana's Post-Quantum Working Group",
+      "zh": "OKX 加入 Solana 后量子工作组",
+      "fr": "OKX rejoint le Post-Quantum Working Group de Solana",
+      "pt": "A OKX junta-se ao Post-Quantum Working Group da Solana",
+      "ko": "OKX, Solana의 Post-Quantum Working Group에 합류",
+      "ja": "OKX、SolanaのPost-Quantum Working Groupに参加",
+      "ru": "OKX присоединяется к Post-Quantum Working Group Solana",
+      "fa": "OKX به Post-Quantum Working Group متعلق به Solana پیوست"
+    },
+    "summary": {
+      "en": "OKX said it has joined Solana's Post-Quantum Working Group and will work with blockchain communities to accelerate the transition to post-quantum security.",
+      "zh": "OKX 表示已加入 Solana 的后量子工作组，将与各区块链社区合作，加快向后量子安全过渡。",
+      "fr": "OKX a indiqué avoir rejoint le Post-Quantum Working Group de Solana et travailler avec les communautés blockchain pour accélérer la transition vers la sécurité post-quantique.",
+      "pt": "A OKX disse que se juntou ao Post-Quantum Working Group da Solana e vai trabalhar com as comunidades de blockchain para acelerar a transição para a segurança pós-quântica.",
+      "ko": "OKX는 Solana의 Post-Quantum Working Group에 합류했으며, 블록체인 커뮤니티와 협력해 양자내성 보안으로의 전환을 앞당기겠다고 밝혔습니다.",
+      "ja": "OKXは、SolanaのPost-Quantum Working Groupに参加し、ブロックチェーンコミュニティと協力して耐量子セキュリティへの移行を加速すると述べました。",
+      "ru": "OKX сообщила, что присоединилась к Post-Quantum Working Group Solana и будет работать с блокчейн-сообществами, чтобы ускорить переход к постквантовой безопасности.",
+      "fa": "OKX گفت به Post-Quantum Working Group متعلق به Solana پیوسته و با جوامع بلاکچین همکاری خواهد کرد تا گذار به امنیت پساکوانتومی را شتاب دهد."
+    }
+  },
+  {
+    "id": "okx-2026-12-10-onchain-perps-spot-app",
+    "exchange": "okx",
+    "date": "2026-12-10",
+    "category": "product",
+    "sourceUrl": "https://x.com/okx/status/2130996038596989154",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "OKX launches Onchain Perps and Spot in the OKX app",
+      "zh": "OKX App 上线链上永续合约和链上现货交易",
+      "fr": "OKX lance Onchain Perps et Spot dans l’application OKX",
+      "pt": "A OKX lança Onchain Perps e Spot na aplicação OKX",
+      "ko": "OKX, OKX 앱에서 Onchain Perps와 Spot을 출시",
+      "ja": "OKX、OKXアプリでOnchain PerpsとSpotを開始",
+      "ru": "OKX запускает Onchain Perps и Spot в приложении OKX",
+      "fa": "OKX در اپ OKX، Onchain Perps و Spot را راه‌اندازی کرد"
+    },
+    "summary": {
+      "en": "OKX said users can trade Onchain Perps and Spot in the OKX app: fund an Onchain Account, explore available markets and manage orders in one trading flow, subject to eligibility.",
+      "zh": "OKX 表示，用户可在 OKX App 中进行链上永续合约和链上现货交易：为链上账户充值、浏览可用市场，并在同一交易流程中管理订单，具体以资格要求为准。",
+      "fr": "OKX a indiqué que les utilisateurs peuvent négocier Onchain Perps et Spot dans l’application OKX : approvisionner un Onchain Account, explorer les marchés disponibles et gérer les ordres dans un seul flux de trading, sous réserve d’éligibilité.",
+      "pt": "A OKX disse que os utilizadores podem negociar Onchain Perps e Spot na aplicação OKX: financiar uma Onchain Account, explorar os mercados disponíveis e gerir ordens num único fluxo de negociação, sujeito a elegibilidade.",
+      "ko": "OKX는 사용자가 OKX 앱에서 Onchain Perps와 Spot을 거래할 수 있다고 밝혔습니다. Onchain Account에 자금을 넣고, 이용 가능한 시장을 살펴보고, 하나의 거래 흐름에서 주문을 관리하며, 자격 요건이 적용됩니다.",
+      "ja": "OKXは、利用者がOKXアプリでOnchain PerpsとSpotを取引できると述べました。Onchain Accountに入金し、利用可能な市場を探し、一つの取引フローで注文を管理でき、資格要件の対象です。",
+      "ru": "OKX сообщила, что пользователи могут торговать Onchain Perps и Spot в приложении OKX: пополнить Onchain Account, изучить доступные рынки и управлять ордерами в одном торговом потоке, при наличии права участия.",
+      "fa": "OKX گفت کاربران می‌توانند در اپ OKX، Onchain Perps و Spot معامله کنند: یک Onchain Account را شارژ کنند، بازارهای موجود را ببینند و سفارش‌ها را در یک جریان معامله مدیریت کنند، مشروط به واجد شرایط بودن."
+    }
+  },
+  {
+    "id": "backpack-2026-12-09-blockchain-architecture-cftc",
+    "exchange": "backpack",
+    "date": "2026-12-09",
+    "category": "regulatory",
+    "sourceUrl": "https://x.com/Backpack/status/2130665079175786679",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Backpack highlights its blockchain architecture and CFTC approvals",
+      "zh": "Backpack 介绍其自研区块链架构及 CFTC 批准的意义",
+      "fr": "Backpack présente son architecture blockchain et les agréments de la CFTC",
+      "pt": "A Backpack destaca a sua arquitetura de blockchain e as aprovações da CFTC",
+      "ko": "Backpack, 자체 블록체인 구조와 CFTC 승인을 소개",
+      "ja": "Backpack、独自ブロックチェーン設計とCFTCの承認を紹介",
+      "ru": "Backpack рассказывает о своей блокчейн-архитектуре и одобрениях CFTC",
+      "fa": "Backpack معماری بلاکچین و تأییدهای CFTC خود را برجسته کرد"
+    },
+    "summary": {
+      "en": "Backpack said it is pioneering the shift to blockchain-based financial markets, with its proprietary blockchain architecture underpinning exchange, custody, clearing and settlement, and shared CFTC Chairman Michael Selig's comments on Backpack alongside a closer look at its CFTC approvals.",
+      "zh": "Backpack 表示正在推动金融市场向基于区块链的市场转变，其自研区块链架构支撑交易、托管、清算和结算，并分享了 CFTC 主席 Michael Selig 对 Backpack 的评价，以及对其 CFTC 批准意义的进一步解读。",
+      "fr": "Backpack a indiqué qu’elle ouvre la voie au passage vers des marchés financiers fondés sur la blockchain, son architecture blockchain propriétaire soutenant la négociation, la conservation, la compensation et le règlement, et a partagé les commentaires du président de la CFTC, Michael Selig, sur Backpack, ainsi qu’un examen plus approfondi de ses agréments CFTC.",
+      "pt": "A Backpack informou que está a abrir caminho para a transição para mercados financeiros baseados em blockchain, com a sua arquitetura de blockchain própria a sustentar negociação, custódia, compensação e liquidação, e partilhou os comentários do presidente da CFTC, Michael Selig, sobre a Backpack, juntamente com um olhar mais atento às suas aprovações da CFTC.",
+      "ko": "Backpack은 블록체인 기반 금융 시장으로의 전환을 이끌고 있으며, 자체 블록체인 구조가 거래, 수탁, 청산, 결제를 뒷받침한다고 밝혔습니다. 또한 CFTC 의장 Michael Selig의 Backpack에 대한 언급과 CFTC 승인의 의미를 더 자세히 전했습니다.",
+      "ja": "Backpackは、ブロックチェーンを基盤とする金融市場への移行を先導しており、独自のブロックチェーン設計が取引、カストディ、清算、決済を支えていると述べました。また、CFTC委員長Michael SeligのBackpackに関するコメントと、CFTC承認の意味をより詳しく共有しました。",
+      "ru": "Backpack сообщила, что прокладывает переход к финансовым рынкам на блокчейне: её собственная блокчейн-архитектура обеспечивает торговлю, хранение, клиринг и расчёты. Она также поделилась комментариями председателя CFTC Michael Selig о Backpack и подробнее рассказала о значении своих одобрений CFTC.",
+      "fa": "Backpack اعلام کرد پیشگام گذار به بازارهای مالی مبتنی بر بلاکچین است و معماری بلاکچین اختصاصی‌اش معامله، حضانت، پایاپای و تسویه را پشتیبانی می‌کند، و نظرات رئیس CFTC، Michael Selig، درباره Backpack را همراه با نگاهی دقیق‌تر به تأییدهای CFTC خود به اشتراک گذاشت."
+    }
+  },
+  {
+    "id": "binance-2026-12-09-list-xiaomib-zhongjib",
+    "exchange": "binance",
+    "date": "2026-12-09",
+    "category": "listing",
+    "sourceUrl": "https://x.com/binance/status/2130531693031489769",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance lists Xiaomi and Zhongji bStocks (XIAOMIB/USDT, ZHONGJIB/USDT)",
+      "zh": "币安上线小米和中际 bStocks（XIAOMIB/USDT、ZHONGJIB/USDT）",
+      "fr": "Binance liste les bStocks Xiaomi et Zhongji (XIAOMIB/USDT, ZHONGJIB/USDT)",
+      "pt": "A Binance lista os bStocks Xiaomi e Zhongji (XIAOMIB/USDT, ZHONGJIB/USDT)",
+      "ko": "바이낸스, Xiaomi와 Zhongji bStocks 상장 (XIAOMIB/USDT, ZHONGJIB/USDT)",
+      "ja": "Binance、XiaomiとZhongjiのbStocksを上場（XIAOMIB/USDT、ZHONGJIB/USDT）",
+      "ru": "Binance добавляет bStocks Xiaomi и Zhongji (XIAOMIB/USDT, ZHONGJIB/USDT)",
+      "fa": "بایننس bStockهای Xiaomi و Zhongji را فهرست کرد (XIAOMIB/USDT، ZHONGJIB/USDT)"
+    },
+    "summary": {
+      "en": "Binance announced new bStocks listings XIAOMIB/USDT and ZHONGJIB/USDT, with 24/7 access and 1:1 free, instant exchange for actual stocks.",
+      "zh": "币安宣布上线新的 bStocks 交易对 XIAOMIB/USDT 和 ZHONGJIB/USDT，支持 7×24 小时交易，并可 1:1 免费即时兑换为实际股票。",
+      "fr": "Binance a annoncé les nouvelles cotations bStocks XIAOMIB/USDT et ZHONGJIB/USDT, avec un accès 24/7 et un échange 1:1 gratuit et instantané contre les actions réelles.",
+      "pt": "A Binance anunciou as novas listagens bStocks XIAOMIB/USDT e ZHONGJIB/USDT, com acesso 24/7 e troca 1:1 gratuita e instantânea pelas ações reais.",
+      "ko": "바이낸스는 새 bStocks 상장 XIAOMIB/USDT와 ZHONGJIB/USDT를 발표했으며, 24/7 접근과 실제 주식으로의 1:1 무료 즉시 교환이 가능하다고 밝혔습니다.",
+      "ja": "Binanceは、新しいbStocks上場XIAOMIB/USDTとZHONGJIB/USDTを発表し、24/7のアクセスと実株への1:1無料即時交換に対応すると述べました。",
+      "ru": "Binance объявила о новых листингах bStocks XIAOMIB/USDT и ZHONGJIB/USDT с доступом 24/7 и бесплатным мгновенным обменом 1:1 на реальные акции.",
+      "fa": "بایننس فهرست‌های جدید bStocks یعنی XIAOMIB/USDT و ZHONGJIB/USDT را اعلام کرد، با دسترسی 24/7 و تبدیل رایگان و فوری 1:1 به سهام واقعی."
+    }
+  },
+  {
+    "id": "binance-2026-12-09-list-costb",
+    "exchange": "binance",
+    "date": "2026-12-09",
+    "category": "listing",
+    "sourceUrl": "https://x.com/binance/status/2130664287886594539",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance lists Costco bStock (COSTB/USDT)",
+      "zh": "币安上线 Costco bStock（COSTB/USDT）",
+      "fr": "Binance liste le bStock Costco (COSTB/USDT)",
+      "pt": "A Binance lista o bStock da Costco (COSTB/USDT)",
+      "ko": "바이낸스, Costco bStock 상장 (COSTB/USDT)",
+      "ja": "Binance、CostcoのbStockを上場（COSTB/USDT）",
+      "ru": "Binance добавляет bStock Costco (COSTB/USDT)",
+      "fa": "بایننس bStock Costco را فهرست کرد (COSTB/USDT)"
+    },
+    "summary": {
+      "en": "Binance announced the new bStocks listing COSTB/USDT, with 24/7 access and 1:1 free, instant exchange for actual stocks.",
+      "zh": "币安宣布上线新的 bStocks 交易对 COSTB/USDT，支持 7×24 小时交易，并可 1:1 免费即时兑换为实际股票。",
+      "fr": "Binance a annoncé la nouvelle cotation bStocks COSTB/USDT, avec un accès 24/7 et un échange 1:1 gratuit et instantané contre les actions réelles.",
+      "pt": "A Binance anunciou a nova listagem bStocks COSTB/USDT, com acesso 24/7 e troca 1:1 gratuita e instantânea pelas ações reais.",
+      "ko": "바이낸스는 새 bStocks 상장 COSTB/USDT를 발표했으며, 24/7 접근과 실제 주식으로의 1:1 무료 즉시 교환이 가능하다고 밝혔습니다.",
+      "ja": "Binanceは、新しいbStocks上場COSTB/USDTを発表し、24/7のアクセスと実株への1:1無料即時交換に対応すると述べました。",
+      "ru": "Binance объявила о новом листинге bStocks COSTB/USDT с доступом 24/7 и бесплатным мгновенным обменом 1:1 на реальные акции.",
+      "fa": "بایننس فهرست جدید bStocks یعنی COSTB/USDT را اعلام کرد، با دسترسی 24/7 و تبدیل رایگان و فوری 1:1 به سهام واقعی."
+    }
+  },
+  {
+    "id": "okx-2026-12-09-list-strn",
+    "exchange": "okx",
+    "date": "2026-12-09",
+    "category": "listing",
+    "sourceUrl": "https://x.com/okx/status/2130634062247473178",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "OKX lists STRN in its global spot markets",
+      "zh": "OKX 全球现货市场正式上线 STRN",
+      "fr": "OKX cote STRN sur ses marchés spot mondiaux",
+      "pt": "A OKX lista STRN nos seus mercados spot globais",
+      "ko": "OKX, 글로벌 현물 시장에 STRN 상장",
+      "ja": "OKX、グローバル現物市場にSTRNを上場",
+      "ru": "OKX добавляет STRN на глобальные спотовые рынки",
+      "fa": "OKX در بازارهای اسپات جهانی خود STRN را فهرست کرد"
+    },
+    "summary": {
+      "en": "OKX said $STRN is live in its global spot markets; Saturn turns Strategy's STRC preferred stock into a dollar stablecoin, yield vault and fixed-rate derivatives. OKX also pointed to a 1.8M STRN Trade & Earn event.",
+      "zh": "OKX 表示，$STRN 已在其全球现货市场上线；Saturn 将 Strategy 的 STRC 优先股转化为美元稳定币、收益金库和固定利率衍生品。OKX 同时提到 180 万 STRN 的 Trade & Earn 活动。",
+      "fr": "OKX a indiqué que $STRN est disponible sur ses marchés spot mondiaux ; Saturn transforme l’action préférentielle STRC de Strategy en stablecoin en dollars, coffre de rendement et dérivés à taux fixe. OKX a aussi indiqué un événement Trade & Earn de 1.8M STRN.",
+      "pt": "A OKX disse que $STRN está no ar nos seus mercados spot globais; a Saturn transforma a ação preferencial STRC da Strategy numa stablecoin em dólares, num cofre de rendimento e em derivados de taxa fixa. A OKX também apontou um evento Trade & Earn de 1.8M STRN.",
+      "ko": "OKX는 $STRN이 글로벌 현물 시장에 상장됐다고 밝혔습니다. Saturn은 Strategy의 STRC 우선주를 달러 스테이블코인, 수익 금고, 고정금리 파생상품으로 바꿉니다. OKX는 1.8M STRN Trade & Earn 이벤트도 안내했습니다.",
+      "ja": "OKXは、$STRNがグローバル現物市場で取引開始になったと述べました。SaturnはStrategyのSTRC優先株をドル建てステーブルコイン、利回りボールト、固定金利デリバティブに変えます。OKXは1.8M STRNのTrade & Earnイベントにも言及しました。",
+      "ru": "OKX сообщила, что $STRN доступен на её глобальных спотовых рынках; Saturn превращает привилегированные акции STRC компании Strategy в долларовый стейблкоин, доходное хранилище и деривативы с фиксированной ставкой. OKX также указала на событие Trade & Earn на 1.8M STRN.",
+      "fa": "OKX گفت $STRN در بازارهای اسپات جهانی‌اش فعال است؛ Saturn سهام ممتاز STRC متعلق به Strategy را به استیبل‌کوین دلاری، صندوق بازده و مشتقات با نرخ ثابت تبدیل می‌کند. OKX همچنین به رویداد Trade & Earn با 1.8M STRN اشاره کرد."
+    }
+  },
+  {
+    "id": "okx-2026-12-09-x-drops-saturn-europe",
+    "exchange": "okx",
+    "date": "2026-12-09",
+    "category": "promotion",
+    "sourceUrl": "https://x.com/okx/status/2130685411898851664",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "OKX Europe X Drops Club offers a share of 2M STRN through 14 December",
+      "zh": "OKX 欧洲 X Drops Club 上线，交易可瓜分 200 万 STRN，截止 12 月 14 日",
+      "fr": "Le X Drops Club d’OKX Europe offre une part de 2M STRN jusqu’au 14 décembre",
+      "pt": "O X Drops Club da OKX Europa oferece uma parte de 2M STRN até 14 de dezembro",
+      "ko": "OKX 유럽 X Drops Club, 12월 14일까지 2M STRN 분배",
+      "ja": "OKXヨーロッパのX Drops Club、12月14日まで2M STRNを分配",
+      "ru": "X Drops Club OKX в Европе предлагает долю из 2M STRN до 14 декабря",
+      "fa": "X Drops Club اروپای OKX تا 14 دسامبر سهمی از 2M STRN ارائه می‌کند"
+    },
+    "summary": {
+      "en": "OKX said a new X Drops Club with Saturn landed in Europe: trade DOGE, LINK, HBAR, PEPE, TAO, SUI, ZRO, OKB, STRK or $STRN for a share of 2M $STRN, with STRN trades counting 3×, before 14 December.",
+      "zh": "OKX 表示，与 Saturn 合作的新一期 X Drops Club 登陆欧洲：交易 DOGE、LINK、HBAR、PEPE、TAO、SUI、ZRO、OKB、STRK 或 $STRN 可瓜分 200 万 $STRN，STRN 交易按 3 倍计算，截止 12 月 14 日。",
+      "fr": "OKX a indiqué qu’un nouveau X Drops Club avec Saturn est arrivé en Europe : négociez DOGE, LINK, HBAR, PEPE, TAO, SUI, ZRO, OKB, STRK ou $STRN pour une part de 2M $STRN, les transactions STRN comptant 3×, avant le 14 décembre.",
+      "pt": "A OKX disse que um novo X Drops Club com a Saturn chegou à Europa: negociar DOGE, LINK, HBAR, PEPE, TAO, SUI, ZRO, OKB, STRK ou $STRN por uma parte de 2M $STRN, com as operações STRN a contar 3×, antes de 14 de dezembro.",
+      "ko": "OKX는 Saturn과 함께하는 새 X Drops Club이 유럽에 도착했다고 밝혔습니다. DOGE, LINK, HBAR, PEPE, TAO, SUI, ZRO, OKB, STRK 또는 $STRN을 거래하면 2M $STRN의 몫을 얻을 수 있고, STRN 거래는 3×로 계산되며, 기한은 12월 14일 전입니다.",
+      "ja": "OKXは、Saturnとの新しいX Drops Clubがヨーロッパに来たと述べました。DOGE、LINK、HBAR、PEPE、TAO、SUI、ZRO、OKB、STRKまたは$STRNを取引すると2M $STRNの分け前が得られ、STRNの取引は3×で計算され、期限は12月14日より前です。",
+      "ru": "OKX сообщила, что новый X Drops Club вместе с Saturn появился в Европе: торгуйте DOGE, LINK, HBAR, PEPE, TAO, SUI, ZRO, OKB, STRK или $STRN ради доли из 2M $STRN, сделки STRN считаются с множителем 3×, ранее 14 декабря.",
+      "fa": "OKX گفت یک X Drops Club جدید با Saturn به اروپا رسیده است: معامله DOGE، LINK، HBAR، PEPE، TAO، SUI، ZRO، OKB، STRK یا $STRN برای سهمی از 2M $STRN، معاملات STRN با ضریب 3× حساب می‌شود، پیش از 14 دسامبر."
+    }
+  },
+  {
+    "id": "backpack-2026-12-08-tradingview-market-data",
+    "exchange": "backpack",
+    "date": "2026-12-08",
+    "category": "product",
+    "sourceUrl": "https://x.com/Backpack/status/2130291550743908663",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Backpack market data is now live on TradingView",
+      "zh": "Backpack 行情数据现已接入 TradingView",
+      "fr": "Les données de marché Backpack sont désormais en ligne sur TradingView",
+      "pt": "Os dados de mercado da Backpack já estão no ar no TradingView",
+      "ko": "Backpack 시세 데이터가 TradingView에 연동됨",
+      "ja": "Backpackの相場データがTradingViewで利用可能に",
+      "ru": "Рыночные данные Backpack теперь доступны на TradingView",
+      "fa": "داده‌های بازار Backpack اکنون در TradingView فعال است"
+    },
+    "summary": {
+      "en": "Backpack said its market data is now live on TradingView, covering spot and perpetual markets across crypto, stocks and ETFs.",
+      "zh": "Backpack 表示，其行情数据现已接入 TradingView，覆盖加密资产、股票和 ETF 的现货与永续合约市场。",
+      "fr": "Backpack a indiqué que ses données de marché sont désormais en ligne sur TradingView, couvrant les marchés au comptant et perpétuels de crypto-actifs, d’actions et d’ETF.",
+      "pt": "A Backpack informou que os seus dados de mercado já estão no ar no TradingView, abrangendo mercados à vista e perpétuos de cripto, ações e ETF.",
+      "ko": "Backpack은 시세 데이터가 TradingView에 연동되어 암호화 자산, 주식, ETF의 현물과 무기한 시장을 다룬다고 밝혔습니다.",
+      "ja": "Backpackは、相場データがTradingViewで利用可能になり、暗号資産、株式、ETFの現物と無期限市場をカバーすると述べました。",
+      "ru": "Backpack сообщила, что её рыночные данные теперь доступны на TradingView и охватывают спотовые и бессрочные рынки криптоактивов, акций и ETF.",
+      "fa": "Backpack اعلام کرد داده‌های بازارش اکنون در TradingView فعال است و بازارهای اسپات و پرپچوال رمزارز، سهام و ETF را پوشش می‌دهد."
+    }
+  },
+  {
+    "id": "binance-2026-12-08-delist-glmr-gns-hei-movr",
+    "exchange": "binance",
+    "date": "2026-12-08",
+    "category": "listing",
+    "sourceUrl": "https://x.com/binance/status/2130136155991736698",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance will delist GLMR, GNS, HEI and MOVR on 22 December 2026",
+      "zh": "币安将于 2026 年 12 月 22 日下架 GLMR、GNS、HEI 和 MOVR",
+      "fr": "Binance retirera GLMR, GNS, HEI et MOVR le 22 décembre 2026",
+      "pt": "A Binance vai remover GLMR, GNS, HEI e MOVR a 22 de dezembro de 2026",
+      "ko": "바이낸스, 2026년 12월 22일 GLMR, GNS, HEI, MOVR 상장 폐지",
+      "ja": "Binance、2026年12月22日にGLMR、GNS、HEI、MOVRを上場廃止",
+      "ru": "Binance исключит GLMR, GNS, HEI и MOVR 22 декабря 2026 года",
+      "fa": "بایننس در 22 دسامبر 2026 GLMR، GNS، HEI و MOVR را از فهرست خارج می‌کند"
+    },
+    "summary": {
+      "en": "Binance announced it will delist GLMR, GNS, HEI and MOVR on 2026-12-22.",
+      "zh": "币安宣布将于 2026 年 12 月 22 日下架 GLMR、GNS、HEI 和 MOVR。",
+      "fr": "Binance a annoncé qu’elle retirera GLMR, GNS, HEI et MOVR le 2026-12-22.",
+      "pt": "A Binance anunciou que vai remover GLMR, GNS, HEI e MOVR em 2026-12-22.",
+      "ko": "바이낸스는 2026-12-22에 GLMR, GNS, HEI, MOVR을 상장 폐지한다고 발표했습니다.",
+      "ja": "Binanceは、2026-12-22にGLMR、GNS、HEI、MOVRを上場廃止すると発表しました。",
+      "ru": "Binance объявила, что исключит GLMR, GNS, HEI и MOVR 2026-12-22.",
+      "fa": "بایننس اعلام کرد در 2026-12-22 GLMR، GNS، HEI و MOVR را از فهرست خارج می‌کند."
+    }
+  },
+  {
+    "id": "binance-2026-12-08-featured-etf-43",
+    "exchange": "binance",
+    "date": "2026-12-08",
+    "category": "product",
+    "sourceUrl": "https://x.com/binance/status/2130181141743185951",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance Featured ETF now includes 43 U.S. ETFs",
+      "zh": "币安 Featured ETF 现已涵盖 43 只美国 ETF",
+      "fr": "Featured ETF de Binance comprend désormais 43 ETF américains",
+      "pt": "O Featured ETF da Binance inclui agora 43 ETF dos EUA",
+      "ko": "바이낸스 Featured ETF, 미국 ETF 43종을 포함",
+      "ja": "BinanceのFeatured ETFが米国ETF 43本を含むように",
+      "ru": "Featured ETF Binance теперь включает 43 ETF США",
+      "fa": "Featured ETF بایننس اکنون 43 ETF آمریکایی را شامل می‌شود"
+    },
+    "summary": {
+      "en": "Binance said Featured ETF now has 43 U.S. ETFs, covering Treasuries, global equities, semiconductors, AI, precious metals and more.",
+      "zh": "币安表示，Featured ETF 现已包含 43 只美国 ETF，覆盖美国国债、全球股票、半导体、AI、贵金属等。",
+      "fr": "Binance a indiqué que Featured ETF compte désormais 43 ETF américains, couvrant les bons du Trésor américain, les actions mondiales, les semi-conducteurs, l’IA, les métaux précieux et davantage.",
+      "pt": "A Binance disse que o Featured ETF tem agora 43 ETF dos EUA, abrangendo títulos do Tesouro dos EUA, ações globais, semicondutores, IA, metais preciosos e mais.",
+      "ko": "바이낸스는 Featured ETF에 미국 ETF 43종이 들어 있으며, 미국 국채, 글로벌 주식, 반도체, AI, 귀금속 등을 다룬다고 밝혔습니다.",
+      "ja": "Binanceは、Featured ETFが米国ETF 43本を含み、米国債、世界の株式、半導体、AI、貴金属などをカバーすると述べました。",
+      "ru": "Binance сообщила, что в Featured ETF теперь 43 ETF США, включая казначейские облигации США, глобальные акции, полупроводники, AI, драгоценные металлы и другое.",
+      "fa": "بایننس گفت Featured ETF اکنون 43 ETF آمریکایی دارد و اوراق خزانه آمریکا، سهام جهانی، نیمه‌رساناها، AI، فلزات گران‌بها و موارد دیگر را پوشش می‌دهد."
+    }
+  },
+  {
+    "id": "binance-2026-12-08-u-holdings-apr",
+    "exchange": "binance",
+    "date": "2026-12-08",
+    "category": "promotion",
+    "sourceUrl": "https://x.com/binance/status/2130220029811777838",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance offers up to 11.6% APR on U holdings",
+      "zh": "币安持有 U 最高可享 11.6% 年化收益",
+      "fr": "Binance propose jusqu’à 11.6% d’APR sur les avoirs en U",
+      "pt": "A Binance oferece até 11.6% de APR sobre a detenção de U",
+      "ko": "바이낸스, U 보유 시 최고 11.6% APR",
+      "ja": "Binance、Uの保有で最大11.6% APR",
+      "ru": "Binance предлагает до 11.6% APR за хранение U",
+      "fa": "بایننس برای نگهداری U تا 11.6% APR ارائه می‌کند"
+    },
+    "summary": {
+      "en": "Binance said users can earn up to 11.6% APR with U holdings: a 6.46% base APR for holding U, with multipliers for growing U holdings and trading U pairs.",
+      "zh": "币安表示，持有 U 最高可获 11.6% 年化收益：持有 U 可获 6.46% 基础年化，增加 U 持仓或交易 U 交易对可获得额外倍数。",
+      "fr": "Binance a indiqué que les utilisateurs peuvent gagner jusqu’à 11.6% d’APR avec des avoirs en U : un APR de base de 6.46% pour détenir de l’U, avec des multiplicateurs pour augmenter les avoirs en U et négocier des paires U.",
+      "pt": "A Binance disse que os utilizadores podem obter até 11.6% de APR com a detenção de U: um APR base de 6.46% por deter U, com multiplicadores por aumentar a detenção de U e negociar pares de U.",
+      "ko": "바이낸스는 U 보유로 최고 11.6% APR을 얻을 수 있다고 밝혔습니다. U를 보유하면 기본 6.46% APR이고, U 보유량을 늘리거나 U 거래쌍을 거래하면 추가 배수가 적용됩니다.",
+      "ja": "Binanceは、Uの保有で最大11.6% APRを得られると述べました。Uを保有すると基本6.46% APRで、Uの保有を増やすかUペアを取引すると追加の倍率が付きます。",
+      "ru": "Binance сообщила, что пользователи могут получать до 11.6% APR за хранение U: базовая ставка 6.46% APR за хранение U и множители за увеличение запасов U и торговлю парами U.",
+      "fa": "بایننس گفت کاربران با نگهداری U می‌توانند تا 11.6% APR بگیرند: APR پایه 6.46% برای نگهداری U، و ضریب اضافه برای افزایش موجودی U و معامله جفت‌های U."
+    }
+  },
+  {
+    "id": "binance-2026-12-08-strategy-hub",
+    "exchange": "binance",
+    "date": "2026-12-08",
+    "category": "product",
+    "sourceUrl": "https://x.com/binance/status/2130271641024225625",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance introduces Strategy Hub",
+      "zh": "币安推出 Strategy Hub 策略中心",
+      "fr": "Binance présente Strategy Hub",
+      "pt": "A Binance apresenta o Strategy Hub",
+      "ko": "바이낸스, Strategy Hub를 선보임",
+      "ja": "BinanceがStrategy Hubを導入",
+      "ru": "Binance представляет Strategy Hub",
+      "fa": "بایننس Strategy Hub را معرفی کرد"
+    },
+    "summary": {
+      "en": "Binance introduced Strategy Hub, a way to explore ready-made trading strategies, from trend-following setups to signal alerts and research-based plays.",
+      "zh": "币安推出 Strategy Hub，用户可浏览现成的交易策略，包括趋势跟踪策略、信号提醒和基于研究的策略。",
+      "fr": "Binance a présenté Strategy Hub, un moyen d’explorer des stratégies de trading prêtes à l’emploi, des configurations de suivi de tendance aux alertes de signaux et aux approches fondées sur la recherche.",
+      "pt": "A Binance apresentou o Strategy Hub, uma forma de explorar estratégias de negociação prontas, desde configurações de seguimento de tendência a alertas de sinais e abordagens baseadas em pesquisa.",
+      "ko": "바이낸스는 추세 추종 설정부터 신호 알림, 리서치 기반 전략까지 준비된 거래 전략을 둘러볼 수 있는 Strategy Hub를 선보였습니다.",
+      "ja": "Binanceは、トレンドフォローの設定からシグナル通知、リサーチに基づく手法まで、用意された取引戦略を探せるStrategy Hubを導入したと述べました。",
+      "ru": "Binance представила Strategy Hub — способ изучать готовые торговые стратегии, от сетапов следования за трендом до сигнальных оповещений и подходов на основе исследований.",
+      "fa": "بایننس Strategy Hub را معرفی کرد؛ راهی برای مرور استراتژی‌های معاملاتی آماده، از چیدمان‌های دنبال‌کننده روند تا هشدار سیگنال و رویکردهای مبتنی بر پژوهش."
+    }
+  },
+  {
+    "id": "binance-2026-12-07-recurring-bstocks-rewards",
+    "exchange": "binance",
+    "date": "2026-12-07",
+    "category": "promotion",
+    "sourceUrl": "https://x.com/binance/status/2129795330388725887",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance offers a share of 50 SPCXB for recurring bStocks buys",
+      "zh": "币安定投 bStocks 可分享 50 枚 SPCXB 奖励",
+      "fr": "Binance propose une part de 50 SPCXB pour les achats récurrents de bStocks",
+      "pt": "A Binance oferece uma parte de 50 SPCXB por compras recorrentes de bStocks",
+      "ko": "바이낸스, bStocks 정기 매수로 50 SPCXB 보상 분배",
+      "ja": "Binance、bStocksの積立買付で50 SPCXBの報酬を分配",
+      "ru": "Binance предлагает долю из 50 SPCXB за регулярные покупки bStocks",
+      "fa": "بایننس برای خریدهای دوره‌ای bStocks سهمی از 50 SPCXB ارائه می‌کند"
+    },
+    "summary": {
+      "en": "Binance said users can set up recurring bStock buys and get a share of 50 SPCXB in rewards.",
+      "zh": "币安表示，用户可设置 bStocks 定投，并分享 50 枚 SPCXB 奖励。",
+      "fr": "Binance a indiqué que les utilisateurs peuvent configurer des achats récurrents de bStock et recevoir une part de 50 SPCXB en récompenses.",
+      "pt": "A Binance disse que os utilizadores podem configurar compras recorrentes de bStock e receber uma parte de 50 SPCXB em recompensas.",
+      "ko": "바이낸스는 사용자가 bStock 정기 매수를 설정하고 보상으로 50 SPCXB를 나눠 받을 수 있다고 밝혔습니다.",
+      "ja": "Binanceは、利用者がbStockの積立買付を設定し、報酬として50 SPCXBの分け前を受け取れると述べました。",
+      "ru": "Binance сообщила, что пользователи могут настроить регулярные покупки bStock и получить долю из 50 SPCXB в наградах.",
+      "fa": "بایننس گفت کاربران می‌توانند خرید دوره‌ای bStock را تنظیم کنند و سهمی از 50 SPCXB به‌عنوان پاداش بگیرند."
+    }
+  },
+  {
+    "id": "binance-2026-12-07-december-proof-of-reserves",
+    "exchange": "binance",
+    "date": "2026-12-07",
+    "category": "other",
+    "sourceUrl": "https://x.com/binance/status/2129828912071102922",
+    "checkedAt": "2026-12-14",
+    "title": {
+      "en": "Binance publishes its December Proof of Reserves update",
+      "zh": "币安发布 12 月储备金证明（PoR）更新",
+      "fr": "Binance publie sa mise à jour Proof of Reserves de décembre",
+      "pt": "A Binance publica a atualização de dezembro da Proof of Reserves",
+      "ko": "바이낸스, 12월 Proof of Reserves 업데이트를 공개",
+      "ja": "Binance、12月のProof of Reserves更新を公開",
+      "ru": "Binance публикует декабрьское обновление Proof of Reserves",
+      "fa": "بایننس به‌روزرسانی دسامبر Proof of Reserves را منتشر کرد"
+    },
+    "summary": {
+      "en": "Binance said its Proof of Reserves lets anyone confirm that user assets are backed 1:1, and pointed to December's latest PoR update.",
+      "zh": "币安表示，其储备金证明（PoR）让任何人都能确认用户资产获得 1:1 支持，并发布了 12 月最新的 PoR 更新。",
+      "fr": "Binance a indiqué que sa Proof of Reserves permet à chacun de confirmer que les actifs des utilisateurs sont couverts 1:1, et a indiqué la dernière mise à jour PoR de décembre.",
+      "pt": "A Binance disse que a Proof of Reserves permite a qualquer pessoa confirmar que os ativos dos utilizadores têm cobertura 1:1, e apontou a mais recente atualização PoR de dezembro.",
+      "ko": "바이낸스는 Proof of Reserves로 누구나 사용자 자산이 1:1로 담보되는지 확인할 수 있다고 밝혔고, 12월 최신 PoR 업데이트를 안내했습니다.",
+      "ja": "Binanceは、Proof of Reservesにより誰でもユーザー資産が1:1で裏付けられていることを確認でき、12月の最新PoR更新を示したと述べました。",
+      "ru": "Binance сообщила, что Proof of Reserves позволяет любому подтвердить, что активы пользователей обеспечены 1:1, и указала на последнее декабрьское обновление PoR.",
+      "fa": "بایننس گفت Proof of Reserves به هر کسی امکان می‌دهد تأیید کند دارایی‌های کاربران 1:1 پشتیبانی می‌شوند، و به آخرین به‌روزرسانی PoR دسامبر اشاره کرد."
+    }
+  },
+  {
     "id": "binance-2026-12-07-smart-alert-voice",
     "exchange": "binance",
     "date": "2026-12-07",
