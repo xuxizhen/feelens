@@ -1186,6 +1186,10 @@ html[lang="zh-Hans"] .article-header h1 {
   padding: 25px 0;
   border-bottom: 1px solid var(--line);
 }
+.update-item[hidden],
+.updates-empty[hidden] {
+  display: none;
+}
 .update-date {
   display: flex;
   flex-direction: column;

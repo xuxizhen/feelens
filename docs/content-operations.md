@@ -13,11 +13,11 @@
 
 ## 当前内容格式
 
-`src/data/updates.ts`：每周在文件顶部追加一条。字段为 `id`、`exchange`（backpack | binance | okx）、`date`（YYYY-MM-DD）、`category`（listing | fees | product | promotion | regulatory | other）、`title` / `summary` 的 `{ en, zh }`、`sourceUrl`。历史条目缺少翻译时回退英文；新条目必须提供全部八种语言。页面按日期新到旧排序，并用 `?exchange=` 筛选。可选字段 checkedAt、startsAt、endsAt、signupEndsAt 记录核对日期及 UTC 窗口。`/updates` 的 sitemap `lastmod` 取最新发布或核对日期。没有核实来源就不要补条目。
+`src/data/updates.ts`：每月追加条目。字段为 `id`、`exchange`（backpack | binance | okx）、`date`（YYYY-MM-DD）、`category`（listing | fees | product | promotion | regulatory | other）、`title` / `summary` 的 `{ en, zh }`、`sourceUrl`。历史条目缺少翻译时回退英文；新条目必须提供全部八种语言。页面按日期新到旧排序。`?exchange=` 仍是筛选地址，由浏览器在同一份 HTML 上处理，不另建索引 URL。可选字段 checkedAt、startsAt、endsAt、signupEndsAt 记录核对日期及 UTC 窗口。`/updates` 的 sitemap `lastmod` 取最新发布或核对日期。没有核实来源就不要补条目。
 
 日期来源不一致时注明差异，不假定所有官方页面同步。2026-10-18 核对发现旧证券教程与当前官网对抵押品/转出支持存在差异，本站不把旧描述写成当前事实。
 
-动态页按发布日期从新到旧列出全部条目，筛选走 `?exchange=backpack|binance|okx`，不另建索引 URL。动态页 ISR 300 秒。撤下一条新闻就从数据文件删除并重新部署。
+动态页按发布日期从新到旧列出全部条目。HTML 始终包含完整列表和结构化数据。`?exchange=backpack|binance|okx` 只在浏览器里筛选，未知值显示全部。活动状态按当前时间计算，所以动态页 ISR 为 1 小时；首页 ISR 为 1 天。撤下一条新闻就从数据文件删除并重新部署。
 
 ## 编辑标准
 

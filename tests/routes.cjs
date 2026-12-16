@@ -201,11 +201,26 @@ const slugs = [
     sitemap,
     /<loc>https:\/\/www\.feelens\.net\/zh-cn\/updates<\/loc>(?:(?!<loc>)[\s\S])*?<lastmod>2026-12-14<\/lastmod>/,
   );
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(__dirname, "../.next/prerender-manifest.json"), "utf8"),
+  );
+  for (const updatesPath of ["/en/updates", "/zh-cn/updates"]) {
+    assert.equal(
+      manifest.routes[updatesPath].initialRevalidateSeconds,
+      3600,
+      updatesPath,
+    );
+  }
+  assert.equal(manifest.routes["/zh-cn"].initialRevalidateSeconds, 86400);
+  assert.equal(manifest.dynamicRoutes["/[lang]/updates"].fallback, null);
   const filteredUpdates = await fetch(
     base + "/en/updates?exchange=binance",
     { redirect: "manual" },
   );
   assert.equal(filteredUpdates.status, 200);
+  const filteredCache = filteredUpdates.headers.get("cache-control") || "";
+  assert.match(filteredCache, /s-maxage=3600/);
+  assert.doesNotMatch(filteredCache, /no-store/);
   const filteredHtml = await filteredUpdates.text();
   assert.ok(
     filteredHtml.includes(
@@ -213,12 +228,28 @@ const slugs = [
     ),
   );
   assert.ok(filteredHtml.includes("Binance stock options"));
-  assert.ok(!filteredHtml.includes("No updates for this exchange yet."));
-  assert.ok(!filteredHtml.includes("Unpack Real Stocks"));
-  const backpackUpdates = await fetch(base + "/zh-cn/updates?exchange=backpack");
+  assert.ok(filteredHtml.includes("Unpack Real Stocks"));
+  assert.ok(filteredHtml.includes('data-exchange="binance"'));
+  assert.ok(filteredHtml.includes('id="update-filter"'));
+  assert.ok(filteredHtml.includes('"@type":"ItemList"'));
+  const backpackUpdates = await fetch(base + "/zh-cn/updates?exchange=backpack", {
+    redirect: "manual",
+  });
   const backpackHtml = await backpackUpdates.text();
   assert.ok(backpackHtml.includes("AI Search：用自然语言发现市场"));
-  assert.ok(backpackHtml.includes('aria-current="page"'));
+  assert.ok(backpackHtml.includes("Unpack Real Stocks"));
+  assert.match(backpackUpdates.headers.get("cache-control") || "", /s-maxage=3600/);
+  for (const updatesPath of ["/zh-cn/updates", "/en/updates"]) {
+    const first = await fetch(base + updatesPath, { redirect: "manual" });
+    const second = await fetch(base + updatesPath, { redirect: "manual" });
+    assert.equal(first.status, 200, updatesPath);
+    assert.match(first.headers.get("cache-control") || "", /s-maxage=3600/, updatesPath);
+    assert.doesNotMatch(first.headers.get("cache-control") || "", /no-store/, updatesPath);
+    const hit = second.headers.get("x-nextjs-cache") || second.headers.get("x-vercel-cache") || "";
+    assert.match(hit, /HIT|STALE|PRERENDER/, `${updatesPath} ${hit}`);
+  }
+  const home = await fetch(base + "/zh-cn", { redirect: "manual" });
+  assert.match(home.headers.get("cache-control") || "", /s-maxage=86400/);
   for (const [id, location] of [
     ["backpack", "https://backpack.exchange/join/meme"],
     ["binance", "https://www.bsmkweb.cc/register?ref=BNBBABA"],
@@ -320,6 +351,8 @@ const slugs = [
     "/blog",
     "/vs-okx",
     "/vs-bybit",
+    "/Fees",
+    "/EN/updates",
   ])
     assert.equal((await fetch(base + missing)).status, 404, missing);
   console.log(

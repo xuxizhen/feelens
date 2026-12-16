@@ -7,7 +7,7 @@ import { ExchangeCards } from "@/components/ExchangeContent";
 import FeeComparison from "@/components/FeeComparison";
 import FeeTable from "@/components/FeeTable";
 import { InviteCards } from "@/components/InviteCard";
-export const revalidate = 300;
+export const revalidate = 86400;
 export async function generateMetadata({
   params,
 }: {

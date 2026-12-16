@@ -118,4 +118,39 @@ test("legacy urls resolve to the final feelens path in one decision", () => {
     canonicalLocation("WWW.Backpackref.com:443", "/de", ""),
     "https://www.feelens.net/en",
   );
+  const { redirectRules, siteUrl } = loadRedirects();
+  const rules = redirectRules();
+  assert.equal(rules[0].source, "/");
+  assert.equal(rules[0].destination, `${siteUrl}/en`);
+  for (const rule of rules) {
+    assert.equal(rule.statusCode, 301, rule.source);
+    if (rule.has || rule.source.includes(":")) continue;
+    assert.equal(rule.destination, siteUrl + finalPathname(rule.source), rule.source);
+    assert.notEqual(rule.destination, siteUrl + rule.source, rule.source);
+  }
+  const at = (source) => rules.findIndex((rule) => rule.source === source && !rule.has);
+  assert.ok(at("/zh-tw/review") < at("/zh-tw/:path*"));
+  assert.ok(at("/de/review") < at("/de/:path*"));
+  assert.ok(at("/zh-tw/:path*") < at("/:path+/"));
+  assert.ok(at("/:path+/") < rules.findIndex((rule) => rule.has));
+  assert.equal(
+    rules.find((rule) => rule.source === "/zh-tw/:path*").destination,
+    `${siteUrl}/zh-cn/:path*`,
+  );
+  assert.equal(
+    rules.find((rule) => rule.source === "/:path+/").destination,
+    `${siteUrl}/:path*`,
+  );
+  const hosts = rules.filter((rule) => rule.has);
+  assert.equal(hosts.length, 4);
+  for (const rule of hosts) {
+    assert.equal(rule.source, "/:path*");
+    assert.equal(rule.destination, `${siteUrl}/:path*`);
+    assert.match(rule.has[0].value, /\\./);
+  }
+  assert.equal(rules.some((rule) => rule.source === "/en/faq"), false);
+  assert.equal(rules.some((rule) => rule.source === "/go/backpack"), false);
+  for (const source of ["/faq", "/review", "/updates", "/exchanges/backpack", "/compare/backpack-vs-binance"])
+    assert.equal(rules.some((rule) => rule.source === source), true, source);
+  assert.equal(fs.existsSync("src/proxy.ts"), false);
 });

@@ -10,12 +10,13 @@ export const liveLangs = [
   "fa",
 ] as const;
 const liveLangSet = new Set<string>(liveLangs);
-const legacyHosts = new Set([
+const legacyHostList = [
   "backpackref.com",
   "www.backpackref.com",
   "backpack-referral.vercel.app",
   "feelens.net",
-]);
+];
+const legacyHosts = new Set<string>(legacyHostList);
 const legacyLocales: Record<string, string> = {
   "zh-tw": "zh-cn",
   it: "en",
@@ -30,7 +31,7 @@ const legacySlugs: Record<string, string> = {
   "vs-binance": "compare/backpack-vs-binance",
 };
 /** Current sections that 404 when the locale prefix is missing. */
-const bareSections = new Set([
+const bareSectionList = [
   "faq",
   "fees",
   "compare",
@@ -44,13 +45,16 @@ const bareSections = new Set([
   "privacy",
   "terms",
   "risk-disclosure",
-]);
-const bareExchanges = new Set(["backpack", "okx", "binance"]);
-const barePairs = new Set([
+];
+const bareSections = new Set<string>(bareSectionList);
+const bareExchangeList = ["backpack", "okx", "binance"];
+const bareExchanges = new Set<string>(bareExchangeList);
+const barePairList = [
   "backpack-vs-okx",
   "backpack-vs-binance",
   "okx-vs-binance",
-]);
+];
+const barePairs = new Set<string>(barePairList);
 function isLiveLang(lang: string) {
   return liveLangSet.has(lang);
 }
@@ -98,4 +102,66 @@ export function canonicalLocation(
   const destinationPath = finalPathname(pathname);
   if (pathname === destinationPath && !legacyHosts.has(host)) return null;
   return `${siteUrl}${destinationPath}${search}`;
+}
+function hostPattern(host: string) {
+  return `${host.replace(/\./g, "\\.")}\\.?`;
+}
+/**
+ * Static 301s for the CDN. Literal paths come before catch-alls so a legacy
+ * slug and its trailing slash resolve in one hop. Host rules are last and
+ * only match a host that is not already www.feelens.net.
+ */
+export function redirectRules() {
+  const rules: {
+    source: string;
+    destination: string;
+    statusCode: 301;
+    has?: { type: "host"; value: string }[];
+  }[] = [];
+  const add = (source: string, pathname: string) => {
+    rules.push({
+      source,
+      destination: `${siteUrl}${pathname}`,
+      statusCode: 301,
+    });
+  };
+  add("/", "/en");
+  for (const [from, to] of Object.entries(legacyLocales)) {
+    for (const [slug, dest] of Object.entries(legacySlugs))
+      add(`/${from}/${slug}`, `/${to}/${dest}`);
+  }
+  for (const lang of liveLangs) {
+    for (const [slug, dest] of Object.entries(legacySlugs))
+      add(`/${lang}/${slug}`, `/${lang}/${dest}`);
+  }
+  for (const [slug, dest] of Object.entries(legacySlugs))
+    add(`/${slug}`, `/en/${dest}`);
+  for (const section of bareSectionList) add(`/${section}`, `/en/${section}`);
+  for (const section of ["exchanges", "referrals"] as const) {
+    for (const id of bareExchangeList)
+      add(`/${section}/${id}`, `/en/${section}/${id}`);
+  }
+  for (const pair of barePairList) add(`/compare/${pair}`, `/en/compare/${pair}`);
+  for (const [from, to] of Object.entries(legacyLocales)) {
+    add(`/${from}`, `/${to}`);
+    rules.push({
+      source: `/${from}/:path*`,
+      destination: `${siteUrl}/${to}/:path*`,
+      statusCode: 301,
+    });
+  }
+  rules.push({
+    source: "/:path+/",
+    destination: `${siteUrl}/:path*`,
+    statusCode: 301,
+  });
+  for (const host of legacyHostList) {
+    rules.push({
+      source: "/:path*",
+      destination: `${siteUrl}/:path*`,
+      statusCode: 301,
+      has: [{ type: "host", value: hostPattern(host) }],
+    });
+  }
+  return rules;
 }
