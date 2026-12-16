@@ -265,7 +265,7 @@ test("compare pages expose /go register links for the exchanges on the page", as
   }
 });
 
-test("updates renders every exchange once items exist and filters on the server", async () => {
+test("updates renders the full list and leaves ?exchange= to the browser", async () => {
   const { selectUpdates } = load("src/lib/updates.ts");
   const Updates = load("src/components/Updates.tsx").default;
   const fixture = [
@@ -300,7 +300,6 @@ test("updates renders every exchange once items exist and filters on the server"
   const allHtml = renderToStaticMarkup(
     Updates({
       lang: "zh-cn",
-      exchange: "all",
       items: selectUpdates(fixture, "all"),
     }),
   );
@@ -312,21 +311,16 @@ test("updates renders every exchange once items exist and filters on the server"
   assert.match(allHtml, /rel="nofollow noopener"/);
   assert.match(allHtml, /target="_blank"/);
   assert.match(allHtml, /href="\/zh-cn\/updates\?exchange=binance"/);
-  const binanceHtml = renderToStaticMarkup(
-    Updates({
-      lang: "en",
-      exchange: "binance",
-      items: selectUpdates(fixture, "binance"),
-    }),
-  );
-  assert.match(binanceHtml, /Binance fee note/);
-  assert.doesNotMatch(binanceHtml, /OKX product note/);
-  assert.doesNotMatch(binanceHtml, /Backpack listing note/);
-  assert.match(binanceHtml, /aria-current="page"/);
+  assert.match(allHtml, /data-exchange="binance"/);
+  assert.match(allHtml, /data-exchange="okx"/);
+  assert.match(allHtml, /data-exchange="backpack"/);
+  assert.match(allHtml, /data-filter="binance"/);
+  assert.match(allHtml, /id="update-filter"/);
+  assert.match(allHtml, /aria-current="page"/);
+  assert.match(allHtml, /updates-empty[^>]*hidden/);
   const french = renderToStaticMarkup(
     Updates({
       lang: "fr",
-      exchange: "all",
       items: selectUpdates(fixture, "all"),
     }),
   );
@@ -337,7 +331,6 @@ test("updates renders every exchange once items exist and filters on the server"
   const live = renderToStaticMarkup(
     await page({
       params: Promise.resolve({ lang: "zh-cn" }),
-      searchParams: Promise.resolve({}),
     }),
   );
   assert.match(live, /Unpack Real Stocks 美股盲盒/);
@@ -346,15 +339,15 @@ test("updates renders every exchange once items exist and filters on the server"
   assert.match(live, /data-placement="updates_page"/);
   assert.match(live, /"@type":"ItemList"/);
   assert.match(live, /"@type":"NewsArticle"/);
-  const filtered = renderToStaticMarkup(
+  const sameDocument = renderToStaticMarkup(
     await page({
       params: Promise.resolve({ lang: "en" }),
-      searchParams: Promise.resolve({ exchange: "okx" }),
     }),
   );
-  assert.match(filtered, /OKX lists AXISUSDT perpetual futures/);
-  assert.doesNotMatch(filtered, /No updates for this exchange yet/);
-  assert.doesNotMatch(filtered, /Unpack Real Stocks/);
-  assert.doesNotMatch(filtered, /ItemList/);
-  assert.match(filtered, /href="\/go\/okx"/);
+  assert.match(sameDocument, /OKX lists AXISUSDT perpetual futures/);
+  assert.match(sameDocument, /Unpack Real Stocks/);
+  assert.match(sameDocument, /ItemList/);
+  assert.match(sameDocument, /href="\/go\/okx"/);
+  assert.match(sameDocument, /id="update-filter"/);
+  assert.doesNotMatch(fs.readFileSync("src/app/[lang]/updates/page.tsx", "utf8"), /searchParams/);
 });

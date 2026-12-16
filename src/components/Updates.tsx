@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { exchanges } from "@/lib/exchanges";
 import { t, type Lang } from "@/lib/i18n";
 import { inviteOrder } from "@/lib/invites";
@@ -6,7 +5,7 @@ import {
   campaignStatus,
   updateFilters,
   updateCopy,
-  type UpdateFilter,
+  updateFilterScript,
   type UpdateItem,
 } from "@/lib/updates";
 import ExchangeLink from "./ExchangeLink";
@@ -22,15 +21,14 @@ const categoryKey = {
 
 export default function Updates({
   lang,
-  exchange = "all",
   items,
 }: {
   lang: Lang;
-  exchange?: UpdateFilter;
   items: readonly UpdateItem[];
 }) {
   return (
-    <div className="updates-layout">
+    <>
+    <div className="updates-layout" id="exchange-updates">
       <div>
         <nav className="update-filters" aria-label={t(lang, "filterByExchange")}>
           {updateFilters.map((id) => {
@@ -39,52 +37,56 @@ export default function Updates({
                 ? `/${lang}/updates`
                 : `/${lang}/updates?exchange=${id}`;
             return (
-              <Link
+              <a
                 key={id}
                 href={href}
-                aria-current={exchange === id ? "page" : undefined}
+                data-filter={id}
+                aria-current={id === "all" ? "page" : undefined}
               >
                 {id === "all" ? t(lang, "filterAll") : exchanges[id].name}
-              </Link>
+              </a>
             );
           })}
         </nav>
-        {items.length === 0 ? (
-          <p className="updates-empty">{t(lang, "noUpdates")}</p>
-        ) : (
-          <div className="updates-list">
-            {items.map((item) => {
-              const copy = updateCopy(item, lang);
-              const state = campaignStatus(item);
-              return (
-                <article className="update-item" key={item.id}>
-                  <div className="update-date">
-                    <strong>{exchanges[item.exchange].name}</strong>
-                    <time dateTime={item.date}>{item.date}</time>
-                    <span className="category-badge">
-                      {t(lang, categoryKey[item.category])}
-                    </span>
-                  </div>
-                  <div>
-                    <h2>{copy.title}</h2>
-                    {state && <span className={`tag status-${state}`}>{t(lang, state)}</span>}
-                    {item.startsAt && item.endsAt && <p><small>{t(lang, "window")}: <bdi>{item.startsAt} — {item.endsAt}</bdi></small></p>}
-                    {item.checkedAt && <p><small>{t(lang, "checked")}: <time dateTime={item.checkedAt}>{item.checkedAt}</time></small></p>}
-                    <p>{copy.summary}</p>
-                    <a
-                      href={item.sourceUrl}
-                      target="_blank"
-                      rel="nofollow noopener"
-                    >
-                      {t(lang, "source")} <span aria-hidden="true">↗</span>
-                      <span className="sr-only"> {copy.title}</span>
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
+        <p className="updates-empty" hidden={items.length > 0}>
+          {t(lang, "noUpdates")}
+        </p>
+        <div className="updates-list">
+          {items.map((item) => {
+            const copy = updateCopy(item, lang);
+            const state = campaignStatus(item);
+            return (
+              <article
+                className="update-item"
+                key={item.id}
+                data-exchange={item.exchange}
+              >
+                <div className="update-date">
+                  <strong>{exchanges[item.exchange].name}</strong>
+                  <time dateTime={item.date}>{item.date}</time>
+                  <span className="category-badge">
+                    {t(lang, categoryKey[item.category])}
+                  </span>
+                </div>
+                <div>
+                  <h2>{copy.title}</h2>
+                  {state && <span className={`tag status-${state}`}>{t(lang, state)}</span>}
+                  {item.startsAt && item.endsAt && <p><small>{t(lang, "window")}: <bdi>{item.startsAt} — {item.endsAt}</bdi></small></p>}
+                  {item.checkedAt && <p><small>{t(lang, "checked")}: <time dateTime={item.checkedAt}>{item.checkedAt}</time></small></p>}
+                  <p>{copy.summary}</p>
+                  <a
+                    href={item.sourceUrl}
+                    target="_blank"
+                    rel="nofollow noopener"
+                  >
+                    {t(lang, "source")} <span aria-hidden="true">↗</span>
+                    <span className="sr-only"> {copy.title}</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
       <aside className="updates-invites">
         <h2>{t(lang, "offers")}</h2>
@@ -98,5 +100,7 @@ export default function Updates({
         </ul>
       </aside>
     </div>
+    <script id="update-filter" dangerouslySetInnerHTML={{ __html: updateFilterScript }} />
+    </>
   );
 }

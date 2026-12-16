@@ -1,5 +1,5 @@
 /**
- * Weekly news feed. Append one object (newest items at the top is easiest to
+ * Monthly news feed. Append one object (newest items at the top is easiest to
  * review; the page sorts by `date` descending, then `id`). Historical entries fall back to English where translations are missing.
  * New and reviewed entries provide all eight locales; zh-cn uses `zh`.
  *

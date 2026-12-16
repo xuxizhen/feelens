@@ -31,6 +31,7 @@ function load(file) {
       },
       Date,
       Number,
+      URLSearchParams,
     },
     { filename: file },
   );
@@ -147,6 +148,13 @@ test("exchange filters keep newest-first order and ignore unknown values", () =>
   assert.equal(selectUpdates(updates, "binance").length, 114);
   assert.equal(selectUpdates(updates, "okx").length, 60);
   assert.equal(selectUpdates(updates, "backpack").length, 33);
+  const { updateFilterFromSearch } = load("src/lib/updates.ts");
+  assert.equal(updateFilterFromSearch(""), "all");
+  assert.equal(updateFilterFromSearch("?exchange=binance"), "binance");
+  assert.equal(updateFilterFromSearch("exchange=okx&x=1"), "okx");
+  assert.equal(updateFilterFromSearch("?exchange=nope"), "all");
+  assert.equal(updateFilterFromSearch("?exchange=all"), "all");
+  assert.equal(updateFilterFromSearch("?exchange=binance&exchange=okx"), "binance");
   assert.equal(String(updateCopy(fixture[1], "zh-cn").title), "币安产品");
   assert.equal(String(updateCopy(fixture[1], "fr").title), "Binance product");
   assert.equal(String(updateCopy(fixture[1], "ja").summary), "Binance summary");

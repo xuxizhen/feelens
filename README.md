@@ -26,7 +26,7 @@ Use the Codex in-app browser to verify responsive layouts, native language selec
 - `src/data/updates.ts`: the news feed. Append `{ id, exchange, date, category, title: {en, zh}, summary: {en, zh}, sourceUrl }`. Other locales show the English text.
 - `src/lib/updates.ts`: newest-first sort and exchange filters. Sitemap `lastmod` for `/updates` is the newest item date.
 - `src/components/FeeComparison.tsx`: client-side cost worksheet. No presumed exchange rate or unverified rebate is prefilled.
-- `docs/content-operations.md`: source verification, weekly monitoring and publishing rules.
+- `docs/content-operations.md`: source verification, monthly monitoring and publishing rules.
 
 Each locale includes the homepage, exchange directory, three exchange profiles, referral directory, three referral pages, comparison overview, three pair comparisons, news and policy pages. Legacy Backpack article URLs permanently redirect to the relevant profiles or comparisons. Traditional Chinese redirects to Simplified Chinese; discontinued Italian/German paths redirect to English. The other requested language routes render actual translations.
 
@@ -40,9 +40,9 @@ Binance: invite code BNBBABA. The registration button uses `/go/binance`. The pa
 
 ## Publishing and SEO
 
-Canonical domain is explicitly https://www.feelens.net. `src/lib/redirects.ts` resolves the final URL, and `src/proxy.ts` returns one 301 to that URL. Old hosts (`backpackref.com`, `www.backpackref.com`, `backpack-referral.vercel.app`, and apex `feelens.net`) and retired paths (`/review`, `/referral`, `/zh-tw`, `/it`, `/de`, and the other legacy slugs) land on the page that returns 200, with the query string preserved. `/faq` and `/fees` are real pages in every live locale. Unprefixed copies of those pages and of the other current English sections redirect to `/en/...`. Canonical paths such as `/en`, `/en/faq`, and `/zh-cn/exchanges/backpack` stay in place. Canonical/hreflang, sitemap, robots, social previews and article structured data follow the eight-language route map.
+Canonical domain is explicitly https://www.feelens.net. `src/lib/redirects.ts` resolves the final URL, and `redirectRules()` in `next.config.ts` returns one 301 to that URL from the CDN. Old hosts (`backpackref.com`, `www.backpackref.com`, `backpack-referral.vercel.app`, and apex `feelens.net`) and retired paths (`/review`, `/referral`, `/zh-tw`, `/it`, `/de`, and the other legacy slugs) land on the page that returns 200, with the query string preserved. `/faq` and `/fees` are real pages in every live locale. Unprefixed copies of those pages and of the other current English sections redirect to `/en/...`. Canonical paths such as `/en`, `/en/faq`, and `/zh-cn/exchanges/backpack` stay in place. Canonical/hreflang, sitemap, robots, social previews and article structured data follow the eight-language route map.
 
-The Vercel project can answer for a hostname before Next.js. If `https://backpackref.com` returns 307 to `www.backpackref.com` instead of reaching this proxy, that hop is the Domains setting. Point the apex at this project, or 301 it straight to `https://www.feelens.net` with the path intact.
+The Vercel project can answer for a hostname before these redirects. If `https://backpackref.com` returns 307 to `www.backpackref.com` instead of the final FeeLens URL, that hop is the Domains setting. Point the apex at this project, or 301 it straight to `https://www.feelens.net` with the path intact. Do not remove the backpackref.com DNS or HTTPS records.
 
 After a production deploy, submit the canonical sitemap to IndexNow (one request reaches Bing, Yandex, Seznam, Naver and the other participants):
 
@@ -55,7 +55,7 @@ The ownership key file is `public/<key>.txt`, served at `https://www.feelens.net
 
 Main-branch pushes deploy via the existing Vercel integration. Check GitHub deployment status and the live canonical site after pushing. Search Console change-of-address and sitemap submission require the verified webmaster account and remain separate from publishing code and from IndexNow.
 
-Weekly automation: Monday 10:00 Asia/Shanghai, all three exchanges, official sources only, eight-language updates, automatic validated GitHub push, quiet when unchanged.
+Monthly updates: all three exchanges, official sources only, eight-language copy, automatic validated GitHub push, quiet when unchanged.
 
 ## Analytics
 

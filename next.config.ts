@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
+import { redirectRules } from "./src/lib/redirects";
 const config: NextConfig = {
   skipTrailingSlashRedirect: true,
+  experimental: {
+    // Keep /Fees and other mixed-case paths from matching lowercase redirects.
+    caseSensitiveRoutes: true,
+  },
+  async redirects() {
+    return redirectRules();
+  },
   async headers() {
     return [
       {
