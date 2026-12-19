@@ -13,14 +13,15 @@ export const placements = [
   "updates_page",
 ] as const;
 export type Placement = (typeof placements)[number];
+const binanceCode = "BNBBABA";
 export const invites: Record<InviteId, { code: string; url: string }> = {
   backpack: {
     code: "meme",
     url: "https://backpack.exchange/join/meme",
   },
   binance: {
-    code: "BNBBABA",
-    url: "https://www.bsmkweb.cc/register?ref=BNBBABA",
+    code: binanceCode,
+    url: `https://accounts.binance.com/register?ref=${encodeURIComponent(binanceCode)}`,
   },
   okx: {
     code: "X45LZTTE",
@@ -32,10 +33,9 @@ export const goDisallow = ["/go", "/go/"];
 export function isInvite(value: string): value is InviteId {
   return inviteOrder.includes(value as InviteId);
 }
-// Keep the supplied code and URL on file, but do not send users through
-// the intermediary until its ownership and final destination are verified.
+// An empty destination keeps the code available without enabling registration.
 export function registrationEnabled(id: InviteId) {
-  return id !== "binance";
+  return invites[id].url !== "";
 }
 export function goPath(id: InviteId) {
   return `/go/${id}`;

@@ -66,7 +66,7 @@ const slugs = [
       const response = await fetch(base + path, { redirect: "manual" });
       assert.equal(response.status, 200, path);
       const html = await response.text();
-      assert.doesNotMatch(html, /bsmkweb|href="\/go\/binance"/, path);
+      assert.doesNotMatch(html, /bsmkweb|bsappwv/, path);
       assert.match(
         html,
         new RegExp(`<html[^>]*lang="${lang === "zh-cn" ? "zh-Hans" : lang}"`),
@@ -104,7 +104,10 @@ const slugs = [
       );
       if (slug === "referrals/okx")
         assert.ok(html.includes("https://okx.com/join/X45LZTTE"), path);
-      if (slug === "referrals/binance") {
+      if (slug === "referrals/binance" || slug === "exchanges/binance") {
+        const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+        assert.ok(main.includes('href="/go/binance"'), path);
+        assert.ok(main.includes("https://accounts.binance.com/register?ref=BNBBABA"), path);
         assert.ok(
           html.includes(">BNBBABA<"),
           path,
@@ -119,7 +122,7 @@ const slugs = [
         );
       }
       if (slug === "compare") {
-        for (const id of ["backpack", "okx"]) {
+        for (const id of ["backpack", "binance", "okx"]) {
           assert.ok(html.includes(`href="/go/${id}"`), `${path} /go/${id}`);
         }
         assert.ok(html.includes('data-placement="compare_page"'), path);
@@ -148,7 +151,6 @@ const slugs = [
           assert.ok(html.includes(`id="rate-${id}"`), path);
           if (id === "binance") {
             assert.ok(html.includes(">BNBBABA<"), path);
-            continue;
           }
           assert.ok(html.includes(`href="/go/${id}"`), `${path} /go/${id}`);
         }
@@ -166,8 +168,8 @@ const slugs = [
         assert.ok(html.includes(`/${lang}/updates?exchange=binance`), path);
         assert.ok(html.includes('data-placement="updates_page"'), path);
       }
-      if (slug === "" && (lang === "en" || lang === "zh-cn")) {
-        for (const id of ["backpack", "okx"]) {
+      if (slug === "") {
+        for (const id of ["backpack", "binance", "okx"]) {
           assert.ok(html.includes(`href="/go/${id}"`), `${path} /go/${id}`);
           assert.ok(
             html.includes(`data-placement="home_hero"`),
@@ -259,11 +261,12 @@ const slugs = [
   assert.match(home.headers.get("cache-control") || "", /s-maxage=86400/);
   for (const [id, location] of [
     ["backpack", "https://backpack.exchange/join/meme"],
-    ["binance", "https://www.feelens.net/en/referrals/binance"],
+    ["binance", "https://accounts.binance.com/register?ref=BNBBABA"],
     ["okx", "https://okx.com/join/X45LZTTE"],
   ]) {
     const redirected = await fetch(`${base}/go/${id}`, { redirect: "manual" });
     assert.equal(redirected.status, 307, id);
+    assert.match(redirected.headers.get("cache-control") || "", /no-store/i, id);
     assert.equal(redirected.headers.get("location"), location, id);
     assert.match(redirected.headers.get("x-robots-tag") || "", /noindex/i, id);
   }

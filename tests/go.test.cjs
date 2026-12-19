@@ -83,7 +83,7 @@ test("short invite redirects carry status, location and noindex", async () => {
   for (const [id, invite] of Object.entries(invites)) {
     const decision = goRedirect(id);
     assert.equal(decision.status, 307, id);
-    const target = id === "binance" ? "https://www.feelens.net/en/referrals/binance" : invite.url;
+    const target = invite.url;
     assert.equal(decision.location, target, id);
     assert.match(decision.robots, /noindex/);
     const response = await GET(new Request("https://www.feelens.net/go/" + id), {
@@ -99,6 +99,22 @@ test("short invite redirects carry status, location and noindex", async () => {
   });
   assert.equal(missing.status, 404);
   assert.match(missing.headers.get("x-robots-tag") || "", /noindex/i);
+});
+
+test("Binance registration always uses the official host and the displayed code", async () => {
+  const { invites } = load("src/lib/invites.ts");
+  const { GET } = load("src/app/go/[exchange]/route.ts");
+  const { code, url } = invites.binance;
+  assert.equal(code, "BNBBABA");
+  assert.equal(url, "https://accounts.binance.com/register?ref=BNBBABA");
+  assert.equal(new URL(url).searchParams.get("ref"), code);
+  const response = await GET(
+    new Request("https://www.feelens.net/go/binance?ref=OTHER&next=https://example.org"),
+    { params: Promise.resolve({ exchange: "binance" }) },
+  );
+  assert.equal(response.status, 307);
+  assert.equal(response.headers.get("location"), url);
+  assert.equal(response.headers.get("cache-control"), "no-store");
 });
 
 test("robots disallow /go and the sitemap omits those redirects", () => {
@@ -121,14 +137,13 @@ test("robots disallow /go and the sitemap omits those redirects", () => {
   }
 });
 
-test("english and simplified chinese homepages show all codes but only verified outbound links", async () => {
+test("english and simplified chinese homepages show all codes and all three registration links", async () => {
   const page = load("src/app/[lang]/page.tsx").default;
   for (const lang of ["en", "zh-cn"]) {
     const element = await page({ params: Promise.resolve({ lang }) });
     const html = renderToStaticMarkup(element);
-    assert.doesNotMatch(html, /bsmkweb|href="\/go\/binance"/);
-    assert.ok(html.includes(`href="/${lang}/referrals/binance"`));
-    for (const id of ["backpack", "okx"]) {
+    assert.doesNotMatch(html, /bsmkweb|bsappwv/);
+    for (const id of ["backpack", "binance", "okx"]) {
       assert.match(html, new RegExp(`href="/go/${id}"`), lang);
       assert.match(
         html,
@@ -203,7 +218,7 @@ test("the retired Binance backup code is gone and invite URLs live in one file",
   files.push("README.md");
   const urls = [
     "https://backpack.exchange/join/meme",
-    "https://www.bsmkweb.cc/register?ref=BNBBABA",
+    "https://accounts.binance.com/register?ref=BNBBABA",
     "https://okx.com/join/X45LZTTE",
   ];
   for (const file of files) {
@@ -249,8 +264,8 @@ test("compare pages expose /go register links for the exchanges on the page", as
   const indexHtml = renderToStaticMarkup(
     await index({ params: Promise.resolve({ lang: "zh-cn" }) }),
   );
-  assert.doesNotMatch(indexHtml, /bsmkweb|href="\/go\/binance"/);
-  for (const id of ["backpack", "okx"]) {
+  assert.doesNotMatch(indexHtml, /bsmkweb|bsappwv/);
+  for (const id of ["backpack", "binance", "okx"]) {
     const links = indexHtml.match(new RegExp(`href="/go/${id}"`, "g")) || [];
     assert.equal(links.length, 1, `compare index ${id}`);
     assert.match(indexHtml, /data-placement="compare_page"/);
@@ -271,7 +286,7 @@ test("compare pages expose /go register links for the exchanges on the page", as
     );
     for (const id of ids) {
       const links = html.match(new RegExp(`href="/go/${id}"`, "g")) || [];
-      assert.equal(links.length, id === "binance" ? 0 : 1, `${pair} ${id}`);
+      assert.equal(links.length, 1, `${pair} ${id}`);
       assert.ok(html.includes(`id="rate-${id}"`), pair);
     }
     const absent = ["backpack", "binance", "okx"].filter((id) => !ids.includes(id));
@@ -402,7 +417,7 @@ test("completion and copy events respect consent and contain only categories", (
   }
 });
 
-test("Binance stays copy-only in all eight languages", async () => {
+test("Binance shows the same code, destination and sponsored link in all eight languages", async () => {
   const page = load("src/app/[lang]/referrals/[exchange]/page.tsx").default;
   const messages = require("../src/content/messages.json");
   for (const lang of Object.keys(messages)) {
@@ -412,7 +427,15 @@ test("Binance stays copy-only in all eight languages", async () => {
     assert.match(html, />BNBBABA</);
     assert.match(html, /class="copy-button"/);
     assert.ok(html.includes(messages[lang].benefitBinance), lang);
-    assert.doesNotMatch(html, /bsmkweb|href="\/go\/binance"|data-placement=/);
+    assert.doesNotMatch(html, /bsmkweb|bsappwv/);
+    assert.ok(html.includes("https://accounts.binance.com/register?ref=BNBBABA"), lang);
+    const links = html.match(/<a [^>]*href="\/go\/binance"[^>]*>/g) || [];
+    assert.equal(links.length, 1, lang);
+    assert.match(links[0], /rel="sponsored nofollow noopener"/);
+    assert.match(links[0], /target="_blank"/);
+    assert.match(links[0], /data-placement="referral_page"/);
+    assert.match(links[0], /data-exchange="binance"/);
+    assert.ok(links[0].includes(`data-language="${lang}"`), lang);
   }
 });
 

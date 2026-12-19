@@ -36,7 +36,7 @@ Backpack: the operator states a 40% affiliate commission split into 20 percentag
 
 OKX: invitation X45LZTTE. No fixed reward or cashback percentage verified.
 
-Binance: invite code BNBBABA. The external registration link is paused pending verification of the intermediary and final destination. The code can be copied. Legacy `/go/binance` links redirect to the FeeLens explanation at `/en/referrals/binance`. No fixed rebate percentage is confirmed. Do not promise a “super rebate”. BNB fee discounts are distinct from referral cashback.
+Binance: invite code BNBBABA. `/go/binance` sends visitors directly to registration on `accounts.binance.com`. The `ref` parameter uses the same code as the copy button. Binance chooses the language. Referral attribution is not verified by FeeLens. No fixed rebate percentage is confirmed. Do not promise a “super rebate”. BNB fee discounts are distinct from referral cashback.
 
 ## Publishing and SEO
 
