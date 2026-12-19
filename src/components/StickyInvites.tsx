@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { exchanges } from "@/lib/exchanges";
-import { goPath, inviteOrder } from "@/lib/invites";
+import { goPath, inviteOrder, registrationEnabled } from "@/lib/invites";
 import { t, type Lang } from "@/lib/i18n";
 
 const storageKey = "feelens-sticky";
@@ -25,16 +26,19 @@ function subscribe(callback: () => void) {
 }
 
 export default function StickyInvites({ lang }: { lang: Lang }) {
+  const path = usePathname();
+  const hasCalculator = path === `/${lang}` || path === `/${lang}/fees` ||
+    path === `/${lang}/compare` || path.startsWith(`/${lang}/compare/`);
   const dismissed = useSyncExternalStore(subscribe, readDismissed, () => false);
   useEffect(() => {
-    document.body.classList.toggle("sticky-dismissed", dismissed);
+    document.body.classList.toggle("sticky-dismissed", dismissed || hasCalculator);
     return () => document.body.classList.remove("sticky-dismissed");
-  }, [dismissed]);
-  if (dismissed) return null;
+  }, [dismissed, hasCalculator]);
+  if (dismissed || hasCalculator) return null;
   return (
     <div className="sticky-invites">
       <p className="sr-only">{t(lang, "stickyLabel")}</p>
-      {inviteOrder.map((id) => (
+      {inviteOrder.filter(registrationEnabled).map((id) => (
         <a
           key={id}
           className="sticky-invite"

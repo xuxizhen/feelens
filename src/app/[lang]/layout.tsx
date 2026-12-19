@@ -3,9 +3,17 @@ import { notFound } from "next/navigation";
 import { isLang, siteUrl } from "@/lib/site";
 import { langs, locale, t, type MessageKey } from "@/lib/i18n";
 import Analytics from "@/components/Analytics";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
+import SiteHeader from "@/components/SiteHeader";
+import localFont from "next/font/local";
 import ReferralTracker from "@/components/ReferralTracker";
 import StickyInvites from "@/components/StickyInvites";
+const inter = localFont({
+  src: "../inter-latin.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
+  display: "swap",
+});
+
 export function generateStaticParams() {
   return langs.map((lang) => ({ lang }));
 }
@@ -18,12 +26,6 @@ export default async function Layout({
 }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
-  const nav: [string, MessageKey][] = [
-    ["exchanges", "exchanges"],
-    ["compare", "compare"],
-    ["referrals", "offers"],
-    ["updates", "updates"],
-  ];
   const footer: [string, MessageKey][] = [
     ["fees", "feesPage"],
     ["faq", "faq"],
@@ -34,7 +36,7 @@ export default async function Layout({
     ["contact", "contact"],
   ];
   return (
-    <html lang={locale[lang].html} dir={lang === "fa" ? "rtl" : "ltr"}>
+    <html className={inter.variable} lang={locale[lang].html} dir={lang === "fa" ? "rtl" : "ltr"}>
       <body>
         <script
           type="application/ld+json"
@@ -56,24 +58,7 @@ export default async function Layout({
         <a className="skip" href="#main">
           {t(lang, "skip")}
         </a>
-        <header className="header">
-          <div className="container nav">
-            <Link className="brand" href={`/${lang}`}>
-              <span className="brand-mark" aria-hidden="true">
-                f<span>l</span>
-              </span>
-              FeeLens
-            </Link>
-            <nav>
-              {nav.map(([path, key]) => (
-                <Link key={path} href={`/${lang}/${path}`}>
-                  {t(lang, key)}
-                </Link>
-              ))}
-            </nav>
-            <LanguageSwitcher lang={lang} />
-          </div>
-        </header>
+        <SiteHeader lang={lang} />
         {children}
         <StickyInvites lang={lang} />
         <ReferralTracker />
@@ -81,9 +66,9 @@ export default async function Layout({
           <div className="container">
             <div className="footer-top">
               <div>
-                <Link className="brand" href={`/${lang}`}>
+                <Link className="site-logo" dir="ltr" href={`/${lang}`}>
+                  <span className="site-symbol" aria-hidden="true" />
                   FeeLens
-                  <span className="dot" />
                 </Link>
                 <p>
                   {t(lang, "by")}{" "}

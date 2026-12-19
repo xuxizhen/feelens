@@ -1,9 +1,9 @@
 @import "tailwindcss";
 :root {
-  --paper: #f6f8fc;
-  --ink: #172c48;
+  --paper: #fff;
+  --ink: #101939;
   --muted: #53647a;
-  --blue: #315ce7;
+  --blue: #174ae0;
   --line: #dbe3ef;
   --green: #217363;
   --soft: #e8eefb;
@@ -20,7 +20,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   font-family:
-    "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    var(--font-inter), "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 16px;
   line-height: 1.65;
 }
@@ -671,29 +671,6 @@ button {
   white-space: nowrap;
   color: #172c48;
 }
-.consent {
-  position: fixed;
-  z-index: 50;
-  bottom: 20px;
-  left: 20px;
-  max-width: 400px;
-  background: white;
-  box-shadow: 0 8px 40px #172c4830;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 22px;
-  color: var(--ink);
-}
-.consent p {
-  font-size: 13px;
-}
-.consent > div {
-  display: flex;
-  gap: 10px;
-}
-.consent button {
-  font-size: 12px;
-}
 .skip {
   position: fixed;
   left: 10px;
@@ -1108,12 +1085,6 @@ html[lang="zh-Hans"] .article-header h1 {
   .footer-bottom p {
     flex-basis: 100%;
   }
-  .consent {
-    left: 12px;
-    bottom: 12px;
-    right: 12px;
-    max-width: 400px;
-  }
   .article-header h1 {
     font-size: 40px;
   }
@@ -1345,16 +1316,6 @@ html[lang="zh-Hans"] .article-header h1 {
   white-space: nowrap;
   border: 0;
 }
-.language-select select {
-  font: inherit;
-  font-size: 13px;
-  border: 1px solid var(--line, #dbe3ef);
-  border-radius: 8px;
-  background: white;
-  color: #172c48;
-  padding: 9px;
-  max-width: 135px;
-}
 .multi-hero {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
@@ -1522,79 +1483,6 @@ html[lang="zh-Hans"] .article-header h1 {
   color: #3a4c63;
   padding: 0 6px;
 }
-.comparison-calculator {
-  display: grid;
-  grid-template-columns: 1fr 1.35fr;
-  gap: 55px;
-  background: #eef2fa;
-  border: 1px solid #dbe3ef;
-  border-radius: 12px;
-  padding: 36px;
-  margin-block: 36px;
-}
-.comparison-calculator h2 {
-  margin-block: 12px 20px;
-  font-size: 28px;
-}
-.comparison-calculator p {
-  font-size: 14px;
-  line-height: 1.8;
-  color: #596b83;
-}
-.comparison-calculator label {
-  display: block;
-  font-size: 12px;
-  margin-block: 14px 7px;
-}
-.comparison-calculator input {
-  width: 100%;
-  font: inherit;
-  font-size: 18px;
-  background: #fff;
-  color: #172c48;
-  padding: 11px 14px;
-  border: 1px solid #c3cfe1;
-  border-radius: 6px;
-  min-width: 0;
-}
-.calculator-rows {
-  display: grid;
-  gap: 16px;
-}
-.calculator-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 18px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #d2dced;
-}
-.calculator-row > strong {
-  align-self: center;
-}
-.calculator-row > label {
-  grid-column: 1;
-  margin-top: 7px;
-}
-.calculator-row > input {
-  grid-column: 1;
-}
-.calculator-row > div {
-  grid-column: 2;
-  grid-row: 1/4;
-  align-self: end;
-  text-align: end;
-}
-.calculator-row small {
-  display: block;
-  font-size: 11px;
-  color: #3a4c63;
-}
-.calculator-row output {
-  display: block;
-  font-size: 22px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
 .editorial-note {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1760,10 +1648,6 @@ html[lang="zh-Hans"] .article-header h1 {
 [dir="rtl"] .offer-detail {
   text-align: start;
 }
-[dir="rtl"] .consent {
-  right: auto;
-  left: 24px;
-}
 [dir="rtl"] .skip {
   left: auto;
   right: 16px;
@@ -1782,9 +1666,6 @@ html[lang="zh-Hans"] .article-header h1 {
   }
   .exchange-card {
     padding: 23px;
-  }
-  .comparison-calculator {
-    gap: 28px;
   }
   .hero-ledger {
     padding: 25px;
@@ -1834,15 +1715,11 @@ html[lang="zh-Hans"] .article-header h1 {
     grid-template-columns: 1fr;
     gap: 0;
   }
-  .comparison-calculator,
   .editorial-note,
   .profile-grid,
   .comparison-profiles {
     grid-template-columns: 1fr;
     gap: 28px;
-  }
-  .comparison-calculator {
-    padding: 24px;
   }
   .catalog-page {
     padding-top: 30px;
@@ -1858,13 +1735,6 @@ html[lang="zh-Hans"] .article-header h1 {
   }
   .source-box {
     padding: 22px;
-  }
-  .calculator-row output {
-    font-size: 18px;
-  }
-  [dir="rtl"] .consent {
-    left: 12px;
-    right: 12px;
   }
   .section-intro {
     align-items: start;
@@ -2070,10 +1940,7 @@ html[lang="zh-Hans"] .article-header h1 {
     color: #172c48;
     font-size: 20px;
   }
-  body:not(.sticky-dismissed) .consent {
-    bottom: 92px;
   }
-}
 [dir="rtl"] .invite-code-row code,
 [dir="rtl"] .fee-snapshot td bdi,
 [dir="rtl"] .fee-tier bdi {

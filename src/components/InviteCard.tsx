@@ -1,8 +1,10 @@
 import Link from "next/link";
+import ExchangeLink from "./ExchangeLink";
+import ExchangeBrand from "./ExchangeBrand";
 import CopyCode from "./CopyCode";
 import { exchanges } from "@/lib/exchanges";
 import {
-  goPath,
+  registrationEnabled,
   inviteOrder,
   invites,
   type InviteId,
@@ -38,20 +40,16 @@ export function InviteCard({
       className={single ? "invite-card invite-card-single" : "invite-card"}
     >
       <div className="invite-card-top">
-        <span
-          className="exchange-monogram"
-          style={{ color: exchange.color }}
-          aria-hidden="true"
-        >
-          {exchange.mark}
-        </span>
-        <h2>{exchange.name}</h2>
+        <h2><ExchangeBrand id={id} /></h2>
       </div>
       <p className="invite-benefit">{t(lang, benefitKey[id])}</p>
       <div className="invite-code-row">
         <span className="invite-code-label">{t(lang, "inviteCode")}</span>
         <code dir="ltr" translate="no">{invite.code}</code>
         <CopyCode
+          exchange={id}
+          placement={placement}
+          language={lang}
           code={invite.code}
           copyLabel={t(lang, "copy")}
           copiedLabel={t(lang, "copied")}
@@ -59,18 +57,9 @@ export function InviteCard({
         />
       </div>
       <div className="invite-actions">
-        <a
-          className="button"
-          href={goPath(id)}
-          target="_blank"
-          rel="sponsored nofollow noopener"
-          data-exchange={id}
-          data-placement={placement}
-          data-language={lang}
-        >
-          {t(lang, "register")} <span aria-hidden="true">↗</span>
-          <span className="sr-only"> {exchange.name}</span>
-        </a>
+        {(!single || registrationEnabled(id)) && (
+          <ExchangeLink lang={lang} id={id} placement={placement} />
+        )}
         <Link className="plain-link" href={detailHref}>
           {detailLabel}
         </Link>

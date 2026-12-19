@@ -1,3 +1,5 @@
+import { siteUrl } from "./redirects";
+
 /** Invite codes and destination URLs. Change them only here. */
 export const inviteOrder = ["backpack", "binance", "okx"] as const;
 export type InviteId = (typeof inviteOrder)[number];
@@ -30,6 +32,11 @@ export const goDisallow = ["/go", "/go/"];
 export function isInvite(value: string): value is InviteId {
   return inviteOrder.includes(value as InviteId);
 }
+// Keep the supplied code and URL on file, but do not send users through
+// the intermediary until its ownership and final destination are verified.
+export function registrationEnabled(id: InviteId) {
+  return id !== "binance";
+}
 export function goPath(id: InviteId) {
   return `/go/${id}`;
 }
@@ -38,7 +45,9 @@ export function goRedirect(exchange: string) {
   if (!isInvite(exchange)) return null;
   return {
     status: 307 as const,
-    location: invites[exchange].url,
+    location: registrationEnabled(exchange)
+      ? invites[exchange].url
+      : `${siteUrl}/en/referrals/${exchange}`,
     robots: goRobotsTag,
   };
 }

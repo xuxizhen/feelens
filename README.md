@@ -2,7 +2,7 @@
 
 Exchange products, trading fees and referral comparisons for **Backpack, OKX and Binance**. Created and operated by [Mike Xu](https://x.com/mikexuusa).
 
-Production: https://www.feelens.net · Repository: xuxizhen/backpack-referral.
+Production: https://www.feelens.net · Repository: xuxizhen/feelens.
 
 ## Development and verification
 
@@ -21,11 +21,11 @@ Use the Codex in-app browser to verify responsive layouts, native language selec
 
 - `src/content/messages.json`: complete UI and policy copy for en, zh-cn, fr, pt, ko, ja, ru and fa.
 - `src/content/exchanges.json`: localized product, fee and referral descriptions.
-- `src/lib/invites.ts`: the only place invite codes and destination URLs are set. `/go/backpack`, `/go/binance` and `/go/okx` redirect there.
+- `src/lib/invites.ts`: the only place invite codes and destination URLs are configured. `registrationEnabled` controls external registration links and legacy redirects.
 - `src/lib/exchanges.ts`: exchange identifiers, referral destinations (from `invites.ts`) and official sources.
 - `src/data/updates.ts`: the news feed. Append `{ id, exchange, date, category, title: {en, zh}, summary: {en, zh}, sourceUrl }`. Other locales show the English text.
 - `src/lib/updates.ts`: newest-first sort and exchange filters. Sitemap `lastmod` for `/updates` is the newest item date.
-- `src/components/FeeComparison.tsx`: client-side cost worksheet. No presumed exchange rate or unverified rebate is prefilled.
+- `src/components/FeeComparison.tsx`: client-side cost worksheet. The initial OKX and Binance values are labeled examples. Users can replace them with their account rates. No rebate is presumed.
 - `docs/content-operations.md`: source verification, monthly monitoring and publishing rules.
 
 Each locale includes the homepage, exchange directory, three exchange profiles, referral directory, three referral pages, comparison overview, three pair comparisons, news and policy pages. Legacy Backpack article URLs permanently redirect to the relevant profiles or comparisons. Traditional Chinese redirects to Simplified Chinese; discontinued Italian/German paths redirect to English. The other requested language routes render actual translations.
@@ -36,7 +36,7 @@ Backpack: the operator states a 40% affiliate commission split into 20 percentag
 
 OKX: invitation X45LZTTE. No fixed reward or cashback percentage verified.
 
-Binance: invite code BNBBABA. The registration button uses `/go/binance`. The page says this link opens Binance’s registration page and links to Binance’s official referral program. No fixed rebate percentage is confirmed. Do not promise a “super rebate”. BNB fee discounts are distinct from referral cashback.
+Binance: invite code BNBBABA. The external registration link is paused pending verification of the intermediary and final destination. The code can be copied. Legacy `/go/binance` links redirect to the FeeLens explanation at `/en/referrals/binance`. No fixed rebate percentage is confirmed. Do not promise a “super rebate”. BNB fee discounts are distinct from referral cashback.
 
 ## Publishing and SEO
 
@@ -59,4 +59,4 @@ Monthly updates: all three exchanges, official sources only, eight-language copy
 
 ## Analytics
 
-GA4 `G-CE9L7SLBFL` loads only after opt-in. Affiliate events record exchange, page and language, never calculator inputs. Consent can be withdrawn in the footer. Website clicks are not evidence of registrations or trading conversions.
+GA4 `G-CE9L7SLBFL` loads only after opt-in. Tracked actions are `referral_click` for outbound invite links, `fee_compare_complete` once per worksheet after two valid rates and positive volume, and `invite_copy_success` after a successful copy. Parameters are exchange, placement and language. Amounts, rates and copied codes stay local. Consent can be withdrawn in the footer. Website clicks are not evidence of registrations or trading conversions.

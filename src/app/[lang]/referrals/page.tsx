@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { InviteCards } from "@/components/InviteCard";
 import { notFound } from "next/navigation";
 import { isLang, meta } from "@/lib/site";
 import { t } from "@/lib/i18n";
@@ -27,9 +29,14 @@ export default async function Page({
         <h1>{t(lang, "offers")}</h1>
         <p className="lede">{t(lang, "matrixNote")}</p>
       </header>
+      <p className="affiliate-line">
+        {t(lang, "affiliateLine")}{" "}
+        <Link href={`/${lang}/affiliate-disclosure`}>{t(lang, "disclosure")}</Link>
+      </p>
+      <InviteCards lang={lang} placement="referral_page" />
       <div className="offers-list">
         {exchangeIds.map((id) => (
-          <Offer lang={lang} id={id} key={id} placement="referral_page" />
+          <Offer lang={lang} id={id} key={id} />
         ))}
       </div>
     </main>

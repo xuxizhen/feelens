@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { exchanges, exchangeIds, type ExchangeId } from "@/lib/exchanges";
 import { t, type Lang } from "@/lib/i18n";
-import type { Placement } from "@/lib/invites";
+import { registrationEnabled, type Placement } from "@/lib/invites";
 import ExchangeLink from "./ExchangeLink";
 export function ExchangeCards({ lang }: { lang: Lang }) {
   return (
@@ -94,11 +94,9 @@ export function FeeMatrix({
 export function Offer({
   lang,
   id,
-  placement,
 }: {
   lang: Lang;
   id: ExchangeId;
-  placement: Placement;
 }) {
   return (
     <section className="offer-detail">
@@ -106,12 +104,11 @@ export function Offer({
       <h2>{t(lang, "offers")}</h2>
       <p>{exchanges[id].offer[lang]}</p>
       <p>{t(lang, "eligibility")}</p>
-      <div className="offer-actions">
-        <ExchangeLink lang={lang} id={id} placement={placement} />
-      </div>
-      <small dir="ltr" className="destination">
-        <bdi>{exchanges[id].url}</bdi>
-      </small>
+      {registrationEnabled(id) && (
+        <small dir="ltr" className="destination">
+          <bdi>{exchanges[id].url}</bdi>
+        </small>
+      )}
     </section>
   );
 }

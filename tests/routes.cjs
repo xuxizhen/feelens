@@ -66,6 +66,7 @@ const slugs = [
       const response = await fetch(base + path, { redirect: "manual" });
       assert.equal(response.status, 200, path);
       const html = await response.text();
+      assert.doesNotMatch(html, /bsmkweb|href="\/go\/binance"/, path);
       assert.match(
         html,
         new RegExp(`<html[^>]*lang="${lang === "zh-cn" ? "zh-Hans" : lang}"`),
@@ -105,11 +106,11 @@ const slugs = [
         assert.ok(html.includes("https://okx.com/join/X45LZTTE"), path);
       if (slug === "referrals/binance") {
         assert.ok(
-          html.includes("https://www.bsmkweb.cc/register?ref=BNBBABA"),
+          html.includes(">BNBBABA<"),
           path,
         );
         assert.ok(!html.includes("JH5SZIO4"), path);
-        assert.ok(html.includes('href="/go/binance"'), path);
+        assert.ok(html.includes('class="copy-button"'), path);
         assert.ok(
           html.includes(
             "https://www.binance.com/zh-CN/activity/referral?stopRedirectToActivity=true",
@@ -118,7 +119,7 @@ const slugs = [
         );
       }
       if (slug === "compare") {
-        for (const id of ["backpack", "binance", "okx"]) {
+        for (const id of ["backpack", "okx"]) {
           assert.ok(html.includes(`href="/go/${id}"`), `${path} /go/${id}`);
         }
         assert.ok(html.includes('data-placement="compare_page"'), path);
@@ -142,7 +143,13 @@ const slugs = [
           "compare/backpack-vs-binance": ["backpack", "binance"],
           "compare/okx-vs-binance": ["okx", "binance"],
         }[slug];
+        assert.equal((html.match(/id="rate-/g) || []).length, 2);
         for (const id of pairIds) {
+          assert.ok(html.includes(`id="rate-${id}"`), path);
+          if (id === "binance") {
+            assert.ok(html.includes(">BNBBABA<"), path);
+            continue;
+          }
           assert.ok(html.includes(`href="/go/${id}"`), `${path} /go/${id}`);
         }
       }
@@ -160,7 +167,7 @@ const slugs = [
         assert.ok(html.includes('data-placement="updates_page"'), path);
       }
       if (slug === "" && (lang === "en" || lang === "zh-cn")) {
-        for (const id of ["backpack", "binance", "okx"]) {
+        for (const id of ["backpack", "okx"]) {
           assert.ok(html.includes(`href="/go/${id}"`), `${path} /go/${id}`);
           assert.ok(
             html.includes(`data-placement="home_hero"`),
@@ -252,7 +259,7 @@ const slugs = [
   assert.match(home.headers.get("cache-control") || "", /s-maxage=86400/);
   for (const [id, location] of [
     ["backpack", "https://backpack.exchange/join/meme"],
-    ["binance", "https://www.bsmkweb.cc/register?ref=BNBBABA"],
+    ["binance", "https://www.feelens.net/en/referrals/binance"],
     ["okx", "https://okx.com/join/X45LZTTE"],
   ]) {
     const redirected = await fetch(`${base}/go/${id}`, { redirect: "manual" });
@@ -353,6 +360,7 @@ const slugs = [
     "/vs-bybit",
     "/Fees",
     "/EN/updates",
+    "/Zh-CN/updates",
   ])
     assert.equal((await fetch(base + missing)).status, 404, missing);
   console.log(

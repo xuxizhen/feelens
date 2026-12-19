@@ -1,12 +1,21 @@
 "use client";
+import { trackAction } from "./ReferralTracker";
+import type { InviteId, Placement } from "@/lib/invites";
+import type { Lang } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 
 export default function CopyCode({
+  exchange,
+  placement,
+  language,
   code,
   copyLabel,
   copiedLabel,
   name,
 }: {
+  exchange: InviteId;
+  placement: Placement;
+  language: Lang;
   code: string;
   copyLabel: string;
   copiedLabel: string;
@@ -38,7 +47,10 @@ export default function CopyCode({
         ok = false;
       }
     }
-    if (ok) setCopied(true);
+    if (ok) {
+      setCopied(true);
+      trackAction("invite_copy_success", exchange, placement, language);
+    }
   }
   const label = copied ? copiedLabel : copyLabel;
   return (

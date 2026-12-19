@@ -9,6 +9,22 @@ const config: NextConfig = {
   async redirects() {
     return redirectRules();
   },
+  // On macOS the ISR cache can read /EN/updates from /en/updates.html
+  // before the app validates the locale. Reject mixed-case language segments
+  // after static routes and before dynamic ISR, without a production proxy.
+  async rewrites() {
+    if (process.platform !== "darwin") return [];
+    return {
+      beforeFiles: [],
+      afterFiles: [
+        {
+          source: "/:language([a-z-]*[A-Z][a-zA-Z-]*)/:path*",
+          destination: "/invalid-locale",
+        },
+      ],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
       {

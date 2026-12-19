@@ -34,7 +34,6 @@ export default async function Page({
           <Link href={`/${lang}/faq`}>{t(lang, "faq")} ↗</Link>
         </p>
       </header>
-      <InviteCards lang={lang} placement="compare_page" />
       <div className="pair-links">
         {Object.entries(pairs).map(([slug, ids]) => (
           <Link key={slug} href={`/${lang}/compare/${slug}`}>
@@ -42,9 +41,10 @@ export default async function Page({
           </Link>
         ))}
       </div>
-      <FeeMatrix lang={lang} ids={exchangeIds} placement="compare_page" />
+      <FeeMatrix lang={lang} ids={exchangeIds} />
       <p>{t(lang, "matrixNote")}</p>
       <FeeComparison lang={lang} />
+      <InviteCards lang={lang} placement="compare_page" />
       <Sources lang={lang} ids={exchangeIds} />
     </main>
   );

@@ -17,8 +17,12 @@ export async function generateMetadata({
   return isLang(lang) && isExchange(exchange)
     ? meta(
         lang,
-        `${exchanges[exchange].name} · ${t(lang, "exchanges")}`,
-        exchanges[exchange].products[lang],
+        lang === "pt" && exchange === "okx"
+          ? "Taxas da OKX para spot e futuros | Maker e taker"
+          : `${exchanges[exchange].name} · ${t(lang, "exchanges")}`,
+        lang === "pt" && exchange === "okx"
+          ? "Compare as taxas maker e taker da OKX para spot e futuros. Veja a data da consulta e confirme a taxa do seu par na tabela oficial."
+          : exchanges[exchange].products[lang],
         `exchanges/${exchange}`,
       )
     : {};
@@ -57,7 +61,11 @@ export default async function Page({
       </div>
       <header className="article-header">
         <span className="section-kicker">{t(lang, "exchanges")}</span>
-        <h1>{e.name}</h1>
+        <h1>
+          {lang === "pt" && exchange === "okx"
+            ? "Taxas da OKX para spot e futuros"
+            : e.name}
+        </h1>
         <p className="lede">{e.products[lang]}</p>
       </header>
       <InviteCard
@@ -83,7 +91,7 @@ export default async function Page({
             <Link href={`/${lang}/compare`}>{t(lang, "compare")} ↗</Link>
           </span>
         </article>
-        <Offer lang={lang} id={exchange} placement="exchange_page" />
+        <Offer lang={lang} id={exchange} />
       </div>
       <Sources lang={lang} ids={[exchange]} />
     </main>

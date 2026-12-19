@@ -1,12 +1,15 @@
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { isLang, meta } from "@/lib/site";
 import { t } from "@/lib/i18n";
 import { pairs, exchanges } from "@/lib/exchanges";
-import { ExchangeCards } from "@/components/ExchangeContent";
+import { inviteOrder } from "@/lib/invites";
+import ExchangeBrand from "@/components/ExchangeBrand";
 import FeeComparison from "@/components/FeeComparison";
 import FeeTable from "@/components/FeeTable";
 import { InviteCards } from "@/components/InviteCard";
+
 export const revalidate = 86400;
 export async function generateMetadata({
   params,
@@ -16,6 +19,7 @@ export async function generateMetadata({
   const { lang } = await params;
   return isLang(lang) ? meta(lang, t(lang, "homeTitle"), t(lang, "intro")) : {};
 }
+
 export default async function Home({
   params,
 }: {
@@ -24,82 +28,71 @@ export default async function Home({
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   return (
-    <main id="main">
-      <section className="container invite-hero">
-        <span className="section-kicker">BACKPACK / BINANCE / OKX</span>
-        <h1>{t(lang, "homeTitle")}</h1>
-        <p className="lede">{t(lang, "intro")}</p>
-        <p className="hero-author">
-          {t(lang, "by")}{" "}
-          <a
-            href="https://x.com/mikexuusa"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <bdi>Mike Xu ↗</bdi>
-          </a>
-        </p>
-        <InviteCards lang={lang} placement="home_hero" />
-        <p className="affiliate-line">
-          {t(lang, "affiliateLine")}{" "}
-          <Link href={`/${lang}/affiliate-disclosure`}>
-            {t(lang, "disclosure")}
+    <main id="main" className="fee-home">
+      <header className="fee-intro">
+        <div>
+          <h1>{t(lang, "question")}</h1>
+          <p>{t(lang, "compareIntro")}</p>
+        </div>
+        <a className="source-link" href="#fees">
+          {t(lang, "viewSources")} <ArrowUpRight aria-hidden />
+        </a>
+      </header>
+      <FeeComparison lang={lang} />
+
+      <section className="explore" aria-labelledby="explore-heading">
+        <h2 id="explore-heading">{t(lang, "explore")}</h2>
+        {inviteOrder.map((id) => (
+          <Link className="explore-link" key={id} href={`/${lang}/exchanges/${id}`}>
+            <ExchangeBrand id={id} />
+            <span className="explore-description">{t(lang, `${id}Guide`)}</span>
+            <span className="explore-action">
+              {t(lang, "viewFees")} <ArrowRight aria-hidden />
+            </span>
           </Link>
-        </p>
+        ))}
       </section>
-      <div className="container catalog-section">
+
+      <div className="home-section">
         <FeeTable lang={lang} />
         <p className="guide-links">
-          <Link href={`/${lang}/fees`}>{t(lang, "feesPage")} ↗</Link>
-          <Link href={`/${lang}/faq`}>{t(lang, "faq")} ↗</Link>
+          <Link href={`/${lang}/fees`}>{t(lang, "feesPage")} <ArrowRight aria-hidden /></Link>
+          <Link href={`/${lang}/faq`}>{t(lang, "faq")} <ArrowRight aria-hidden /></Link>
         </p>
       </div>
-      <section className="container catalog-section">
-        <div className="section-intro">
-          <div>
-            <span className="section-kicker">FeeLens / 01</span>
-            <h2>{t(lang, "exchanges")}</h2>
-          </div>
-          <p>{t(lang, "eligibility")}</p>
-        </div>
-        <ExchangeCards lang={lang} />
-      </section>
-      <section className="container catalog-section">
-        <div className="section-intro">
-          <div>
-            <span className="section-kicker">FeeLens / 02</span>
-            <h2>{t(lang, "compare")}</h2>
-          </div>
-          <p>{t(lang, "pairIntro")}</p>
-        </div>
+
+      <section className="home-section">
+        <h2>{t(lang, "compare")}</h2>
+        <p>{t(lang, "calcNote")}</p>
         <div className="pair-links">
           {Object.entries(pairs).map(([slug, ids]) => (
             <Link key={slug} href={`/${lang}/compare/${slug}`}>
-              <span>
-                {exchanges[ids[0]].name}
-                <small> / </small>
-                {exchanges[ids[1]].name}
-              </span>
-              <span aria-hidden="true">↗</span>
+              <bdi>{exchanges[ids[0]].name}<small> / </small>{exchanges[ids[1]].name}</bdi>
+              <ArrowRight aria-hidden />
             </Link>
           ))}
         </div>
       </section>
-      <div className="container catalog-section">
-        <FeeComparison lang={lang} />
-      </div>
-      <section className="container editorial-note">
+
+      <section className="home-section" id="invites">
+        <h2>{t(lang, "navInvites")}</h2>
+        <p className="affiliate-line">
+          {t(lang, "affiliateLine")}{" "}
+          <Link href={`/${lang}/affiliate-disclosure`}>{t(lang, "disclosure")}</Link>
+        </p>
+        <InviteCards lang={lang} placement="home_hero" />
+      </section>
+
+      <section className="editorial-note">
         <div>
           <h2>{t(lang, "sources")}</h2>
           <p>{t(lang, "method")}</p>
-          <Link href={`/${lang}/updates`}>{t(lang, "updates")} ↗</Link>
+          <Link href={`/${lang}/updates`}>{t(lang, "updates")} <ArrowRight aria-hidden /></Link>
         </div>
         <div>
           <h2>{t(lang, "disclosure")}</h2>
           <p>{t(lang, "footer")}</p>
-          <Link href={`/${lang}/affiliate-disclosure`}>
-            {t(lang, "disclosure")} ↗
-          </Link>
+          <Link href={`/${lang}/affiliate-disclosure`}>{t(lang, "disclosure")} <ArrowRight aria-hidden /></Link>
         </div>
       </section>
     </main>

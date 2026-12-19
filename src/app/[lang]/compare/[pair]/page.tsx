@@ -41,7 +41,6 @@ export default async function Page({
         </h1>
         <p className="lede">{t(lang, "pairIntro")}</p>
       </header>
-      <InviteCards lang={lang} placement="compare_detail" ids={ids} />
       <div className="comparison-profiles">
         {ids.map((id) => (
           <section key={id}>
@@ -51,10 +50,10 @@ export default async function Page({
         ))}
       </div>
       <FeeMatrix lang={lang} ids={ids} />
-      <InviteCards lang={lang} placement="compare_detail" ids={ids} />
       <p>{t(lang, "method")}</p>
       <p>{t(lang, "matrixNote")}</p>
-      <FeeComparison lang={lang} />
+      <FeeComparison key={pair} lang={lang} ids={ids} />
+      <InviteCards lang={lang} placement="compare_detail" ids={ids} />
       <Sources lang={lang} ids={ids} />
     </main>
   );

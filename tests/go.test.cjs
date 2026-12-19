@@ -14,6 +14,9 @@ function resolveFile(spec) {
   );
 }
 function load(spec) {
+  if (spec.endsWith(".module.css")) {
+    return { __esModule: true, default: new Proxy({}, { get: (_, key) => key }) };
+  }
   if (spec === "next/link") {
     return {
       __esModule: true,
@@ -80,13 +83,14 @@ test("short invite redirects carry status, location and noindex", async () => {
   for (const [id, invite] of Object.entries(invites)) {
     const decision = goRedirect(id);
     assert.equal(decision.status, 307, id);
-    assert.equal(decision.location, invite.url, id);
+    const target = id === "binance" ? "https://www.feelens.net/en/referrals/binance" : invite.url;
+    assert.equal(decision.location, target, id);
     assert.match(decision.robots, /noindex/);
     const response = await GET(new Request("https://www.feelens.net/go/" + id), {
       params: Promise.resolve({ exchange: id }),
     });
     assert.equal(response.status, 307, id);
-    assert.equal(response.headers.get("location"), invite.url, id);
+    assert.equal(response.headers.get("location"), target, id);
     assert.match(response.headers.get("x-robots-tag") || "", /noindex/i, id);
   }
   assert.equal(goRedirect("unknown"), null);
@@ -108,19 +112,23 @@ test("robots disallow /go and the sitemap omits those redirects", () => {
   const news = entries.filter((entry) => entry.url.endsWith("/updates"));
   assert.equal(news.length, 8);
   assert.ok(news.every((entry) => entry.lastModified === "2026-12-14"));
-  assert.ok(
-    entries
-      .filter((entry) => !entry.url.endsWith("/updates"))
-      .every((entry) => entry.lastModified === "2026-10-22"),
-  );
+  const dates = new Map(entries.map(({ url, lastModified }) => [new URL(url).pathname, lastModified]));
+  for (const lang of Object.keys(require("../src/content/messages.json"))) {
+    for (const slug of ["", "/compare", "/compare/okx-vs-binance", "/fees", "/referrals/binance"]) {
+      assert.equal(dates.get("/" + lang + slug), "2026-12-19");
+    }
+    assert.equal(dates.get("/" + lang + "/terms"), "2026-10-22");
+  }
 });
 
-test("english and simplified chinese homepages show the three invite CTAs", async () => {
+test("english and simplified chinese homepages show all codes but only verified outbound links", async () => {
   const page = load("src/app/[lang]/page.tsx").default;
   for (const lang of ["en", "zh-cn"]) {
     const element = await page({ params: Promise.resolve({ lang }) });
     const html = renderToStaticMarkup(element);
-    for (const id of ["backpack", "binance", "okx"]) {
+    assert.doesNotMatch(html, /bsmkweb|href="\/go\/binance"/);
+    assert.ok(html.includes(`href="/${lang}/referrals/binance"`));
+    for (const id of ["backpack", "okx"]) {
       assert.match(html, new RegExp(`href="/go/${id}"`), lang);
       assert.match(
         html,
@@ -133,6 +141,11 @@ test("english and simplified chinese homepages show the three invite CTAs", asyn
     for (const code of ["meme", "BNBBABA", "X45LZTTE"])
       assert.match(html, new RegExp(`>${code}<`), `${lang} ${code}`);
     assert.match(html, /affiliate-disclosure/);
+    assert.ok(html.indexOf('id="calculator"') < html.indexOf('class="invite-card"'));
+    assert.equal((html.match(/id="rate-/g) || []).length, 2);
+    assert.ok(html.includes('id="rate-okx"') && html.includes('id="rate-binance"'));
+    assert.match(html, /id="fee-difference"/);
+    assert.ok(html.includes('href="#fees"') && html.includes('id="fees"'));
     assert.match(html, /0\.0200%/);
     assert.match(html, /0\.0500%/);
     assert.match(html, /https:\/\/www\.binance\.com\/en\/fee\/futureFee/);
@@ -236,9 +249,10 @@ test("compare pages expose /go register links for the exchanges on the page", as
   const indexHtml = renderToStaticMarkup(
     await index({ params: Promise.resolve({ lang: "zh-cn" }) }),
   );
-  for (const id of ["backpack", "binance", "okx"]) {
+  assert.doesNotMatch(indexHtml, /bsmkweb|href="\/go\/binance"/);
+  for (const id of ["backpack", "okx"]) {
     const links = indexHtml.match(new RegExp(`href="/go/${id}"`, "g")) || [];
-    assert.ok(links.length >= 2, `compare index ${id}`);
+    assert.equal(links.length, 1, `compare index ${id}`);
     assert.match(indexHtml, /data-placement="compare_page"/);
     assert.match(indexHtml, /rel="sponsored nofollow noopener"/);
   }
@@ -257,11 +271,15 @@ test("compare pages expose /go register links for the exchanges on the page", as
     );
     for (const id of ids) {
       const links = html.match(new RegExp(`href="/go/${id}"`, "g")) || [];
-      assert.equal(links.length, 2, `${pair} ${id}`);
+      assert.equal(links.length, id === "binance" ? 0 : 1, `${pair} ${id}`);
+      assert.ok(html.includes(`id="rate-${id}"`), pair);
     }
     const absent = ["backpack", "binance", "okx"].filter((id) => !ids.includes(id));
     for (const id of absent) assert.equal(html.includes(`/go/${id}`), false, pair);
-    assert.equal((html.match(/data-placement="compare_detail"/g) || []).length, 4);
+    assert.equal((html.match(/id="rate-/g) || []).length, 2);
+    assert.equal((html.match(/class="invite-card"/g) || []).length, 2);
+    assert.ok(html.indexOf('id="calculator"') < html.indexOf('class="invite-card"'));
+    assert.doesNotMatch(html, /bsmkweb/);
   }
 });
 
@@ -350,4 +368,63 @@ test("updates renders the full list and leaves ?exchange= to the browser", async
   assert.match(sameDocument, /href="\/go\/okx"/);
   assert.match(sameDocument, /id="update-filter"/);
   assert.doesNotMatch(fs.readFileSync("src/app/[lang]/updates/page.tsx", "utf8"), /searchParams/);
+});
+
+test("comparison handles zero, equal fees, invalid inputs and rounding", () => {
+  const { feeDifference } = load("src/lib/fee-comparison.ts");
+  assert.equal(feeDifference("10000", ["0.08", "0.1"]), 2);
+  assert.equal(feeDifference("10000", ["0.08", "0.08"]), 0);
+  assert.equal(feeDifference("10000", ["0", "0.1", "0.05"]), 10);
+  assert.equal(feeDifference("10000", ["0.08", ""]), null);
+  assert.equal(feeDifference("10000", ["101", "0.08"]), null);
+  assert.equal(feeDifference("-1", ["0.08", "0.1"]), null);
+  assert.equal(feeDifference("100", ["0.007", "0.009"]), 0);
+});
+
+test("completion and copy events respect consent and contain only categories", () => {
+  const { trackAction } = load("src/components/ReferralTracker.tsx");
+  const events = [];
+  let choice = null;
+  global.window = { gtag: (...args) => events.push(args) };
+  global.localStorage = { getItem: () => choice };
+  try {
+    for (const name of ["fee_compare_complete", "invite_copy_success"]) {
+      for (choice of [null, "denied", "granted", "denied"]) {
+        trackAction(name, "okx", "compare_detail", "pt");
+      }
+      assert.deepEqual(events.splice(0), [["event", name, {
+        exchange: "okx", placement: "compare_detail", language: "pt",
+      }]]);
+    }
+  } finally {
+    delete global.localStorage;
+    delete global.window;
+  }
+});
+
+test("Binance stays copy-only in all eight languages", async () => {
+  const page = load("src/app/[lang]/referrals/[exchange]/page.tsx").default;
+  const messages = require("../src/content/messages.json");
+  for (const lang of Object.keys(messages)) {
+    const html = renderToStaticMarkup(
+      await page({ params: Promise.resolve({ lang, exchange: "binance" }) }),
+    );
+    assert.match(html, />BNBBABA</);
+    assert.match(html, /class="copy-button"/);
+    assert.ok(html.includes(messages[lang].benefitBinance), lang);
+    assert.doesNotMatch(html, /bsmkweb|href="\/go\/binance"|data-placement=/);
+  }
+});
+
+test("Portuguese OKX profiles distinguish fee and invitation queries", async () => {
+  const params = Promise.resolve({ lang: "pt", exchange: "okx" });
+  for (const [section, title] of [["exchanges", /Taxas da OKX/], ["referrals", /Código de convite OKX X45LZTTE/]]) {
+    const page = load(`src/app/[lang]/${section}/[exchange]/page.tsx`);
+    const meta = await page.generateMetadata({ params });
+    assert.match(meta.title, title);
+    assert.equal(meta.alternates.canonical, `https://www.feelens.net/pt/${section}/okx`);
+    assert.ok(meta.description.length <= 160);
+    const html = renderToStaticMarkup(await page.default({ params }));
+    assert.match(html, title);
+  }
 });

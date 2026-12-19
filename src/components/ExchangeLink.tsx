@@ -1,5 +1,6 @@
 import { exchanges, type ExchangeId } from "@/lib/exchanges";
-import { goPath, type Placement } from "@/lib/invites";
+import Link from "next/link";
+import { goPath, registrationEnabled, type Placement } from "@/lib/invites";
 import { t, type Lang } from "@/lib/i18n";
 
 export default function ExchangeLink({
@@ -11,6 +12,13 @@ export default function ExchangeLink({
   id: ExchangeId;
   placement: Placement;
 }) {
+  if (!registrationEnabled(id)) {
+    return (
+      <Link className="button" href={`/${lang}/referrals/${id}`}>
+        {t(lang, "inviteCode")} <span className="sr-only">{exchanges[id].name}</span>
+      </Link>
+    );
+  }
   return (
     <a
       className="button"

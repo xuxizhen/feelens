@@ -25,7 +25,8 @@ function subscribe(callback: () => void) {
 }
 export default function Analytics({ lang }: { lang: Lang }) {
   const choice = useSyncExternalStore(subscribe, readConsent, () => "loading");
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<boolean | null>(null);
+  const expanded = open ?? (choice === null);
   function choose(value: string) {
     try {
       localStorage.setItem("feelens-analytics", value);
@@ -70,11 +71,11 @@ export default function Analytics({ lang }: { lang: Lang }) {
           <Script id="ga-init">{`window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','${GA_ID}');`}</Script>
         </>
       )}
-      <button className="text-button" onClick={() => setOpen(true)}>
+      <button className="text-button" aria-expanded={expanded} onClick={() => setOpen(!expanded)}>
         {t(lang, "analytics")}
       </button>
-      {(choice === null || open) && (
-        <aside className="consent">
+      {expanded && (
+        <aside className="consent" aria-label={t(lang, "analytics")}>
           <p>{t(lang, "consent")}</p>
           <div>
             <button onClick={() => choose("denied")}>{t(lang, "deny")}</button>
