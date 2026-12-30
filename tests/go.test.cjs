@@ -451,3 +451,95 @@ test("Portuguese OKX profiles distinguish fee and invitation queries", async () 
     assert.match(html, title);
   }
 });
+
+test("a cached feed only bakes in permanent badges and keeps UTC dates in all locales", (t) => {
+  const Updates = load("src/components/Updates.tsx").default;
+  const { langs, t: translate } = load("src/lib/i18n.ts");
+  const item = {
+    id: "promo", exchange: "okx", category: "promotion", date: "2026-10-20",
+    title: { en: "Promo", zh: "活动" }, summary: { en: "Terms", zh: "条款" },
+    sourceUrl: "https://www.okx.com/fees",
+    startsAt: "2026-11-01T00:00:00Z", endsAt: "2026-11-02T00:00:00Z",
+  };
+  let now;
+  t.mock.method(Date, "now", () => now);
+  for (const lang of langs) {
+    function render(at, entry = item) {
+      now = at;
+      return renderToStaticMarkup(Updates({ lang, items: [entry] }));
+    }
+    const before = render(Date.parse(item.startsAt) - 1);
+    const during = render(Date.parse(item.startsAt));
+    assert.equal(before, during);
+    assert.doesNotMatch(during, /status-(active|upcoming)/);
+    assert.ok(during.includes(item.startsAt) && during.includes(item.endsAt));
+    assert.ok(render(Date.parse(item.endsAt)).includes(translate(lang, "ended")));
+    assert.ok(render(0, { ...item, endsAt: undefined }).includes(translate(lang, "archive")));
+  }
+});
+
+test("open campaigns cross UTC boundaries, recover after sleep and stop on unmount", (t) => {
+  const { watchCampaign, campaignStatus } = load("src/lib/campaign.ts");
+  const start = 40 * 86_400_000;
+  const end = start + 3_600_000;
+  let now = 0;
+  t.mock.method(Date, "now", () => now);
+  const timers = new Map();
+  const previousWindow = global.window;
+  const previousDocument = global.document;
+  global.document = new EventTarget();
+  global.window = Object.assign(new EventTarget(), {
+    setTimeout(callback, delay) {
+      assert.ok(delay > 0 && delay <= 2_147_483_647);
+      timers.set(callback, now + delay);
+      return callback;
+    },
+    clearTimeout(id) { timers.delete(id); },
+  });
+  try {
+    const seen = [];
+    const stop = watchCampaign(start, end, (state) => seen.push(state));
+    function tick() {
+      assert.equal(timers.size, 1);
+      const [[callback, deadline]] = timers;
+      now = deadline;
+      timers.delete(callback);
+      callback();
+    }
+    assert.equal(seen.at(-1), "upcoming");
+    tick();
+    assert.equal(seen.at(-1), "upcoming");
+    tick();
+    assert.equal(now, start);
+    assert.equal(seen.at(-1), "active");
+    tick();
+    assert.equal(now, end);
+    assert.equal(seen.at(-1), "ended");
+    assert.equal(timers.size, 0);
+    stop();
+    now = start - 5;
+    const resume = watchCampaign(start, end, (state) => seen.push(state));
+    now = start + 5;
+    document.dispatchEvent(new Event("visibilitychange"));
+    assert.equal(seen.at(-1), "active");
+    now = end + 5;
+    window.dispatchEvent(new Event("pageshow"));
+    assert.equal(seen.at(-1), "ended");
+    assert.equal(timers.size, 0);
+    resume();
+    now = start - 1;
+    const cancel = watchCampaign(start, end, (state) => seen.push(state));
+    cancel();
+    const count = seen.length;
+    document.dispatchEvent(new Event("visibilitychange"));
+    window.dispatchEvent(new Event("pageshow"));
+    assert.equal(seen.length, count);
+    assert.equal(timers.size, 0);
+    assert.equal(campaignStatus({ category: "promotion", startsAt: "invalid", endsAt: "2026-01-01" }), "archive");
+  } finally {
+    if (previousWindow === undefined) delete global.window;
+    else global.window = previousWindow;
+    if (previousDocument === undefined) delete global.document;
+    else global.document = previousDocument;
+  }
+});

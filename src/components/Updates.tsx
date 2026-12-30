@@ -5,10 +5,10 @@ import {
   campaignStatus,
   updateFilters,
   updateCopy,
-  updateFilterScript,
   type UpdateItem,
 } from "@/lib/updates";
 import ExchangeLink from "./ExchangeLink";
+import { CampaignBadge, UpdateFilter } from "./UpdatesClient";
 
 const categoryKey = {
   listing: "categoryListing",
@@ -30,7 +30,7 @@ export default function Updates({
     <>
     <div className="updates-layout" id="exchange-updates">
       <div>
-        <nav className="update-filters" aria-label={t(lang, "filterByExchange")}>
+        <nav id="update-filter" className="update-filters" aria-label={t(lang, "filterByExchange")}>
           {updateFilters.map((id) => {
             const href =
               id === "all"
@@ -70,7 +70,19 @@ export default function Updates({
                 </div>
                 <div>
                   <h2>{copy.title}</h2>
-                  {state && <span className={`tag status-${state}`}>{t(lang, state)}</span>}
+                  {state === "archive" || state === "ended" ? (
+                    <span className={`tag status-${state}`}>{t(lang, state)}</span>
+                  ) : state && item.startsAt && item.endsAt ? (
+                    <CampaignBadge
+                      startsAt={item.startsAt}
+                      endsAt={item.endsAt}
+                      labels={{
+                        upcoming: t(lang, "upcoming"),
+                        active: t(lang, "active"),
+                        ended: t(lang, "ended"),
+                      }}
+                    />
+                  ) : null}
                   {item.startsAt && item.endsAt && <p><small>{t(lang, "window")}: <bdi>{item.startsAt} — {item.endsAt}</bdi></small></p>}
                   {item.checkedAt && <p><small>{t(lang, "checked")}: <time dateTime={item.checkedAt}>{item.checkedAt}</time></small></p>}
                   <p>{copy.summary}</p>
@@ -100,7 +112,7 @@ export default function Updates({
         </ul>
       </aside>
     </div>
-    <script id="update-filter" dangerouslySetInnerHTML={{ __html: updateFilterScript }} />
+    <UpdateFilter />
     </>
   );
 }

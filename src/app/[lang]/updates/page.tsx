@@ -4,8 +4,8 @@ import { locale, t } from "@/lib/i18n";
 import Updates from "@/components/Updates";
 import { updateCopy, updates } from "@/lib/updates";
 
-/** Campaign badges use the current time, so a one-day cache could keep "Active" up after a window ends. */
-export const revalidate = 3600;
+/** 60 days. Deployments publish feed edits, and live campaign badges use the browser clock. */
+export const revalidate = 5184000;
 
 export async function generateMetadata({
   params,

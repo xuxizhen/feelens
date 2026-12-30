@@ -213,10 +213,10 @@ const slugs = [
   const manifest = JSON.parse(
     fs.readFileSync(path.join(__dirname, "../.next/prerender-manifest.json"), "utf8"),
   );
-  for (const updatesPath of ["/en/updates", "/zh-cn/updates"]) {
+  for (const updatesPath of langs.map((lang) => `/${lang}/updates`)) {
     assert.equal(
       manifest.routes[updatesPath].initialRevalidateSeconds,
-      3600,
+      60 * 24 * 60 * 60,
       updatesPath,
     );
   }
@@ -228,7 +228,7 @@ const slugs = [
   );
   assert.equal(filteredUpdates.status, 200);
   const filteredCache = filteredUpdates.headers.get("cache-control") || "";
-  assert.match(filteredCache, /s-maxage=3600/);
+  assert.match(filteredCache, /s-maxage=5184000\b/);
   assert.doesNotMatch(filteredCache, /no-store/);
   const filteredHtml = await filteredUpdates.text();
   assert.ok(
@@ -247,12 +247,12 @@ const slugs = [
   const backpackHtml = await backpackUpdates.text();
   assert.ok(backpackHtml.includes("AI Search：用自然语言发现市场"));
   assert.ok(backpackHtml.includes("Unpack Real Stocks"));
-  assert.match(backpackUpdates.headers.get("cache-control") || "", /s-maxage=3600/);
-  for (const updatesPath of ["/zh-cn/updates", "/en/updates"]) {
+  assert.match(backpackUpdates.headers.get("cache-control") || "", /s-maxage=5184000\b/);
+  for (const updatesPath of langs.map((lang) => `/${lang}/updates`)) {
     const first = await fetch(base + updatesPath, { redirect: "manual" });
     const second = await fetch(base + updatesPath, { redirect: "manual" });
     assert.equal(first.status, 200, updatesPath);
-    assert.match(first.headers.get("cache-control") || "", /s-maxage=3600/, updatesPath);
+    assert.match(first.headers.get("cache-control") || "", /s-maxage=5184000\b/, updatesPath);
     assert.doesNotMatch(first.headers.get("cache-control") || "", /no-store/, updatesPath);
     const hit = second.headers.get("x-nextjs-cache") || second.headers.get("x-vercel-cache") || "";
     assert.match(hit, /HIT|STALE|PRERENDER/, `${updatesPath} ${hit}`);
